@@ -1,6 +1,7 @@
 import { verifiedStrip } from '../../shared/strip.ts'
 import { draftInstructions, parseDraft, checkNumbers } from './practice.ts'
-const langs = { en: 'en-IN', hi: 'hi-IN', kn: 'kn-IN' }
+import { languageCode, sourceLanguage } from '../../shared/languages.ts'
+import { prismRequest, interpretAction } from './prism.ts'
 const str = (x, n = 700) => (typeof x === 'string' ? x.slice(0, n) : '')
 async function call(endpoint, body) {
   const multi = body instanceof FormData
@@ -31,7 +32,11 @@ async function generate(instruction, data) {
 }
 export async function sarvam(action, b) {
   if (!process.env.SARVAM_API_KEY) throw Error('Live voice needs a server API key.')
-  const lang = langs[b.lang] || langs.en
+  const lang = languageCode(b.lang || 'en')
+  if (action === 'apprentice') {
+    const response = await call('v2/systemone', prismRequest(b))
+    return interpretAction(response.answers?.action)
+  }
   if (action === 'speech') {
     const out = await call('text-to-speech', {
       text: str(b.text, 1200),
@@ -118,7 +123,7 @@ export async function sarvam(action, b) {
   }
   if (action === 'translate') {
     const input = str(b.text, 1500)
-    const source = /[ಅ-೿]/.test(input) ? langs.kn : /[ऀ-ॿ]/.test(input) ? langs.hi : langs.en
+    const source = languageCode(sourceLanguage(input, b.lang))
     if (source === lang) return { text: input }
     const out = await call('translate', {
       model: 'sarvam-translate:v1',

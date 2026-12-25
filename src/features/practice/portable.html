@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Aazmaa · Two decisions</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fbf8f2;
+        color: #331f31;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(92%, 700px);
+        margin: 26px auto 50px;
+        overflow-wrap: anywhere;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      b {
+        font:
+          700 30px Georgia,
+          serif;
+        letter-spacing: -1.3px;
+      }
+      b span {
+        color: #bd4519;
+      }
+      small {
+        color: #735962;
+        font-size: 13px;
+      }
+      select,
+      button {
+        font: inherit;
+        border: 1px solid #decdbe;
+        color: inherit;
+        border-radius: 12px;
+        padding: 12px;
+        background: #fffdf9;
+        cursor: pointer;
+        max-width: 100%;
+      }
+      select {
+        font-size: 14px;
+        text-overflow: ellipsis;
+      }
+      article {
+        margin: 22px 0 14px;
+        border: 1px solid #eaded0;
+        background: #fffdf9;
+        border-radius: 22px;
+        padding: clamp(18px, 5vw, 34px);
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+        margin: 12px 0;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 44px);
+      }
+      h2 {
+        font-size: 26px;
+      }
+      h3 {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #a33b19;
+        margin: 2px 0 10px;
+      }
+      p {
+        margin: 9px 0 16px;
+      }
+      button {
+        display: block;
+        width: 100%;
+        font-weight: 600;
+        text-align: left;
+        margin: 10px 0;
+        padding: 14px 18px;
+      }
+      button:hover {
+        border-color: #bd4519;
+      }
+      button.primary {
+        background: #46253f;
+        color: #fffaf1;
+        text-align: center;
+      }
+      button.gold {
+        background: #ffbc5d;
+        border-color: #ffbc5d;
+        text-align: center;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #cb682f;
+        outline-offset: 3px;
+      }
+      .fact,
+      .summary {
+        background: #f6ecde;
+        padding: 16px 20px;
+        border-radius: 14px;
+        margin: 14px 0;
+      }
+      .fact p,
+      .summary p {
+        margin: 6px 0;
+      }
+      .right {
+        color: #19664e;
+      }
+      section:focus {
+        outline: 0;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b><span>✺</span> Aazmaa</b
+        ><select aria-label="Choose a case" id="catalogue"></select>
+      </header>
+      <article>
+        <h3 id="round"></h3>
+        <h1 id="title"></h1>
+        <p id="opening"></p>
+        <section tabindex="-1" id="scene" aria-live="polite"></section>
+      </article>
+      <small>Offline practice · Everything runs in this tab. Close it to clear your attempts.</small>
+      <noscript>Enable JavaScript in your browser to play the two situations.</noscript>
+    </main>
+    <script type="application/json" id="cases">
+      __CASES__
+    </script>
+    <script>
+      'use strict'
+      const el = (id) => document.getElementById(id)
+      const cases = JSON.parse(el('cases').textContent)
+      const menu = el('catalogue'),
+        scene = el('scene')
+      cases.forEach((item, i) => menu.add(new Option(item.title, i)))
+      menu.hidden = cases.length === 1
+      menu.onchange = start
+      let item, side, first, attempts
+      function add(parent, tag, text, css = '') {
+        const node = document.createElement(tag)
+        if (text) node.textContent = text
+        node.className = css
+        parent.append(node)
+        return node
+      }
+      function button(text, fn, css) {
+        add(scene, 'button', text, css).onclick = fn
+      }
+      function start() {
+        item = cases[menu.selectedIndex]
+        side = Math.random() < 0.5 ? 0 : 1
+        first = Math.random() < 0.5 ? 0 : 1
+        attempts = []
+        el('title').textContent = item.title
+        el('opening').textContent = item.opening
+        draw(false)
+      }
+      function draw(asked) {
+        scene.replaceChildren()
+        el('round').textContent = item.field + ' · Situation ' + (attempts.length + 1) + ' of 2'
+        if (asked) {
+          const block = add(scene, 'div', '', 'fact')
+          add(block, 'strong', item.question)
+          add(block, 'p', item.alternatives[side].fact)
+        } else {
+          add(
+            scene,
+            'p',
+            attempts.length
+              ? 'The request is the same. One hidden fact has changed.'
+              : 'Before you commit, decide what information you still need.',
+          )
+          button('Ask the key question', () => draw(true), 'primary')
+        }
+        add(scene, 'h3', asked ? 'Make your decision' : 'Or decide without asking')
+        for (const i of [first, 1 - first]) button(item.alternatives[i].action, () => decide(i, asked))
+        scene.focus({ preventScroll: true })
+      }
+      function decide(choice, asked) {
+        const correct = choice === side
+        const active = item.alternatives[side]
+        attempts.push({ active, chosen: item.alternatives[choice].action, ok: correct && asked })
+        scene.replaceChildren()
+        add(
+          scene,
+          'h2',
+          !correct
+            ? 'A missed constraint'
+            : asked
+              ? 'A well-founded decision'
+              : 'Right choice, unverified assumption',
+          correct && asked ? 'right' : '',
+        )
+        add(scene, 'p', active.fact)
+        add(scene, 'strong', 'Recommended action · ' + active.action)
+        add(scene, 'p', active.consequence)
+        if (attempts.length === 1) {
+          button(
+            'Change one fact →',
+            () => {
+              side = 1 - side
+              draw(false)
+            },
+            'gold',
+          )
+        } else {
+          add(scene, 'h2', 'What changed?')
+          for (const a of attempts) {
+            const box = add(scene, 'div', '', 'summary')
+            add(box, 'strong', a.active.fact)
+            add(box, 'p', 'You chose “' + a.chosen + '”')
+          }
+          add(scene, 'h3', attempts.filter((a) => a.ok).length + ' of 2 checked and solved')
+          add(scene, 'p', item.lesson)
+          if (cases.length > 1)
+            button(
+              'Try another case →',
+              () => {
+                menu.selectedIndex = (menu.selectedIndex + 1) % cases.length
+                start()
+              },
+              'gold',
+            )
+          button('Play again', start)
+        }
+        scene.focus()
+      }
+      start()
+    </script>
+  </body>
+</html>

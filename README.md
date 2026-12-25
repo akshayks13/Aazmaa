@@ -4,7 +4,7 @@
 
 [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon#tracks) · Track 04 · Learn a New Skill
 
-Local prototype and product vision · 25 December 2026
+[Download the offline practice pack](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html) · [Watch the original demo](https://youtu.be/ZVH2C4Z4hbI) · 26 December 2026
 
 Aazmaa turns a practitioner’s story into a challenge you can play in your own language. You get the information they had, make the call yourself, then hear what they noticed. Rewind one decision and see what changes.
 
@@ -18,11 +18,32 @@ The creator studio supports workplace and everyday experiences. A contributor ca
 
 *Aazmaa* comes from [आज़माना](https://www.rekhtadictionary.com/meaning-of-aazmaanaa?lang=hi), to try or put something to the test.
 
+## Can you teach an apprentice when to change the plan?
+
+A museum needs six display cases delivered. A larger truck costs ₹900 extra. “Always send the van” sounds economical until two of the wrapped cases have to stay behind.
+
+**Try it without setup.** Download [Aazmaa.html](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html) and open the saved file in a browser. Choose **Ask the key question**, decide, then **Change one fact**. The pack contains 11 text cases. It works offline and uses no API credits. The complete app adds speech, teaching, case creation and shared workshops.
+
+**Try it with Sarvam.** Start the app with a server key as described below. Open **Teach an apprentice** and choose **Try a flawed rule → Test my rule**. Check what fails, choose **Revise my rule** and dictate an instruction in Hindi.
+
+> अगर सभी छह डिब्बे वैन में आ जाएँ तो वैन भेजो, नहीं तो बड़ा ट्रक बुक करो।
+
+The instruction says to send the van if all six fit and book the larger truck otherwise. Each run sends [Sarvam Prism](https://docs.sarvam.ai/api/token-factory/models/sarvam-prism) two separate requests. Each contains the instruction, a single observed fact and the same shuffled actions. Neither includes the correct index or the author’s explanation. The browser compares the interpreted actions with the reviewed outcomes. Ambiguous choices and top probabilities below 0.8 stay unresolved. This threshold is a product choice. The outcome describes the model’s interpretation and can be wrong.
+
+Compare the previous rule and try the same skill in a different setting. Every two-variant case, including a reviewed studio case, offers this exercise after a decision. **My journey** keeps the last 60 rule attempts locally and distinguishes Prism from manual checks. These attempts do not count as independent solves.
+
+<details>
+<summary>See a real Hindi rule tested against both delivery conditions</summary>
+
+![A Hindi rule matches both delivery cases after a one-match first attempt](docs/apprentice.png)
+
+</details>
+
 ## One changed fact, a different decision
 
 Can you spot when your usual advice stops working? In **The last van**, a museum needs six cases delivered. One trip is possible. Find out how many cases fit **after wrapping** before paying for a larger truck. Change one fact and play again. In **The quiet classroom**, the same wrong answer calls for a different teaching approach depending on what the learner can do with physical counters.
 
-Eleven short cases cover leadership, family conversations, public speaking, journalism, negotiation, logistics, teaching, photography, hospitality, retail and design. The wedding adds three hands-on workshops with shared resources. In **Creator studio → Any experience**, write or dictate a story, check both versions and save a private case. Export the reviewed fields as JSON for a learner to import. Files include the answer key, so use them for practice rather than a secure assessment. Local matching uses keywords and can misread questions. Live matching checks the learner’s question against the author’s question. Authors set the answers and should review every generated alternative.
+Eleven short cases cover leadership, family conversations, public speaking, journalism, negotiation, logistics, teaching, photography, hospitality, retail and design. The wedding adds three hands-on workshops with shared resources. In **Creator studio → Any experience**, write or dictate a story, check both versions and save a private case. Choose **Play offline** to download a standalone HTML challenge or export the reviewed fields as JSON for another creator. Both formats contain the answer key. Use them for practice. Neither includes raw story input, recordings or attempts. Local matching uses keywords and can misread questions. Live matching checks the learner’s question against the author’s question. Authors set the answers and should review every generated alternative.
 
 ## Run the prototype
 
@@ -41,9 +62,9 @@ Open [Aazmaa on this computer](http://127.0.0.1:5173). For the compiled version,
 
 **Play together.** Host a room as the organiser and open the join link in a different browser profile on the same computer. Players exchange messages, submit offers, approve terms and reopen orders. The organiser can cover empty seats. Rooms live in server memory and expire after eight idle hours or a restart. Phones need a reachable server address. Microphone use requires HTTPS or localhost. The local server limits AI requests per address. It has no production accounts or per-user credit quotas. Keep it on a trusted development setup.
 
-**Language and data.** The built-in customer dialogue is scripted in English, Hindi and Kannada. Controls are in English. Local practice supports typed questions, suggested questions and available device voices. The browser stores solo attempts, cases, uploaded explanation clips and room access locally. Clear site data to erase local copies. Use consented, anonymised material.
+**Language and data.** On-demand translation and spoken playback support English, Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia. The built-in wedding dialogue has English, Hindi and Kannada scripts. The other languages use the English script with on-demand translation. Controls stay in English. Input language detection uses script and word cues and can miss code-switching, especially Hindi and Marathi. Review critical quantities and translations. Local practice supports typed questions, suggested questions and available device voices. The browser stores solo attempts, cases, uploaded explanation clips and room access locally. Clear site data to erase local copies. Use consented, anonymised material.
 
-For optional live features, copy `.env.example` to `.env`, set `SARVAM_API_KEY` on the server and restart. The browser sends microphone recordings to the server for [Saaras transcription](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) and selected text for [Bulbul speech](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api) or [Sarvam 105B](https://docs.sarvam.ai/api/token-factory/chat-completions) question matching and case drafting. [Sarvam Translate](https://docs.sarvam.ai/api/api-guides-tutorials/models/sarvam-translate) handles on-demand translations across the three supported languages. These requests go to Sarvam and may incur usage charges. The app checks that a key is configured. Run `npm run check:sarvam` to test live speech synthesis, transcription, translation, matching, drafting and action selection using fictional inputs. This opt-in command consumes credits. The default tests use mocked responses. Customer replies come from the case and the rules determine feasibility.
+For optional live features, copy `.env.example` to `.env`, set `SARVAM_API_KEY` on the server and restart. The browser sends microphone recordings to the server for [Saaras transcription](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) and selected text for [Bulbul speech](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api) or [Sarvam 105B](https://docs.sarvam.ai/api/token-factory/chat-completions) question matching and case drafting. [Sarvam Translate](https://docs.sarvam.ai/api/api-guides-tutorials/models/sarvam-translate) translates selected lines before playback. Aazmaa checks that numeric digits are preserved. The comparison accepts local digits but can reject quantities spelled out in words. These requests go to Sarvam and may incur usage charges. The app checks that a key is configured. Run `npm run check:sarvam` to test live speech synthesis, transcription, translation, matching, drafting, action selection and Prism with fictional inputs. Run `npm run check:languages` to test translation and audio generation with one short example for each language. Both opt-in commands consume credits. The default tests use mocked responses. Customer replies come from the case and the rules determine feasibility.
 
 ## Demo from a story
 
@@ -69,13 +90,13 @@ React 19 and Vite serve the browser app. The Node.js server hosts the API and Vi
 | `scripts` | Opt-in live service checks |
 | `tests` | Rules, mocked service checks and browser journeys |
 
-Run `npm run check` for lint, types, unit tests and the production build. The GitHub Actions workflow also exercises Chromium without an API key. Use `npm run format` to format source and tests.
+Run `npm run build:sampler` after changing the offline template or built-in cases. Run `npm run check` for lint, types, unit tests and the production build. The GitHub Actions workflow also exercises Chromium without an API key. Use `npm run format` to format source and tests.
 
 **Verify changes.** Run `npm test` for the simulator, room state, multilingual scripts and mocked Sarvam calls. For browser tests, install Chromium with `npx playwright install chromium` and run `npm run test:browser` to reuse the default server or start one automatically. Alternatively set `CHROME_PATH` to an existing compatible browser executable.
 
 ## Scope of the design brief
 
-The sections below describe the intended product. The prototype includes eleven decision cases, three hands-on workshops, shared orders, solo decision replay, a new bakery customer and a private creator studio with a cross-profession decision template and a specialised two-panel tailoring template. The cases are fictional. Interviews with real practitioners, fluent-speaker review, live calls between players, audience voting, full branching across all roles and multi-day apprenticeships remain future work.
+The sections below describe the intended product. The prototype includes the apprentice rule test, offline HTML export, eleven decision cases, three hands-on workshops, shared orders, solo decision replay, a new bakery customer and a private creator studio with a cross-profession decision template and a specialised two-panel tailoring template. The cases are fictional. Interviews with real practitioners, fluent-speaker review, live calls between players, audience voting, full branching across all roles and multi-day apprenticeships remain future work.
 
 <details>
 <summary>Product vision, examples and future work</summary>

@@ -1,0 +1,187 @@
+nav.paths a.teachLink {
+  color: #fffaf1;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+nav.paths a.teachLink:hover {
+  background: #633a59;
+}
+nav.paths .teachLink svg {
+  color: var(--gold);
+}
+.languageGrid,
+.teachLayout,
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.languageGrid {
+  gap: 0 16px;
+}
+.languageGrid button {
+  padding: 11px 4px;
+}
+.languageGrid button:has(svg) {
+  color: var(--accent);
+}
+.teach {
+  max-width: 1080px;
+  margin: 0 auto 44px;
+  overflow-wrap: anywhere;
+}
+.teachLayout {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+.teachLayout .ruleEditor {
+  margin: 0;
+}
+.teachBrief {
+  background: #f5ead9;
+  border-color: #e7d4bc;
+}
+.teachBrief h3 {
+  margin: 12px 0;
+}
+.teachBrief p,
+.branch p {
+  color: #523f4a;
+}
+.teachOption {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  margin-top: 10px;
+  border-top: 1px solid #dfcfbc;
+}
+.teachOption b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  min-width: 30px;
+  height: 30px;
+  background: var(--ink);
+  color: #fff2cd;
+  font-size: 14px;
+}
+.teachOption p {
+  margin: 0;
+}
+.teach .icon {
+  width: 32px;
+  height: 32px;
+  vertical-align: middle;
+}
+.teach .icon svg {
+  width: 16px;
+  height: 16px;
+}
+.ruleEditor label {
+  margin: 16px 0 6px;
+}
+.ruleEditor textarea {
+  line-height: 1.5;
+}
+.ruleEditor > small {
+  display: block;
+  margin-top: 14px;
+}
+.exampleRule {
+  font-size: 14px;
+  color: #9a3d19;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ruleReport {
+  margin: 24px 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: 22px;
+}
+.ruleReport > .line {
+  flex-wrap: wrap;
+}
+.ruleReport > .line .eyebrow {
+  color: var(--gold);
+}
+.ruleReport > h3 {
+  max-width: 780px;
+  margin: 14px 0;
+  line-height: 1.25;
+  font-size: clamp(23px, 2.4vw, 29px);
+}
+.ruleReport details p {
+  color: var(--paper);
+}
+.outcomes {
+  margin: 20px 0;
+}
+.branch {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 20px;
+  color: var(--ink);
+}
+.branch h4 {
+  margin-top: 18px;
+  font-size: 16px;
+}
+.branch p {
+  margin-top: 8px;
+}
+.branch.right .eyebrow {
+  color: #197054;
+}
+.branch.review .eyebrow {
+  color: #ad4318;
+}
+.ruleReport .btn.light {
+  color: var(--ink);
+}
+.ruleReport .btn.primary {
+  background: var(--gold);
+  color: var(--ink);
+}
+.teachingLog {
+  margin: 22px 0;
+}
+.teachingLog details {
+  border-top: 1px solid var(--edge);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.teachingLog summary {
+  font-weight: 600;
+}
+.teachingLog a {
+  margin-top: 10px;
+}
+@media (max-width: 780px) {
+  .teachLayout,
+  .outcomes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .teach .btn {
+    font-size: 14px;
+    padding: 11px 14px;
+    white-space: normal;
+  }
+}
+@media (max-width: 680px) {
+  nav.paths a.teachLink {
+    grid-column: 1/-1;
+    justify-content: center;
+  }
+  .languageGrid {
+    gap: 0 10px;
+  }
+  .languageGrid button {
+    font-size: 14px;
+  }
+}
+.studio > .rowBtn {
+  flex-wrap: wrap;
+}

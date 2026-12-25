@@ -45,14 +45,14 @@ export function Chat({ job, scenario, turns, add, independent, hints, onHint }) 
           {kit[job].client} · Simulated customer
         </div>
         <div className="bubble">
-          {scenario.opening ? <Translated text={c.opening} /> : c.opening}
+          <Translated text={c.opening} />
           <Speak text={c.opening} />
         </div>
         {turns.map(({ q, i }, j) => (
           <React.Fragment key={j}>
             <div className="bubble mine">{q}</div>
             <div className="bubble">
-              {c.answer(i)}
+              <Translated text={c.answer(i)} />
               <Speak text={c.answer(i)} />
             </div>
           </React.Fragment>

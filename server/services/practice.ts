@@ -1,3 +1,4 @@
+import { normalizeDigits } from '../../shared/languages.ts'
 import { practiceSchema } from '../../shared/practice.ts'
 
 export const draftInstructions = `Turn a workplace story into a two-variant practice exercise. Return only JSON:
@@ -16,7 +17,7 @@ export function parseDraft(raw: string) {
 }
 export function checkNumbers(original: string, translation: string) {
   const numbers = (s: string) =>
-    s
+    normalizeDigits(s)
       .replace(/(?<=\d),(?=\d)/g, '')
       .match(/\d+(?:\.\d+)?/g)
       ?.sort()

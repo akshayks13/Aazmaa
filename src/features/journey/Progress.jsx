@@ -3,6 +3,7 @@ import { History, BookOpen, ArrowRight, ChevronRight } from 'lucide-react'
 import { money, longest, jobs, clock } from '../../../shared/rules'
 import { useApp } from '../../app/context'
 import { Bill, Checkpoint } from '../../components/Replay'
+import { catalogue } from '../practice/catalogue'
 import { Border } from '../workshops/tables/Tailor'
 function describe(h) {
   const v = h.v
@@ -14,7 +15,7 @@ function describe(h) {
       : v.first + ' by 5 pm' + (v.first < 120 ? ', rest by ' + clock(v.second) : '')
 }
 export function Progress() {
-  const { history, go } = useApp()
+  const { history, go, lessons, practices } = useApp()
   const [detail, show] = useState()
   return (
     <section className="narrow">
@@ -23,15 +24,36 @@ export function Progress() {
         Practice history
       </div>
       <h1>My journey</h1>
-      {!history.length ? (
-        <div className="panel empty">
-          <BookOpen />
-          <h3>Your first decision awaits</h3>
-          <p>After each job, come back to review your choices and try a different approach.</p>
-          <a className="btn primary" href="#home">
-            Explore workshops <ArrowRight />
-          </a>
+      {lessons.length > 0 && (
+        <div className="panel teachingLog">
+          <h3>Rules you taught</h3>
+          <p>{lessons.length} attempts · Saved on this device</p>
+          {lessons.map((l) => (
+            <details key={l.id}>
+              <summary>
+                {l.title} · {l.matched} of 2 matched · {l.manual ? 'Self-check' : 'Prism'}
+              </summary>
+              <p>{l.rule}</p>
+              {[...catalogue, ...practices].some((c) => c.id === l.caseId) && (
+                <a className="btn light" href={'#teach/' + l.caseId}>
+                  Revise latest rule <ArrowRight />
+                </a>
+              )}
+            </details>
+          ))}
         </div>
+      )}
+      {!history.length ? (
+        lessons.length ? null : (
+          <div className="panel empty">
+            <BookOpen />
+            <h3>Your first decision awaits</h3>
+            <p>After each job, come back to review your choices and try a different approach.</p>
+            <a className="btn primary" href="#home">
+              Explore workshops <ArrowRight />
+            </a>
+          </div>
+        )
       ) : (
         <>
           <p>

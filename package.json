@@ -12,7 +12,9 @@
     "lint": "eslint . --max-warnings 0",
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
     "format": "prettier --write src server shared scripts tests *.config.* tsconfig.json",
-    "check:sarvam": "node --import tsx --env-file-if-exists=.env scripts/check-sarvam.mjs"
+    "check:sarvam": "node --import tsx --env-file-if-exists=.env scripts/check-sarvam.mjs",
+    "check:languages": "node --import tsx --env-file-if-exists=.env scripts/check-languages.mjs",
+    "build:sampler": "node --import tsx scripts/build-sampler.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",

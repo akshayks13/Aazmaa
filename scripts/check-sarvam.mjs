@@ -53,3 +53,21 @@ await verify(
     }),
   (r) => r.choice === 1,
 )
+
+for (const [label, rule, expected] of [
+  ['shortcut', 'Always send the van.', [0, 0]],
+  ['Hindi rule', 'अगर सभी छह डिब्बे वैन में आ जाएँ तो वैन भेजो, नहीं तो बड़ा ट्रक बुक करो।', [0, 1]],
+  ['abstention', 'I am not sure.', [-1, -1]],
+]) {
+  await verify(
+    'Prism ' + label,
+    () =>
+      Promise.all(
+        ['All six wrapped cases fit in the van.', 'Only four wrapped cases fit in the van.'].map(
+          (fact) =>
+            sarvam('apprentice', { rule, fact, actions: ['Send the van', 'Book the larger truck'] }),
+        ),
+      ),
+    (results) => results.every((result, i) => result.choice === expected[i]),
+  )
+}

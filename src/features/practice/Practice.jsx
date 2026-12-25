@@ -16,6 +16,7 @@ import { useApp } from '../../app/context'
 import { Back } from '../../components/Replay'
 import { decide, other, matches } from '../../../shared/practice'
 import { catalogue } from './catalogue'
+import { downloadCase } from './download'
 import { OwnResponse } from './OwnResponse'
 import { nextPractice } from './transfer'
 import { UsersRound, Phone, Mic, Newspaper, Handshake } from 'lucide-react'
@@ -83,6 +84,7 @@ export function Practice({ id }) {
     [asked, record] = useState(''),
     [hint, reveal] = useState(false)
   const [busy, setBusy] = useState(false),
+    [checking, setChecking] = useState(false),
     [feedback, respond] = useState('')
   const [result, show] = useState(null),
     [last, compare] = useState(null)
@@ -103,6 +105,7 @@ export function Practice({ id }) {
     const text = q.trim()
     if (!text || busy) return
     setBusy(true)
+    setChecking(true)
     let found = matches(text, item.question)
     if (live)
       try {
@@ -115,6 +118,7 @@ export function Practice({ id }) {
       respond('')
     } else respond('I need a more specific question. Try different words or reveal a hint.')
     setBusy(false)
+    setChecking(false)
   }
   function choose(choice, reply) {
     const outcome = { ...decide(item, side, choice, !!asked, hint), reply }
@@ -153,6 +157,14 @@ export function Practice({ id }) {
           </div>
           <h1>{item.title}</h1>
         </div>
+        <button
+          type="button"
+          className="btn light"
+          title="Download this case and its answer key as a playable HTML file"
+          onClick={() => downloadCase(item, true)}
+        >
+          Download offline case
+        </button>
       </div>
       <div className="split">
         <div className="panel">
@@ -175,6 +187,7 @@ export function Practice({ id }) {
                 <input
                   aria-label="Ask a question"
                   placeholder="What would you check?"
+                  disabled={busy}
                   value={q}
                   maxLength={450}
                   onChange={(e) => type(e.target.value)}
@@ -183,7 +196,7 @@ export function Practice({ id }) {
                   <Send />
                 </button>
               </form>
-              <p role="status">{busy ? 'Checking your question…' : feedback}</p>
+              <p role="status">{checking ? 'Checking your question…' : feedback}</p>
               {hint ? (
                 <>
                   <Line text={item.question} />
@@ -271,6 +284,9 @@ export function Practice({ id }) {
                 <button className="btn primary" onClick={() => reset(other(side))}>
                   Change one fact <ArrowRight />
                 </button>
+                <a className="btn light" href={'#teach/' + id}>
+                  Teach an apprentice <ArrowRight />
+                </a>
                 {next && (
                   <a className="btn light" href={'#practice/' + next.id}>
                     Try the skill in {next.field.toLowerCase()} <ArrowRight />

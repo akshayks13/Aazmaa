@@ -138,7 +138,7 @@ test('discover a logistics constraint, replay with a different fact, inspect his
   }
   await expect(page.getByText('What changed')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
-  await page.getByText('My journey').click()
+  await page.getByRole('link', { name: 'My journey' }).click()
   await expect(page.getByText(/2 attempts · 2 successful/)).toBeVisible()
 })
 test('author and export an apprenticeship outside the wedding', async ({ page }) => {
@@ -245,4 +245,113 @@ test('unverified tailoring length requires an explicit choice and fresh review',
   await expect(save).toBeEnabled()
   await page.getByLabel(/Extra strip/).fill('5')
   await expect(save).toBeDisabled()
+})
+
+test('rule testing separates a shortcut from a conditional instruction and keeps the first attempt', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  const inputs = []
+  await page.route('**/api/ai/apprentice', (r) => {
+    const input = r.request().postDataJSON()
+    inputs.push(input)
+    const truck = input.rule.includes('otherwise') && input.fact.includes('four')
+    return r.fulfill({
+      json: { choice: input.actions.indexOf(truck ? 'Book the larger truck' : 'Send the van') },
+    })
+  })
+  await page.goto('/')
+  await page.getByText('Teach an apprentice', { exact: true }).click()
+  await page.getByText('Try a flawed rule').click()
+  await page.getByRole('button', { name: 'Test my rule' }).click()
+  await expect(page.getByText('1 of 2 matched', { exact: true })).toBeVisible()
+  expect(inputs).toHaveLength(2)
+  expect(inputs[0].fact).not.toBe(inputs[1].fact)
+  expect(Object.keys(inputs[0]).sort()).toEqual(['actions', 'fact', 'rule'])
+  await page.getByText('Revise my rule').click()
+  await page.getByLabel('Your rule').fill('Send the van if all six fit, otherwise get the truck.')
+  await page.getByRole('button', { name: 'Test my rule' }).click()
+  await expect(page.getByText('2 of 2 matched', { exact: true })).toBeVisible()
+  await expect(page.getByText('Previous rule · 1 of 2 matched')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+  await page.getByRole('link', { name: 'My journey' }).click()
+  await page.reload()
+  await expect(page.locator('.teachingLog details')).toHaveCount(2)
+  await expect(page.getByText('Your first decision awaits')).toHaveCount(0)
+})
+test('Prism outage offers manual review and never awards a model result', async ({ page }) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  await page.goto('/#teach/delivery')
+  await expect(page.getByText('Map actions myself')).toBeVisible()
+  await page.getByText('Try a flawed rule').click()
+  await page.getByRole('button', { name: 'Test my rule' }).click()
+  await expect(page.getByText(/Prism is unavailable/)).toBeVisible()
+  for (const i of [1, 2]) await page.getByLabel('Action for situation ' + i).selectOption('0')
+  await page.getByRole('button', { name: 'Test my rule' }).click()
+  await expect(page.locator('.ruleReport')).toContainText('Self-check')
+  await expect(page.locator('.ruleReport')).toContainText('1 of 2 matched')
+})
+test('translated playback uses the selected voice and reuses the displayed translation', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  let count = 0
+  const text = 'ஒரு பெரிய வண்டி வேண்டும்.'
+  await page.route('**/api/ai/translate', (r) => {
+    count++
+    return r.fulfill({ json: { text } })
+  })
+  await page.route('**/api/ai/speech', (r) => r.fulfill({ json: { audio: 'empty' } }))
+  await page.goto('/#practice/delivery')
+  await page.locator('.lang').click()
+  await page.getByText('தமிழ்', { exact: true }).click()
+  await page.getByTitle('Translate').first().click()
+  await expect(page.getByText(text, { exact: true })).toBeVisible()
+  const req = page.waitForRequest('**/api/ai/speech')
+  await page.locator('.panel p > button[aria-label="Read aloud"]').first().click()
+  expect((await req).postDataJSON()).toEqual({ text, lang: 'ta' })
+  expect(count).toBe(1)
+  await page.goto('/#work/0')
+  await expect(page.locator('.messages .bubble').first()).toBeVisible()
+  await expect(page.locator('.bubble').getByTitle('Translate')).toBeVisible()
+})
+
+test('downloaded case and all eleven sample cases work with the network off', async ({
+  page,
+  context,
+}) => {
+  const { readFile } = await import('node:fs/promises')
+  await page.goto('/#practice/delivery')
+  const downloading = page.waitForEvent('download')
+  await page.getByText('Download offline case').click()
+  const path = await (await downloading).path()
+  const one = await readFile(path, 'utf8')
+  const all = await readFile('docs/Aazmaa.html', 'utf8')
+  const offline = await context.newPage()
+  await context.setOffline(true)
+  for (const [html, count] of [
+    [one, 1],
+    [all, 11],
+  ]) {
+    await offline.goto('about:blank')
+    await offline.setContent(html)
+    await expect(offline.locator('option')).toHaveCount(count)
+    await expect(offline.getByRole('heading', { name: 'The last van' })).toBeVisible()
+    for (let i = 0; i < 2; i++) {
+      await offline.getByText('Ask the key question').click()
+      const fits = await offline.getByText('All six wrapped cases fit in the van.').isVisible()
+      await offline
+        .getByRole('button', { name: fits ? 'Send the van' : 'Book the larger truck' })
+        .click()
+      if (!i) await offline.getByText(/Change one fact/).click()
+    }
+    await expect(offline.getByText('2 of 2 checked and solved')).toBeVisible()
+    if (count > 1) {
+      for (let i = 0; i < count; i++) {
+        await offline.locator('select').selectOption(String(i))
+        await expect(offline.getByText('Ask the key question')).toBeVisible()
+      }
+    }
+  }
 })

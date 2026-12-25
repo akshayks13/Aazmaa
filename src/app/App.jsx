@@ -11,9 +11,11 @@ import { Studio } from '../features/studio/Studio'
 import { Practice } from '../features/practice/Practice'
 import { Lobby } from '../features/rooms/Lobby'
 import { Room } from '../features/rooms/Room'
+import { Teach } from '../features/teach/Teach'
 import { Home, Help } from './Home'
 export function App() {
   const [lang, setLang] = useLocal('lang', 'en'),
+    [lessons, saveLessons] = useLocal('lessons', []),
     [history, saveHistory] = useLocal('history', []),
     [practices, savePractices] = useLocal('practices', []),
     [cases, saveCases] = useLocal('cases', []),
@@ -46,6 +48,8 @@ export function App() {
     return () => window.removeEventListener('hashchange', change)
   }, [])
   const state = {
+    lessons,
+    saveLessons,
     practices,
     savePractices,
     lang,
@@ -106,6 +110,8 @@ export function App() {
           <Progress />
         ) : route === 'studio' ? (
           <Studio tailoring={id === 'tailoring'} />
+        ) : route === 'teach' ? (
+          <Teach id={id} />
         ) : route === 'practice' ? (
           <Practice id={id} />
         ) : route === 'room' ? (
@@ -130,25 +136,28 @@ export function App() {
               <p className="eyebrow">Conversation settings</p>
               <h2>Choose a language</h2>
               <p>
-                Built-in wedding dialogue and voice playback use this language. For other cases, use the
-                translate button in live mode. Controls stay in English.
+                Live translation and audio use your selection. Wedding dialogue has English, Hindi and
+                Kannada scripts. Other languages use the English script with translation and audio on
+                demand. Controls stay in English.
               </p>
-              {Object.entries(langNames).map(([l, text]) => (
-                <button
-                  key={l}
-                  className="rowBtn"
-                  onClick={() => {
-                    setLang(l)
-                    dialog(null)
-                  }}
-                >
-                  {text}
-                  {lang === l && <Check />}
-                </button>
-              ))}
+              <div className="languageGrid">
+                {Object.entries(langNames).map(([l, text]) => (
+                  <button
+                    key={l}
+                    className="rowBtn"
+                    onClick={() => {
+                      setLang(l)
+                      dialog(null)
+                    }}
+                  >
+                    {text}
+                    {lang === l && <Check />}
+                  </button>
+                ))}
+              </div>
               <p className="note">
                 {live
-                  ? 'Live mode sends recorded questions and selected text to Sarvam for transcription, intent matching and speech. Review the transcript before sending.'
+                  ? 'Live mode sends recorded questions and selected text to Sarvam for transcription, matching, rule testing, translation and speech. Review the transcript before sending.'
                   : 'Local mode uses scripted customer replies and your device’s available voices. Add SARVAM_API_KEY to .env and restart for Saaras, Bulbul and Sarvam 105B.'}
               </p>
             </>

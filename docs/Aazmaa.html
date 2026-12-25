@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Aazmaa · Two decisions</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fbf8f2;
+        color: #331f31;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(92%, 700px);
+        margin: 26px auto 50px;
+        overflow-wrap: anywhere;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      b {
+        font:
+          700 30px Georgia,
+          serif;
+        letter-spacing: -1.3px;
+      }
+      b span {
+        color: #bd4519;
+      }
+      small {
+        color: #735962;
+        font-size: 13px;
+      }
+      select,
+      button {
+        font: inherit;
+        border: 1px solid #decdbe;
+        color: inherit;
+        border-radius: 12px;
+        padding: 12px;
+        background: #fffdf9;
+        cursor: pointer;
+        max-width: 100%;
+      }
+      select {
+        font-size: 14px;
+        text-overflow: ellipsis;
+      }
+      article {
+        margin: 22px 0 14px;
+        border: 1px solid #eaded0;
+        background: #fffdf9;
+        border-radius: 22px;
+        padding: clamp(18px, 5vw, 34px);
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+        margin: 12px 0;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 44px);
+      }
+      h2 {
+        font-size: 26px;
+      }
+      h3 {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #a33b19;
+        margin: 2px 0 10px;
+      }
+      p {
+        margin: 9px 0 16px;
+      }
+      button {
+        display: block;
+        width: 100%;
+        font-weight: 600;
+        text-align: left;
+        margin: 10px 0;
+        padding: 14px 18px;
+      }
+      button:hover {
+        border-color: #bd4519;
+      }
+      button.primary {
+        background: #46253f;
+        color: #fffaf1;
+        text-align: center;
+      }
+      button.gold {
+        background: #ffbc5d;
+        border-color: #ffbc5d;
+        text-align: center;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #cb682f;
+        outline-offset: 3px;
+      }
+      .fact,
+      .summary {
+        background: #f6ecde;
+        padding: 16px 20px;
+        border-radius: 14px;
+        margin: 14px 0;
+      }
+      .fact p,
+      .summary p {
+        margin: 6px 0;
+      }
+      .right {
+        color: #19664e;
+      }
+      section:focus {
+        outline: 0;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b><span>✺</span> Aazmaa</b
+        ><select aria-label="Choose a case" id="catalogue"></select>
+      </header>
+      <article>
+        <h3 id="round"></h3>
+        <h1 id="title"></h1>
+        <p id="opening"></p>
+        <section tabindex="-1" id="scene" aria-live="polite"></section>
+      </article>
+      <small>Offline practice · Everything runs in this tab. Close it to clear your attempts.</small>
+      <noscript>Enable JavaScript in your browser to play the two situations.</noscript>
+    </main>
+    <script type="application/json" id="cases">
+      [{"title":"The last van","field":"Logistics","opening":"A museum needs six display cases by 4 pm. Our van can make one trip. A larger truck is available for an extra ₹900.","question":"How many cases fit in the van with the protective wrapping?","alternatives":[{"fact":"All six wrapped cases fit in the van.","action":"Send the van","consequence":"One trip delivers all six and saves ₹900."},{"fact":"Only four wrapped cases fit in the van.","action":"Book the larger truck","consequence":"Paying ₹900 avoids leaving two cases behind."}],"lesson":"Check packed dimensions before choosing a vehicle. The item count alone tells you very little."},{"title":"The silent teammate","field":"Leadership","opening":"A colleague was interrupted twice in a meeting. Afterwards they say, “I didn’t get to finish. You’re leading the next session.”","question":"Would you like to present the idea yourself or have me share a written note?","alternatives":[{"fact":"“I’d like to finish it myself if you can give me uninterrupted time.”","action":"I’ll reserve the first five minutes for you and hold questions until you finish.","consequence":"A protected turn gives your colleague the floor. Speaking on their behalf would take it away again."},{"fact":"“I don’t want the spotlight. Could you share this note without my name?”","action":"I’ll read the note anonymously and leave you out of the discussion unless you join in.","consequence":"The team hears the idea while the colleague controls their involvement. A surprise invitation would put them on the spot."}],"lesson":"Make room for a person’s own preference before acting as their advocate."},{"title":"A call from home","field":"Family","opening":"“I had a miserable day. They rejected my application again.” Your sister pauses and waits for you to respond.","question":"Would it help if I listened, or would you like to work through the next step together?","alternatives":[{"fact":"“Just listen for a while. I’ve already decided what to do.”","action":"I’m here. What was the hardest part of today?","consequence":"You give her space to be heard. Planning a fix would ignore the kind of support she asked for."},{"fact":"“Can we work on my next application together right now?”","action":"Let’s open it together. Which section would you like to start with?","consequence":"You offer the practical help she requested while letting her set the agenda."}],"lesson":"Ask what kind of support is wanted before offering advice."},{"title":"A question from the back","field":"Public speaking","opening":"Halfway through a presentation, a listener interrupts. “I don’t follow that number. Can we go back?” You have a minute to respond.","question":"Is the definition unclear, or are you questioning the source of the number?","alternatives":[{"fact":"“What exactly counts as an active participant?”","action":"I’ll define the term and walk through one example.","consequence":"A worked example clarifies the measure. A source list alone would leave the definition unclear."},{"fact":"“I understand the term. Where did this figure come from?”","action":"Let me show you the source and when the survey was conducted.","consequence":"The audience can check the origin of the figure. Repeating the definition would miss the question."}],"lesson":"Clarify the objection before defending a claim."},{"title":"Before the interview","field":"Journalism","opening":"An organiser offers a first-hand account for your local paper. “I can tell you what happened at the meeting.”","question":"May I quote you by name or is this for background only?","alternatives":[{"fact":"“You may quote me by name. Please check my spelling.”","action":"I’ll confirm your name and mark these comments as attributable.","consequence":"Both parties now understand how the interview will be used."},{"fact":"“Background only. Please don’t quote or identify me.”","action":"I won’t quote or identify you. I’ll look for an independent source.","consequence":"You preserve the agreed ground rules while pursuing verification."}],"lesson":"Set explicit expectations about attribution before taking a statement."},{"title":"The first offer","field":"Negotiation","opening":"A recruiter calls. “We’d like you to join our team. Can you start on Monday?” Starting later or working remotely for the first week would both work for you.","question":"Is Monday a fixed training date, or is the start date flexible?","alternatives":[{"fact":"“The whole cohort trains online on Monday. You may travel after that.”","action":"Can I join online on Monday and relocate after training?","consequence":"The proposal preserves the mandatory group session."},{"fact":"“The first day must be in person, but you can start a week later.”","action":"Could we set my in-person start for the following Monday?","consequence":"The later date respects the in-person requirement and leaves time for travel."}],"lesson":"Separate the fixed term from the flexible term before making a counteroffer."},{"title":"The quiet classroom","field":"Teaching","opening":"A learner gets every written fraction question wrong. You have ten minutes before the next lesson.","question":"Can the learner show one half with objects without reading the question?","alternatives":[{"fact":"The learner cannot split six counters into two equal groups.","action":"Practise equal groups with counters","consequence":"Working with counters addresses the missing concept directly."},{"fact":"The learner divides the counters correctly but misreads the word “half”.","action":"Connect the written words to the groups","consequence":"The learner can now connect a familiar operation to the question on the page."}],"lesson":"Change how you ask before concluding what someone does or does not understand."},{"title":"One take left","field":"Photography","opening":"A dancer wants a full-length festival video and a vertical teaser. The stage lights go off in ten minutes. You have one camera.","question":"Does the festival require an uncut recording of the entire performance?","alternatives":[{"fact":"A continuous wide shot is mandatory. A cropped teaser is acceptable.","action":"Record a locked wide shot and crop the teaser","consequence":"The submission stays eligible and the dancer gets both files."},{"fact":"There is no continuity requirement. The teaser must include a separate close-up.","action":"Shoot a wide sequence and a separate close-up","consequence":"The edited main video and dedicated teaser meet both requirements."}],"lesson":"Learn which deliverable can be adapted before spending your only take."},{"title":"The early arrival","field":"Hospitality","opening":"A guest arrives at 8 am after an overnight train. Their room is ready at noon. Only one paid day room is left.","question":"Does the guest need a private room to sleep or just luggage storage?","alternatives":[{"fact":"They only need to leave two bags before a meeting.","action":"Offer free luggage storage","consequence":"The guest leaves on time and the day room stays available."},{"fact":"They need a private place to sleep and accept the day rate.","action":"Offer the paid day room","consequence":"The guest gets four hours of rest at the agreed price."}],"lesson":"Ask what the guest needs to accomplish before selling an upgrade."},{"title":"Shelf space","field":"Retail","opening":"You have ₹2,000 for a notebook restock. Buy 100 for ₹2,000 or 40 for ₹1,000. The print becomes obsolete this Friday.","question":"How many notebooks have confirmed orders before Friday?","alternatives":[{"fact":"There are 95 confirmed orders and no later delivery is possible.","action":"Buy 100 notebooks","consequence":"The smaller lot would leave 55 orders unfilled."},{"fact":"Only 35 are ordered. No walk-in sales are expected.","action":"Buy 40 notebooks","consequence":"Both lots meet demand. The smaller lot leaves ₹1,000 for other stock."}],"lesson":"A lower unit price can cost more overall. Check confirmed demand and expiry."},{"title":"The festival poster","field":"Design","opening":"A client wants 500 posters tomorrow. The printer closes in an hour and offers either one fixed print or a version with a blank date panel.","question":"Has the event date been confirmed in writing?","alternatives":[{"fact":"The venue confirmed the date in writing. The client wants a finished print.","action":"Print the complete dated poster","consequence":"The team avoids an extra finishing step."},{"fact":"The venue may postpone. The client can add the date locally.","action":"Leave the date panel blank","consequence":"All 500 copies can still be used after a date change."}],"lesson":"Separate stable details from uncertain ones before committing to a permanent format."}]
+    </script>
+    <script>
+      'use strict'
+      const el = (id) => document.getElementById(id)
+      const cases = JSON.parse(el('cases').textContent)
+      const menu = el('catalogue'),
+        scene = el('scene')
+      cases.forEach((item, i) => menu.add(new Option(item.title, i)))
+      menu.hidden = cases.length === 1
+      menu.onchange = start
+      let item, side, first, attempts
+      function add(parent, tag, text, css = '') {
+        const node = document.createElement(tag)
+        if (text) node.textContent = text
+        node.className = css
+        parent.append(node)
+        return node
+      }
+      function button(text, fn, css) {
+        add(scene, 'button', text, css).onclick = fn
+      }
+      function start() {
+        item = cases[menu.selectedIndex]
+        side = Math.random() < 0.5 ? 0 : 1
+        first = Math.random() < 0.5 ? 0 : 1
+        attempts = []
+        el('title').textContent = item.title
+        el('opening').textContent = item.opening
+        draw(false)
+      }
+      function draw(asked) {
+        scene.replaceChildren()
+        el('round').textContent = item.field + ' · Situation ' + (attempts.length + 1) + ' of 2'
+        if (asked) {
+          const block = add(scene, 'div', '', 'fact')
+          add(block, 'strong', item.question)
+          add(block, 'p', item.alternatives[side].fact)
+        } else {
+          add(
+            scene,
+            'p',
+            attempts.length
+              ? 'The request is the same. One hidden fact has changed.'
+              : 'Before you commit, decide what information you still need.',
+          )
+          button('Ask the key question', () => draw(true), 'primary')
+        }
+        add(scene, 'h3', asked ? 'Make your decision' : 'Or decide without asking')
+        for (const i of [first, 1 - first]) button(item.alternatives[i].action, () => decide(i, asked))
+        scene.focus({ preventScroll: true })
+      }
+      function decide(choice, asked) {
+        const correct = choice === side
+        const active = item.alternatives[side]
+        attempts.push({ active, chosen: item.alternatives[choice].action, ok: correct && asked })
+        scene.replaceChildren()
+        add(
+          scene,
+          'h2',
+          !correct
+            ? 'A missed constraint'
+            : asked
+              ? 'A well-founded decision'
+              : 'Right choice, unverified assumption',
+          correct && asked ? 'right' : '',
+        )
+        add(scene, 'p', active.fact)
+        add(scene, 'strong', 'Recommended action · ' + active.action)
+        add(scene, 'p', active.consequence)
+        if (attempts.length === 1) {
+          button(
+            'Change one fact →',
+            () => {
+              side = 1 - side
+              draw(false)
+            },
+            'gold',
+          )
+        } else {
+          add(scene, 'h2', 'What changed?')
+          for (const a of attempts) {
+            const box = add(scene, 'div', '', 'summary')
+            add(box, 'strong', a.active.fact)
+            add(box, 'p', 'You chose “' + a.chosen + '”')
+          }
+          add(scene, 'h3', attempts.filter((a) => a.ok).length + ' of 2 checked and solved')
+          add(scene, 'p', item.lesson)
+          if (cases.length > 1)
+            button(
+              'Try another case →',
+              () => {
+                menu.selectedIndex = (menu.selectedIndex + 1) % cases.length
+                start()
+              },
+              'gold',
+            )
+          button('Play again', start)
+        }
+        scene.focus()
+      }
+      start()
+    </script>
+  </body>
+</html>

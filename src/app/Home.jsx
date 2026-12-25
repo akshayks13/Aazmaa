@@ -6,6 +6,7 @@ import {
   UsersRound,
   ArrowRight,
   Clock3,
+  GitFork,
   Play,
   ChevronDown,
   Layers,
@@ -65,13 +66,17 @@ export function Home() {
       <section className="welcome">
         <div>
           <h1>Practise real decisions.</h1>
-          <p>Practise a difficult conversation, run a business or learn a craft.</p>
+          <p>Ask the missing question. Make a decision. Teach someone when to do the opposite.</p>
         </div>
         <a className="btn light" href="#studio">
           Teach from experience <ArrowRight />
         </a>
       </section>
       <nav className="paths" aria-label="Start practising">
+        <a href="#teach/delivery" className="teachLink">
+          <GitFork />
+          Teach an apprentice
+        </a>
         <a href="#practice/leadership">
           <UsersRound />
           Lead a meeting

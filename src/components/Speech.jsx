@@ -1,3 +1,5 @@
+import { sourceLanguage } from '../../shared/languages'
+import { translatedLine } from '../lib/translation'
 import { useRef, useEffect, useState } from 'react'
 import { Mic, LoaderCircle, Square, Volume2, Languages } from 'lucide-react'
 import { api } from '../lib/api'
@@ -82,30 +84,42 @@ export function Record({ onText, disabled = false }) {
     </button>
   )
 }
-export function Speak({ text }) {
+let activeAudio
+let requestId = 0
+export function Speak({ text, translated = false }) {
   const { live, lang, notify } = useApp()
   const [busy, set] = useState(false)
   const player = useRef(null)
+  const token = useRef(null)
   useEffect(
     () => () => {
+      token.current = null
       player.current?.pause()
       window.speechSynthesis?.cancel()
     },
-    [text],
+    [text, lang],
   )
   async function speak() {
     if (busy) return
     try {
       set(true)
       if (live) {
-        const { audio } = await api('ai/speech', { text, lang })
+        const request = ++requestId
+        token.current = request
+        activeAudio?.pause()
+        const spoken = translated ? text : await translatedLine(text, lang)
+        if (token.current !== request || request !== requestId) return
+        const { audio } = await api('ai/speech', { text: spoken, lang })
+        if (token.current !== request || request !== requestId) return
         player.current?.pause()
         const p = (player.current = new Audio('data:audio/wav;base64,' + audio))
+        activeAudio = p
         await p.play()
       } else {
         if (!window.speechSynthesis) throw Error('No local voice available. Use the transcript.')
         const u = new SpeechSynthesisUtterance(text)
-        u.lang = lang + '-IN'
+        const source = sourceLanguage(text, lang)
+        u.lang = (source === 'od' ? 'or' : source) + '-IN'
         u.rate = 0.92
         u.onerror = (e) => {
           if (!['interrupted', 'canceled'].includes(e.error))
@@ -122,6 +136,7 @@ export function Speak({ text }) {
   }
   return (
     <button
+      type="button"
       className="icon"
       title={live ? 'Listen with Bulbul' : 'Listen with device voice'}
       aria-label="Read aloud"
@@ -132,22 +147,28 @@ export function Speak({ text }) {
   )
 }
 export function Translated({ text }) {
-  const { live, lang, notify } = useApp(),
-    [trans, show] = useState(''),
+  const { live, lang } = useApp()
+  if (!live || sourceLanguage(text, lang) === lang) return <>{text} </>
+  return <Translation key={JSON.stringify([text, lang])} text={text} lang={lang} />
+}
+function Translation({ text, lang }) {
+  const { notify } = useApp()
+  const [trans, show] = useState(''),
     [busy, set] = useState(false)
-  useEffect(() => show(''), [text, lang])
+
   return (
     <>
       {text}{' '}
-      {live && (
+      {!trans && (
         <button
+          type="button"
           className="inlineIcon"
           disabled={busy}
           title="Translate"
           onClick={async () => {
             set(true)
             try {
-              show((await api('ai/translate', { text, lang })).text)
+              show(await translatedLine(text, lang))
             } catch (e) {
               notify(e.message)
             } finally {
@@ -160,7 +181,7 @@ export function Translated({ text }) {
       )}
       {trans && (
         <small style={{ display: 'block' }}>
-          {trans} <Speak text={trans} />
+          {trans} <Speak text={trans} translated />
         </small>
       )}
     </>

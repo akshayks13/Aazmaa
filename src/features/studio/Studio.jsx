@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowRight, Download, Trash2 } from 'lucide-react'
 import { practiceSchema } from '../../../shared/practice'
 import { api } from '../../lib/api'
+import { downloadCase } from '../practice/download'
 import { Record, Speak } from '../../components/Speech'
 import { useApp } from '../../app/context'
 import { Studio as TailoringStudio } from './TailoringStudio'
@@ -12,16 +13,6 @@ const empty = {
   question: '',
   alternatives: [0, 1].map(() => ({ fact: '', action: '', consequence: '' })),
   lesson: '',
-}
-function download(item) {
-  const blob = new Blob([JSON.stringify(practiceSchema.parse(item), null, 2)], {
-    type: 'application/json',
-  })
-  const link = document.createElement('a')
-  link.href = URL.createObjectURL(blob)
-  link.download = 'aazmaa-case.json'
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(link.href), 5000)
 }
 export function Studio({ tailoring }) {
   return (
@@ -264,15 +255,24 @@ function Author() {
           </button>
         </div>
       </form>
+      {practices.length > 0 && (
+        <p className="note">
+          Download a playable HTML file for a learner, or use the arrow to export editable JSON. Both
+          include the answer key. Your story, recording and attempts stay here.
+        </p>
+      )}
       {practices.map((item) => (
         <div className="rowBtn" key={item.id}>
           <a href={'#practice/' + item.id}>{item.title}</a>
           <div className="line">
+            <button type="button" className="btn light" onClick={() => downloadCase(item, true)}>
+              Play offline
+            </button>
             <button
               type="button"
               className="icon"
               aria-label="Export case"
-              onClick={() => download(item)}
+              onClick={() => downloadCase(item)}
             >
               <Download />
             </button>

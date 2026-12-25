@@ -103,7 +103,7 @@ const match = [
   ],
 ]
 export function customer(job, lang, scenario) {
-  const l = ['en', 'hi', 'kn'].indexOf(lang)
+  const l = Math.max(0, ['en', 'hi', 'kn'].indexOf(lang))
   const strings = lines[job].map((t) => t[l].replace('@', scenario.trim))
   if (scenario.strict && job === 2)
     for (let i of [2, 4, 6])
