@@ -219,3 +219,30 @@ test('an interview follow-up is included in the draft and still requires author 
   await page.getByLabel('Case title').fill('A modified case')
   await expect(page.getByText('Save & play')).toBeDisabled()
 })
+
+test('unverified tailoring length requires an explicit choice and fresh review', async ({ page }) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  await page.route('**/api/ai/draft', (r) =>
+    r.fulfill({
+      json: { title: 'Bag', opening: 'A bag, please.', lesson: 'Measure first.', trim: 5 },
+    }),
+  )
+  await page.goto('/#studio/tailoring')
+  await page
+    .getByPlaceholder('Describe a job in your own language…')
+    .fill('Save 25 cm from this cloth.')
+  const consent = page.getByRole('checkbox')
+  await consent.check()
+  await page.getByText('Draft with Sarvam').click()
+  await expect(page.getByText(/couldn’t verify the strip/)).toBeVisible()
+  await expect(consent).not.toBeChecked()
+  await expect(consent).toBeDisabled()
+  const save = page.getByRole('button', { name: 'Save & play' })
+  await expect(save).toBeDisabled()
+  await page.getByLabel(/Extra strip/).fill('25')
+  await expect(page.getByText(/job needs 105 cm/)).toBeVisible()
+  await consent.check()
+  await expect(save).toBeEnabled()
+  await page.getByLabel(/Extra strip/).fill('5')
+  await expect(save).toBeDisabled()
+})

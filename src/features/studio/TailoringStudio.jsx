@@ -1,3 +1,4 @@
+import { verifiedStrip } from '../../../shared/strip'
 import { useState } from 'react'
 import { PenLine, Trash2, ArrowRight } from 'lucide-react'
 import { canFinish, moves } from '../../../shared/rules'
@@ -9,9 +10,14 @@ export function Studio() {
   const [draft, edit] = useState({ title: '', opening: '', lesson: '', trim: 20, story: '' })
   const [busy, wait] = useState(false),
     [question, ask] = useState('What would make you change your mind about the first cut?')
-  const field = (k, v) => edit((old) => ({ ...old, [k]: v }))
+  const [reviewed, review] = useState(false)
+  const field = (k, v) => {
+    review(false)
+    edit((old) => ({ ...old, [k]: v }))
+  }
   async function extract() {
     wait(true)
+    review(false)
     try {
       const c = await api('ai/draft', { text: draft.story })
       edit((old) => ({
@@ -19,18 +25,20 @@ export function Studio() {
         title: c.title || '',
         opening: c.opening || '',
         lesson: c.lesson || '',
-        trim: Number.isInteger(c.trim) ? c.trim : old.trim,
+        trim: verifiedStrip(old.story, c.trim),
       }))
-      if (c.question) ask(c.question)
+      ask(c.question || 'Check the strip length against the original story.')
     } catch (e) {
       notify(e.message)
     } finally {
       wait(false)
     }
   }
-  const possible = moves([]).filter((i) => canFinish([i], +draft.trim))
+  const missing = draft.trim == null
+  const possible = missing ? [] : moves([]).filter((i) => canFinish([i], +draft.trim))
   function publish(e) {
     e.preventDefault()
+    if (missing || !reviewed || busy) return
     if (!draft.title.trim() || !draft.lesson.trim() || !draft.opening.trim())
       return notify('Fill in the three case fields.')
     const id = Date.now().toString()
@@ -62,12 +70,13 @@ export function Studio() {
           </p>
           <textarea
             rows="5"
+            disabled={busy}
             value={draft.story}
             placeholder="Describe a job in your own language…"
             onChange={(e) => field('story', e.target.value)}
           />
           <div className="actions">
-            <Record onText={(text) => field('story', draft.story + ' ' + text)} />
+            <Record disabled={busy} onText={(text) => field('story', draft.story + ' ' + text)} />
             {live ? (
               <button
                 type="button"
@@ -85,22 +94,34 @@ export function Studio() {
           <h3>2. Set the constraint</h3>
           <p>Two 40 cm panels. One 100 cm border. How much unbroken trim must remain?</p>
           <label>
-            Extra strip · {draft.trim} cm
+            Extra strip · {missing ? 'Set the length' : draft.trim + ' cm'}
             <input
               type="range"
               min={5}
               max={35}
-              value={draft.trim}
+              value={draft.trim ?? 20}
               onChange={(e) => field('trim', +e.target.value)}
             />
           </label>
-          <p className="note" role="status">
-            {possible.length
-              ? possible.length + ' of 61 first cuts can work. Example offset: ' + possible[0] + ' cm.'
-              : 'The job needs ' +
-                (80 + Number(draft.trim)) +
-                ' cm. This exercise will test whether learners decline before cutting.'}
-          </p>
+          {missing ? (
+            <div role="alert">
+              We couldn’t verify the strip length. Check the story and move the slider, or
+              <button type="button" className="btn light" onClick={() => field('trim', 20)}>
+                Use 20 cm
+              </button>
+            </div>
+          ) : (
+            <p className="note" role="status">
+              {possible.length
+                ? possible.length +
+                  ' of 61 first cuts can work. Example offset: ' +
+                  possible[0] +
+                  ' cm.'
+                : 'The job needs ' +
+                  (80 + Number(draft.trim)) +
+                  ' cm. This exercise will test whether learners decline before cutting.'}
+            </p>
+          )}
         </div>
         <div className="panel">
           <h3>3. Review the case</h3>
@@ -163,10 +184,20 @@ export function Studio() {
             </>
           )}
           <label className="consent">
-            <input type="checkbox" required />I reviewed this story, the two bordered faces and the
-            extra {draft.trim} cm strip. I have permission to use this material.
+            <input
+              type="checkbox"
+              checked={reviewed}
+              onChange={(e) => review(e.target.checked)}
+              disabled={busy || missing}
+              required
+            />
+            I reviewed this story, the two bordered faces and the extra{' '}
+            {missing ? '' : draft.trim + ' cm '}strip. I have permission to use this material.
           </label>
-          <button className="btn primary" disabled={busy || draft.trim < 5 || draft.trim > 35}>
+          <button
+            className="btn primary"
+            disabled={busy || missing || !reviewed || draft.trim < 5 || draft.trim > 35}
+          >
             Save & play <ArrowRight />
           </button>
           <p>

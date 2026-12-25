@@ -30,3 +30,16 @@ test('number changes in translation are rejected', () => {
   assert.throws(() => checkNumbers('25 cm', '20 सेमी'))
   assert.equal(checkNumbers('₹3,500 for 200', '200 के लिए ₹3500'), '200 के लिए ₹3500')
 })
+
+test('only prefill a supported keepsake length, never the shortfall', async () => {
+  const { verifiedStrip } = await import('../shared/strip.ts')
+  const story = 'Save 25 cm after two 40 cm panels from 100 cm. That needs 105 cm.'
+  assert.equal(verifiedStrip(story, 5), null)
+  assert.equal(verifiedStrip(story, 25), null) // More than one non-panel length, require review.
+  assert.equal(verifiedStrip('Save 25 cm after two 40 cm panels from 100 cm.', 25), 25)
+  assert.equal(verifiedStrip('१५ सेमी', 15), 15)
+  assert.equal(verifiedStrip('೨೫ ಸೆಂಮೀ', 25), 25)
+  assert.equal(verifiedStrip('25.5 cm', 5), null)
+  assert.equal(verifiedStrip('35 cm or 25 cm', 25), null)
+  assert.equal(verifiedStrip('Save some cloth', 20), null)
+})
