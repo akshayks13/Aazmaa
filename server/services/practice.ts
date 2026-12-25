@@ -1,4 +1,4 @@
-import { normalizeDigits } from '../../shared/languages.ts'
+export { checkNumbers } from '../../shared/translation.ts'
 import { practiceSchema } from '../../shared/practice.ts'
 
 export const draftInstructions = `Turn a workplace story into a two-variant practice exercise. Return only JSON:
@@ -14,15 +14,4 @@ export function parseDraft(raw: string) {
   } catch {
     throw Error('The draft needs more detail. Describe what changed the decision and try again.')
   }
-}
-export function checkNumbers(original: string, translation: string) {
-  const numbers = (s: string) =>
-    normalizeDigits(s)
-      .replace(/(?<=\d),(?=\d)/g, '')
-      .match(/\d+(?:\.\d+)?/g)
-      ?.sort()
-      .join('|')
-  if (numbers(original) !== numbers(translation))
-    throw Error('Numbers changed in translation. Review the original text.')
-  return translation
 }

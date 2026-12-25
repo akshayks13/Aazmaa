@@ -1,3 +1,4 @@
+import { translateLine } from '../../shared/translation'
 import { sourceLanguage } from '../../shared/languages'
 import { api } from './api'
 
@@ -9,15 +10,12 @@ export async function translatedLine(text, lang) {
   const key = JSON.stringify([text, lang])
   if (!translations.has(key)) {
     if (translations.size >= 80) translations.delete(translations.keys().next().value)
-    const result = api('ai/translate', { text, lang })
-      .then((r) => {
-        if (!r.text) throw Error('Translation unavailable.')
-        return r.text
-      })
-      .catch((error) => {
+    const result = translateLine(text, (input) => api('ai/translate', { text: input, lang })).catch(
+      (error) => {
         translations.delete(key)
         throw error
-      })
+      },
+    )
     translations.set(key, result)
   }
   return translations.get(key)

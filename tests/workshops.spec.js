@@ -297,7 +297,7 @@ test('translated playback uses the selected voice and reuses the displayed trans
 }) => {
   await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
   let count = 0
-  const text = 'ஒரு பெரிய வண்டி வேண்டும்.'
+  const text = 'மாலை 4 மணிக்கு ஒரு பெரிய வண்டி வேண்டும். கட்டணம் ₹900.'
   await page.route('**/api/ai/translate', (r) => {
     count++
     return r.fulfill({ json: { text } })
@@ -443,4 +443,31 @@ test('studio requires explicit upload and review before adding an order or voice
   await page.getByText('Add to story').click()
   await expect(story).toHaveValue('Print 501 posters\nLeave it blank.')
   expect(scans).toBe(1)
+})
+
+test('a second numeric mismatch blocks speech instead of playing a changed amount', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  let speech = 0
+  const queries = []
+  await page.route('**/api/ai/translate', (r) => {
+    queries.push(r.request().postDataJSON().text)
+    return r.fulfill({
+      status: 400,
+      json: { error: 'Numbers changed in translation. Review the original text.' },
+    })
+  })
+  await page.route('**/api/ai/speech', (r) => {
+    speech++
+    return r.abort()
+  })
+  await page.goto('/#practice/delivery')
+  await page.locator('.lang').click()
+  await page.getByText('മലയാളം', { exact: true }).click()
+  await page.getByLabel('Read aloud', { exact: true }).first().click()
+  await expect(page.getByText(/Numbers changed/)).toBeVisible()
+  expect(queries).toHaveLength(2)
+  expect(queries[1]).toContain('₹[900]')
+  expect(speech).toBe(0)
 })

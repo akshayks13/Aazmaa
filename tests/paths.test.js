@@ -89,3 +89,32 @@ test('coach receives only selected attempt fields and cannot set a grade', () =>
   })
   assert.throws(() => parseCoach('{"score":10}'))
 })
+
+test('translation retries a changed number only once and checks every marked amount', async () => {
+  const { translateLine, numberWarning } = await import('../shared/translation.ts')
+  const inputs = []
+  const result = await translateLine('6 cases for ₹1,200', async (text) => {
+    inputs.push(text)
+    if (inputs.length === 1) throw Error(numberWarning)
+    return { text: '₹[1,200] में [६] बक्से' }
+  })
+  assert.equal(result, '₹1,200 में 6 बक्से')
+  assert.deepEqual(inputs, ['6 cases for ₹1,200', '[6] cases for ₹[1,200]'])
+  for (const bad of ['[7] boxes', 'six boxes', '[6] and [6] boxes', '[6] boxes for 8 people']) {
+    let calls = 0
+    await assert.rejects(
+      translateLine('6 boxes', async () => ({ text: ++calls === 1 ? 'six boxes' : bad })),
+      /Numbers changed/,
+    )
+    assert.equal(calls, 2)
+  }
+  let calls = 0
+  await assert.rejects(
+    translateLine('6 boxes', async () => {
+      calls++
+      throw Error('offline')
+    }),
+    /offline/,
+  )
+  assert.equal(calls, 1)
+})
