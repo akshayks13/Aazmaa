@@ -1,3 +1,4 @@
+import { fieldCases } from '../practice/fieldCases'
 import { useState, useEffect, useRef } from 'react'
 import { ArrowRight, CheckCircle2, CircleHelp, GitFork, PencilLine, XCircle } from 'lucide-react'
 import { assessRule } from '../../../shared/teaching'
@@ -6,7 +7,7 @@ import { api } from '../../lib/api'
 import { Record, Speak, Translated } from '../../components/Speech'
 import { Back } from '../../components/Replay'
 import { catalogue } from '../practice/catalogue'
-import { nextPractice } from '../practice/transfer'
+import { nextPractice, fieldTestFor } from '../practice/transfer'
 
 function Line({ text }) {
   return (
@@ -18,7 +19,7 @@ function Line({ text }) {
 
 export function Teach({ id }) {
   const { practices, live, notify, lessons, saveLessons, history } = useApp()
-  const item = [...catalogue, ...practices].find((c) => c.id === id)
+  const item = [...catalogue, ...fieldCases, ...practices].find((c) => c.id === id)
   const previous = lessons.find((l) => l.caseId === id)
   const [rule, edit] = useState(previous?.rule || '')
   const [selfCheck, map] = useState(false)
@@ -39,6 +40,7 @@ export function Teach({ id }) {
       </>
     )
   const options = order.map((i) => item.alternatives[i].action)
+  const challenge = fieldTestFor(id)
   const next = nextPractice(
     id,
     history.filter((h) => h.independent).map((h) => h.practice),
@@ -250,10 +252,16 @@ export function Teach({ id }) {
             >
               Revise my rule
             </button>
-            {next && (
-              <a className="btn primary" href={'#practice/' + next.id}>
-                Try it in {next.field.toLowerCase()} <ArrowRight />
+            {challenge && report.matched === 2 ? (
+              <a className="btn primary" href={'#practice/' + challenge.id}>
+                Field test in {challenge.field.toLowerCase()} <ArrowRight />
               </a>
+            ) : (
+              next && (
+                <a className="btn primary" href={'#practice/' + next.id}>
+                  Try it in {next.field.toLowerCase()} <ArrowRight />
+                </a>
+              )
             )}
           </div>
         </section>

@@ -29,6 +29,7 @@ async function handler(req: http.IncomingMessage, res: http.ServerResponse) {
           '.svg': 'image/svg+xml',
           '.woff2': 'font/woff2',
           '.webp': 'image/webp',
+          '.pdf': 'application/pdf',
         }[extname(file)] || 'application/octet-stream',
       )
       return res.end(buf)

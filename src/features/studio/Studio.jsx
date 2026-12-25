@@ -1,3 +1,4 @@
+import { SourceNote } from './SourceNote'
 import { useState } from 'react'
 import { ArrowRight, Download, Trash2 } from 'lucide-react'
 import { practiceSchema } from '../../../shared/practice'
@@ -42,6 +43,13 @@ function Author() {
   function update(value) {
     edit(value)
     review(false)
+  }
+  function changeStory(text) {
+    setStory(text)
+    review(false)
+    setFollowUp('')
+    answer('')
+    ask('')
   }
   async function extract() {
     wait(true)
@@ -131,18 +139,33 @@ function Author() {
         <div className="split">
           <div className="panel">
             <h3>1. Tell the story</h3>
-            <label>
-              What happened?
-              <textarea
-                rows={4}
-                maxLength={2800}
-                placeholder="A customer asked for… I nearly agreed, but first I checked…"
-                value={story}
-                onChange={(e) => setStory(e.target.value)}
+            {live && (
+              <SourceNote
+                busy={busy}
+                story={story}
+                append={(text) => changeStory([story.trim(), text].filter(Boolean).join('\n'))}
               />
-            </label>
+            )}
+            <label htmlFor="work-story">What happened?</label>
+            <textarea
+              id="work-story"
+              rows={4}
+              maxLength={2800}
+              placeholder="A customer asked for… I nearly agreed, but first I checked…"
+              value={story}
+              disabled={busy}
+              onChange={(e) => changeStory(e.target.value)}
+            />
             <div className="actions">
-              <Record disabled={busy} onText={(s) => setStory((old) => (old + ' ' + s).trim())} />
+              <Record
+                disabled={busy}
+                onText={(s) => {
+                  const combined = (story + ' ' + s).trim()
+                  if (combined.length > 2800)
+                    return notify('Shorten the story before adding a recording.')
+                  changeStory(combined)
+                }}
+              />
               {live && !followUp ? (
                 <button
                   type="button"

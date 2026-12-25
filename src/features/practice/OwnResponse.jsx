@@ -3,7 +3,7 @@ import { Send } from 'lucide-react'
 import { useApp } from '../../app/context'
 import { Record, Translated } from '../../components/Speech'
 import { api } from '../../lib/api'
-export function OwnResponse({ item, busy, setBusy, choose }) {
+export function OwnResponse({ item, busy, setBusy, choose, canCommit = true, blind = false }) {
   const { live, notify } = useApp()
   const [answer, setAnswer] = useState('')
   const [pending, setPending] = useState(null)
@@ -60,7 +60,7 @@ export function OwnResponse({ item, busy, setBusy, choose }) {
             </button>
             <button
               className="btn primary"
-              disabled={busy}
+              disabled={busy || !canCommit}
               onClick={() => choose(pending.choice, pending.text)}
             >
               Confirm response
@@ -70,7 +70,9 @@ export function OwnResponse({ item, busy, setBusy, choose }) {
       ) : (
         <p>
           <small>
-            Check how Sarvam understood your reply before committing, or choose an action below.
+            {blind
+              ? 'Check how Sarvam understood your response before committing.'
+              : 'Check how Sarvam understood your reply before committing, or choose an action below.'}
           </small>
         </p>
       )}

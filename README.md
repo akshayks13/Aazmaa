@@ -39,6 +39,49 @@ Compare the previous rule and try the same skill in a different setting. Every t
 
 </details>
 
+## Can the learner use the skill in a different job?
+
+Open **Skill paths** and select **Check capacity**. In the delivery exercise, check whether the wrapped items fit. After an unaided solve, follow **Field test in community radio**. The broadcast has a different constraint. Find the missing fact and explain your choice before you commit.
+
+| Skill | Starting situations | New setting |
+| --- | --- | --- |
+| Check capacity | Logistics, retail and photography | Fit announcements into a one-minute radio break |
+| Find the cause | Teaching, public speaking and hospitality | Help a choir member who misses an entrance |
+| Ask for permission | Leadership, family and journalism | Credit an artist on a gallery label |
+| Negotiate constraints | Job offers and print deadlines | Meet a theatre costume deadline |
+
+In live mode, the field test hides the options until you respond. You can speak or type, check the matched action, explain why and mark your confidence. Using a hint, showing the actions or falling back to local word matching makes it a guided attempt. **Challenge my reasoning** asks a separate model to critique your explanation and ask a follow-up. It cannot change the result. Try **Change one fact** to test your answer.
+
+An unaided solve schedules a review in the app after 24 hours. Returning to a field test opens the opposite situation from the last attempt. Recall requires independent solves of opposite variants at least 24 hours apart. This measures performance on the included exercises only. **My journey** keeps reasoning and feedback in the current browser. **Print progress** in Skill paths creates a summary without raw stories, typed answers or recordings.
+
+<details>
+<summary>See a live field test and coaching response</summary>
+
+![A learner explains why a 78-second rehearsal will overrun a one-minute slot. The coach asks which timing would reverse their choice.](docs/field-test.png)
+
+</details>
+
+## Turn an order or a voice note into a case
+
+In **Creator studio → Any experience → Start from a document or voice note**, choose **Use sample print order** and **Read with Document AI**. Compare the extracted text with the [fictional PDF](public/practice-order.pdf). Edit the wording and add it to the story. You can also add a short voice note, compare the cleaned wording with the transcript and correct any changed names or quantities. Choose **Draft with Sarvam**, review both outcomes and save. Drafts can reveal an answer or get a detail wrong. Check that the opening works for both situations.
+
+The server accepts one PDF page, a JPEG or PNG, or a supported audio clip up to 30 seconds. Files are limited to 3 MB. Selecting a file does not upload it. The read or transcribe button sends it to Sarvam. Use redacted material with permission. The app does not save original files or raw transcripts with the case. Text you approve for case fields can be included in exports. Service processing and retention apply.
+
+## Eight Sarvam integrations
+
+| Service | Working feature | Verification command |
+| --- | --- | --- |
+| Saaras v4 | Transcribe spoken questions, instructions and explanations | `npm run check:sarvam` |
+| Bulbul v4 Flash | Read a case or feedback aloud | `npm run check:languages` |
+| Sarvam Translate v1 | Translate and verify numeric digits before playback | `npm run check:languages` |
+| Sarvam 105B Conversations | Create cases, ask for missing details and interpret questions and decisions | `npm run check:sarvam` |
+| Prism | Apply a learner’s rule independently to two facts | `npm run check:sarvam` |
+| [Document AI](https://docs.sarvam.ai/doc-ai/parse/response-format) | Read a single page, poll completion and recover ordered text blocks | `npm run check:studio` |
+| [Dictate](https://docs.sarvam.ai/api/api-guides-tutorials/dictate/overview) | Review the cleaned wording beside the raw voice-note transcript | `npm run check:studio` |
+| [Token Factory](https://docs.sarvam.ai/api/token-factory) · Gemma 4 | Critique a learner’s reasoning and pose a follow-up after the decision | `npm run check:studio` |
+
+All three live checks send fictional inputs and consume API credits. The ordinary test suite uses no Sarvam credits. The downloadable offline pack contains the 11 starting cases. The full app also includes four field tests, three hands-on workshops and custom cases.
+
 ## One changed fact, a different decision
 
 Can you spot when your usual advice stops working? In **The last van**, a museum needs six cases delivered. One trip is possible. Find out how many cases fit **after wrapping** before paying for a larger truck. Change one fact and play again. In **The quiet classroom**, the same wrong answer calls for a different teaching approach depending on what the learner can do with physical counters.
@@ -75,7 +118,7 @@ For optional live features, copy `.env.example` to `.env`, set `SARVAM_API_KEY` 
 
 ## Development
 
-React 19 and Vite serve the browser app. The Node.js server hosts the API and Vite middleware during development and serves the compiled assets in production. TypeScript checks the shared rules, case definitions and server entry point. Existing React JSX and server JavaScript modules use ESLint and automated tests.
+React 19 and Vite serve the browser app. The Node.js server hosts the API and Vite middleware during development and serves the compiled assets in production. TypeScript checks the shared rules, case definitions, review scheduler and backend services for coaching and document intake. The server uses pdf-lib for page counts and Zod for structured response validation. Existing React JSX and server JavaScript modules use ESLint and automated tests.
 
 | Location | Responsibility |
 | --- | --- |
@@ -96,7 +139,7 @@ Run `npm run build:sampler` after changing the offline template or built-in case
 
 ## Scope of the design brief
 
-The sections below describe the intended product. The prototype includes the apprentice rule test, offline HTML export, eleven decision cases, three hands-on workshops, shared orders, solo decision replay, a new bakery customer and a private creator studio with a cross-profession decision template and a specialised two-panel tailoring template. The cases are fictional. Interviews with real practitioners, fluent-speaker review, live calls between players, audience voting, full branching across all roles and multi-day apprenticeships remain future work.
+The sections below describe the intended product. The prototype includes four skill paths and field tests, document and voice-note intake, the apprentice rule test, offline HTML export, eleven decision cases, three hands-on workshops, shared orders, solo decision replay, a new bakery customer and a private creator studio with a cross-profession decision template and a specialised two-panel tailoring template. The cases are fictional. Interviews with real practitioners, fluent-speaker review, live calls between players, audience voting, full branching across all roles and multi-day apprenticeships remain future work.
 
 <details>
 <summary>Product vision, examples and future work</summary>

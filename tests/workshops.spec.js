@@ -355,3 +355,92 @@ test('downloaded case and all eleven sample cases work with the network off', as
     }
   }
 })
+
+test('a field test hides options, saves the learner explanation and challenges it without changing the result', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  await page.route('**/api/ai/match', (r) => r.fulfill({ json: { matches: true } }))
+  await page.route('**/api/ai/decision', (r) =>
+    r.fulfill({ json: { choice: r.request().postDataJSON().text.includes('three') ? 0 : 1 } }),
+  )
+  await page.route('**/api/ai/coach', (r) =>
+    r.fulfill({
+      json: { observation: 'You timed the rehearsal.', challenge: 'What would reverse your choice?' },
+    }),
+  )
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Skill paths' }).click()
+  await expect(page.locator('.pathGrid article')).toHaveCount(4)
+  await page.getByText('Try field test').first().click()
+  await expect(page.locator('.decision')).toHaveCount(0)
+  await page.getByLabel('Ask a question').fill('How long is the recording?')
+  await page.getByRole('button', { name: 'Ask', exact: true }).click()
+  await expect(page.getByText(/54 seconds|78 seconds/)).toBeVisible()
+  const fits = await page.getByText(/54 seconds/).isVisible()
+  await page.getByLabel('Your response').fill(fits ? 'Broadcast all three' : 'Hold the last item')
+  await page.getByLabel('Check response').click()
+  await expect(page.getByText('Confirm response')).toBeDisabled()
+  await page.getByLabel('Why this decision?').fill('I timed the whole rehearsal.')
+  await page.getByText('Sure', { exact: true }).click()
+  await page.getByText('Confirm response').click()
+  await page.getByText('Challenge my reasoning').click()
+  await expect(page.getByText('You timed the rehearsal.')).toBeVisible()
+  await expect(page.getByText('Independent decision')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+  await page.getByText('Review skill paths').click()
+  await page.reload()
+  await expect(page.getByText(/1 of 4 field tests solved unaided/)).toBeVisible()
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.getByText('Aazmaa · Practice report')).toBeVisible()
+  await expect(page.getByText(/Latest · Solved unaided/)).toBeVisible()
+  await expect(page.locator('.studyBanner')).toBeHidden()
+  await page.emulateMedia({ media: 'screen' })
+  await page.getByText('Retry field test').click()
+  await page.getByText('Reveal a hint').click()
+  await page.getByText('Ask this question').click()
+  await expect(page.getByText(fits ? /78 seconds/ : /54 seconds/)).toBeVisible()
+  await page.getByText(/Reveal actions/).click()
+  await page.getByLabel('Why this decision?').fill('The time changed.')
+  await page.getByText('Unsure', { exact: true }).click()
+  await page.getByLabel(fits ? 'Choose Hold the last item' : 'Choose Broadcast all three').click()
+  await expect(page.getByText('Guided attempt')).toBeVisible()
+  await page.getByRole('link', { name: 'My journey' }).click()
+  await page.locator('.attempt button').last().click()
+  await expect(page.getByText(/Coach · You timed/)).toBeVisible()
+})
+
+test('studio requires explicit upload and review before adding an order or voice note', async ({
+  page,
+}) => {
+  let scans = 0
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  await page.route('**/api/ai/scan', (r) => {
+    scans++
+    return r.fulfill({ json: { text: 'Print 500 posters' } })
+  })
+  await page.route('**/api/ai/dictate', (r) =>
+    r.fulfill({ json: { raw: 'Uh, leave it blank.', text: 'Leave it blank.' } }),
+  )
+  await page.goto('/#studio')
+  await page.locator('.sourceNote summary').first().click()
+  await page.getByText('Use sample print order').click()
+  await expect(page.getByText('practice-order.pdf')).toBeVisible()
+  expect(scans).toBe(0)
+  await page.getByText('Read with Document AI').click()
+  const story = page.getByLabel('What happened?', { exact: true })
+  await expect(page.getByLabel('Review the source')).toHaveValue('Print 500 posters')
+  await expect(story).toHaveValue('')
+  await page.getByLabel('Review the source').fill('Print 501 posters')
+  await page.getByText('Add to story').click()
+  await page
+    .getByLabel('One page or a voice note')
+    .setInputFiles({ name: 'note.wav', mimeType: 'audio/wav', buffer: Buffer.from('audio') })
+  await page.getByText('Transcribe with Dictate').click()
+  await page.getByText('Raw transcript').click()
+  await expect(page.getByText('Uh, leave it blank.')).toBeVisible()
+  await page.getByText('Add to story').click()
+  await expect(story).toHaveValue('Print 501 posters\nLeave it blank.')
+  expect(scans).toBe(1)
+})

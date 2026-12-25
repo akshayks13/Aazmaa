@@ -1,0 +1,250 @@
+.studyPlan {
+  max-width: 1080px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.studyBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #3a2136;
+  color: var(--paper);
+  border-radius: 22px;
+  padding: clamp(21px, 3.1vw, 40px);
+  margin: 26px 0;
+}
+.studyBanner p {
+  max-width: 640px;
+  color: #f1e6ec;
+}
+.studyBanner h3,
+.pathGrid h3 {
+  margin: 12px 0 8px;
+}
+.studyBanner .eyebrow {
+  color: #ffc878;
+}
+.pathGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+.pathGrid > .panel {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pathGrid .rowBtn {
+  padding: 13px 0;
+}
+.pathGrid .rowBtn svg {
+  width: 16px;
+  height: 16px;
+  color: #9c461e;
+}
+.pathGrid .rowBtn small {
+  text-align: right;
+}
+.pathGrid .between {
+  flex-wrap: wrap;
+}
+.planCases {
+  margin: 20px 0;
+}
+.exam,
+.sourceNote {
+  padding: 18px;
+  border-radius: 14px;
+  background: #f7efe3;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.pathGrid .exam {
+  margin: auto 0 0;
+}
+.exam p,
+.sourceNote p {
+  font-size: 15px;
+  margin: 10px 0;
+}
+.exam small,
+.sourceNote small {
+  display: block;
+  margin-top: 10px;
+}
+.exam .btn,
+.sourceNote .btn {
+  margin-top: 6px;
+}
+.exam svg,
+.sourceNote svg {
+  color: #ae441f;
+}
+.sourceNote summary {
+  font-weight: 630;
+  cursor: pointer;
+}
+.sourceNote summary svg {
+  vertical-align: middle;
+}
+.sourceNote details {
+  margin: 16px 0;
+}
+.sourceNote .actions {
+  margin: 8px 0 14px;
+  font-size: 14px;
+}
+.sourceText {
+  white-space: pre-wrap;
+  max-height: 240px;
+  overflow: auto;
+}
+.sourceNote [role='alert'] {
+  color: #9b321f;
+}
+.reason fieldset {
+  padding: 0;
+  border: 0;
+  margin: 10px 0 22px;
+  min-width: 0;
+}
+.reason label {
+  margin: 14px 0 0;
+}
+.reason legend {
+  font-weight: 600;
+  padding: 0;
+}
+.reason .actions {
+  gap: 8px;
+  margin-top: 8px;
+}
+.reason button[aria-pressed] {
+  font-size: 14px;
+  padding: 8px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: var(--paper);
+}
+.reason button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.practice .panel p + button.btn {
+  margin-top: 12px;
+}
+nav.paths a.pathLink {
+  color: #92411e;
+  background: #fbe5cd;
+  border-color: #efcfaf;
+}
+@media (max-width: 800px) {
+  .pathGrid {
+    grid-template-columns: 1fr;
+  }
+  .studyBanner {
+    flex-direction: column;
+    align-items: start;
+    gap: 14px;
+  }
+  .sourceNote .btn,
+  .exam .btn,
+  .practice .btn {
+    padding: 11px 14px;
+    white-space: normal;
+  }
+}
+@media (max-width: 680px) {
+  nav.paths a.pathLink {
+    grid-column: 1/-1;
+    justify-content: center;
+  }
+  nav.paths {
+    height: auto;
+  }
+  .reason button[aria-pressed] {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+}
+.studyPlan .skillSummary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 18px;
+  background: #f5e9d9;
+  border-radius: 19px;
+  padding: 20px 26px;
+}
+.skillSummary b {
+  font: 540 28px var(--serif);
+}
+.skillSummary small,
+.lastTest {
+  display: block;
+}
+.lastTest {
+  margin-top: 8px;
+}
+.printHeading {
+  display: none;
+}
+.tryField {
+  color: #a03a13;
+  margin-top: 16px;
+}
+@media print {
+  body:has(.studyPlan) {
+    background: white;
+  }
+  body:has(.studyPlan)
+    :is(header, footer, dialog, .toast, .back, .pageHeading, .studyBanner, .note, .btn, button) {
+    display: none;
+  }
+  .studyPlan {
+    display: flex;
+    flex-direction: column;
+  }
+  .printHeading {
+    order: -1;
+    display: block;
+    margin-bottom: 18px;
+  }
+  .studyPlan .pathGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .studyPlan .pathGrid .panel {
+    break-inside: avoid;
+    padding: 14px;
+  }
+  .studyPlan .pathGrid h3 {
+    font-size: 20px;
+  }
+  .studyPlan .exam,
+  .studyPlan .skillSummary {
+    padding: 10px;
+  }
+  .studyPlan :is(p, small, .rowBtn, .exam, .eyebrow) {
+    font-size: 11px;
+  }
+  .studyPlan .rowBtn {
+    padding: 6px 0;
+  }
+  .studyPlan .planCases {
+    margin: 8px 0;
+  }
+  .studyPlan .rowBtn svg {
+    width: 12px;
+  }
+  .studyPlan .exam p,
+  .studyPlan .pathGrid h3 {
+    margin: 4px 0;
+  }
+  .studyPlan .eyebrow {
+    letter-spacing: 1px;
+  }
+}

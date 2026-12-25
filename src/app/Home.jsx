@@ -7,6 +7,7 @@ import {
   ArrowRight,
   Clock3,
   GitFork,
+  Route,
   Play,
   ChevronDown,
   Layers,
@@ -76,6 +77,10 @@ export function Home() {
         <a href="#teach/delivery" className="teachLink">
           <GitFork />
           Teach an apprentice
+        </a>
+        <a href="#paths" className="pathLink">
+          <Route />
+          Skill paths
         </a>
         <a href="#practice/leadership">
           <UsersRound />

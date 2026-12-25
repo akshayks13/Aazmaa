@@ -1,3 +1,4 @@
+import { StudyPlan } from '../features/journey/StudyPlan'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Compass, BookOpen, Layers, Globe2, ChevronDown, Check, CircleHelp } from 'lucide-react'
 import { AppCtx, langNames } from './context'
@@ -106,6 +107,8 @@ export function App() {
       <main className="wrap" key={page}>
         {route === 'work' && jobs[id] ? (
           <Workshop job={Number(id)} variant={variant} />
+        ) : route === 'paths' ? (
+          <StudyPlan />
         ) : route === 'progress' ? (
           <Progress />
         ) : route === 'studio' ? (

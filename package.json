@@ -14,12 +14,14 @@
     "format": "prettier --write src server shared scripts tests *.config.* tsconfig.json",
     "check:sarvam": "node --import tsx --env-file-if-exists=.env scripts/check-sarvam.mjs",
     "check:languages": "node --import tsx --env-file-if-exists=.env scripts/check-languages.mjs",
-    "build:sampler": "node --import tsx scripts/build-sampler.mjs"
+    "build:sampler": "node --import tsx scripts/build-sampler.mjs",
+    "check:studio": "node --import tsx --env-file-if-exists=.env scripts/check-studio.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",
     "@fontsource-variable/fraunces": "^5.2.0",
     "lucide-react": "^0.545.0",
+    "pdf-lib": "^1.17.1",
     "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

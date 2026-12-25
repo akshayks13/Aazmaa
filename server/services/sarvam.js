@@ -1,3 +1,5 @@
+import { scan, dictate } from './sources.ts'
+import { coachRequest, parseCoach } from './coach.ts'
 import { verifiedStrip } from '../../shared/strip.ts'
 import { draftInstructions, parseDraft, checkNumbers } from './practice.ts'
 import { languageCode, sourceLanguage } from '../../shared/languages.ts'
@@ -6,11 +8,12 @@ const str = (x, n = 700) => (typeof x === 'string' ? x.slice(0, n) : '')
 async function call(endpoint, body) {
   const multi = body instanceof FormData
   const response = await fetch('https://api.sarvam.ai/' + endpoint, {
-    method: 'POST',
+    method: body === undefined ? 'GET' : 'POST',
+    redirect: 'error',
     signal: AbortSignal.timeout(20000),
     headers: {
       'api-subscription-key': process.env.SARVAM_API_KEY,
-      ...(!multi ? { 'Content-Type': 'application/json' } : {}),
+      ...(body !== undefined && !multi ? { 'Content-Type': 'application/json' } : {}),
     },
     body: multi ? body : JSON.stringify(body),
   })
@@ -33,6 +36,12 @@ async function generate(instruction, data) {
 export async function sarvam(action, b) {
   if (!process.env.SARVAM_API_KEY) throw Error('Live voice needs a server API key.')
   const lang = languageCode(b.lang || 'en')
+  if (action === 'scan') return scan(b, lang, call)
+  if (action === 'dictate') return dictate(b, call)
+  if (action === 'coach') {
+    const out = await call('v2/chat/completions', coachRequest(b))
+    return parseCoach(out.choices?.[0]?.message?.content)
+  }
   if (action === 'apprentice') {
     const response = await call('v2/systemone', prismRequest(b))
     return interpretAction(response.answers?.action)

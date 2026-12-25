@@ -1,3 +1,4 @@
+import { fieldCases } from '../practice/fieldCases'
 import { useState } from 'react'
 import { History, BookOpen, ArrowRight, ChevronRight } from 'lucide-react'
 import { money, longest, jobs, clock } from '../../../shared/rules'
@@ -24,6 +25,9 @@ export function Progress() {
         Practice history
       </div>
       <h1>My journey</h1>
+      <a className="btn light" href="#paths">
+        Skill paths and reviews <ArrowRight />
+      </a>
       {lessons.length > 0 && (
         <div className="panel teachingLog">
           <h3>Rules you taught</h3>
@@ -34,7 +38,7 @@ export function Progress() {
                 {l.title} · {l.matched} of 2 matched · {l.manual ? 'Self-check' : 'Prism'}
               </summary>
               <p>{l.rule}</p>
-              {[...catalogue, ...practices].some((c) => c.id === l.caseId) && (
+              {[...catalogue, ...fieldCases, ...practices].some((c) => c.id === l.caseId) && (
                 <a className="btn light" href={'#teach/' + l.caseId}>
                   Revise latest rule <ArrowRight />
                 </a>
@@ -98,6 +102,17 @@ export function Progress() {
                       {h.hints ? 'Hint used' : 'No hints'}
                     </p>
                     {h.reply && <p>You said “{h.reply}”.</p>} <p>You chose “{h.selected}”.</p>
+                    {h.fieldTest && (
+                      <>
+                        <h4>Field test · {h.confidence}</h4>
+                        <p>{h.reason}</p>
+                        {h.coach && (
+                          <p>
+                            Coach · {h.coach.observation} {h.coach.challenge}
+                          </p>
+                        )}
+                      </>
+                    )}
                     <p>{h.detail}</p>
                     <p>{h.lesson}</p>
                     <a className="btn light" href={'#practice/' + h.practice}>
