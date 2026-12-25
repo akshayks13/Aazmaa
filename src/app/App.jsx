@@ -114,7 +114,7 @@ export function App() {
         ) : route === 'studio' ? (
           <Studio tailoring={id === 'tailoring'} />
         ) : route === 'teach' ? (
-          <Teach id={id} />
+          <Teach id={id} attemptId={variant} />
         ) : route === 'practice' ? (
           <Practice id={id} />
         ) : route === 'room' ? (

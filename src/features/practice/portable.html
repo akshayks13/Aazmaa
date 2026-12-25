@@ -222,8 +222,15 @@
           correct && asked ? 'right' : '',
         )
         add(scene, 'p', active.fact)
-        add(scene, 'strong', 'Recommended action · ' + active.action)
-        add(scene, 'p', active.consequence)
+        add(scene, 'strong', 'You chose · ' + item.alternatives[choice].action)
+        add(scene, 'p', correct ? active.consequence : active.ifMissed)
+        if (!correct || active.ifMissed) {
+          const compare = add(scene, 'details', '', 'summary')
+          compare.open = !correct
+          add(compare, 'summary', correct ? 'What if I chose the other action?' : 'Recommended action')
+          add(compare, 'strong', item.alternatives[1 - choice].action)
+          add(compare, 'p', correct ? active.ifMissed : active.consequence)
+        }
         if (attempts.length === 1) {
           button(
             'Change one fact →',

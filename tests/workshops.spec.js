@@ -344,6 +344,10 @@ test('downloaded case and all eleven sample cases work with the network off', as
       await offline
         .getByRole('button', { name: fits ? 'Send the van' : 'Book the larger truck' })
         .click()
+      await offline.getByText('What if I chose the other action?').click()
+      await expect(offline.locator('details')).toContainText(
+        fits ? 'You spend an extra' : 'Two wrapped cases stay behind',
+      )
       if (!i) await offline.getByText(/Change one fact/).click()
     }
     await expect(offline.getByText('2 of 2 checked and solved')).toBeVisible()
@@ -470,4 +474,83 @@ test('a second numeric mismatch blocks speech instead of playing a changed amoun
   expect(queries).toHaveLength(2)
   expect(queries[1]).toContain('₹[900]')
   expect(speech).toBe(0)
+})
+
+test('compare choices without changing the fact, score or saved attempts', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#practice/delivery')
+  const ask = async () => {
+    await page.getByLabel('Ask a question').fill('How many cases fit in the van?')
+    await page.getByRole('button', { name: 'Ask', exact: true }).click()
+    await expect(page.locator('.panel').first()).toContainText(/All six wrapped|Only four wrapped/)
+  }
+  await ask()
+  const six = await page.getByText(/All six wrapped/).isVisible()
+  const miss = six ? 'You spend an extra' : 'Two wrapped cases stay behind'
+  const success = six ? 'One trip delivers all six' : 'Paying ₹900 avoids'
+  await page.getByLabel(six ? 'Choose Book the larger truck' : 'Choose Send the van').click()
+  await expect(page.locator('.choiceOutcome')).toContainText(miss)
+  await expect(page.locator('.choiceCompare')).toContainText(success)
+  await page.getByRole('button', { name: 'Replay', exact: true }).click()
+  await ask()
+  await page.getByLabel(six ? 'Choose Send the van' : 'Choose Book the larger truck').click()
+  await expect(page.locator('.choiceOutcome')).toContainText(success)
+  await page.getByText('What if I chose the other action?').click()
+  await expect(page.locator('.choiceCompare')).toContainText(miss)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+  await page.getByRole('link', { name: 'My journey' }).click()
+  await expect(page.getByText(/2 attempts · 1 successful/)).toBeVisible()
+  await page.locator('.attempt button').last().click()
+  await expect(page.getByText(miss, { exact: false })).toBeVisible()
+})
+
+test('coach sees the missed outcome and a rule stays linked to that field attempt', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  let outcome
+  await page.route('**/api/ai/coach', (r) => {
+    outcome = r.request().postDataJSON().outcome
+    return r.fulfill({
+      json: {
+        observation: 'Check the artist’s preference.',
+        challenge: 'When should the name appear?',
+      },
+    })
+  })
+  await page.route('**/api/ai/apprentice', (r) => {
+    const { actions, fact } = r.request().postDataJSON()
+    return r.fulfill({
+      json: {
+        choice: actions.indexOf(
+          fact.includes('anonymously') ? 'Leave the artist unnamed' : 'Print the chosen name',
+        ),
+      },
+    })
+  })
+  await page.goto('/#practice/exhibit')
+  await expect(page.getByLabel('Your response')).toBeVisible()
+  await page.getByText('Reveal a hint').click()
+  await page.getByText('Ask this question').click()
+  const unnamed = await page.getByText(/displayed anonymously/).isVisible()
+  await page.getByText(/Reveal actions/).click()
+  await page.getByLabel('Why this decision?').fill('I guessed the artist’s preference.')
+  await page.getByText('Sure', { exact: true }).click()
+  await page
+    .getByLabel(unnamed ? 'Choose Print the chosen name' : 'Choose Leave the artist unnamed')
+    .click()
+  await page.getByText('Challenge my reasoning').click()
+  await page.getByRole('link', { name: 'Answer with a rule' }).click()
+  expect(outcome).toContain(unnamed ? 'reveals the identity' : 'leaves out the credit')
+  await expect(page.getByText('When should the name appear?')).toBeVisible()
+  const rule = 'Print the chosen name only if requested, otherwise keep it anonymous.'
+  await page.getByLabel('Your rule').fill(rule)
+  await page.getByRole('button', { name: 'Test my rule' }).click()
+  await expect(page.getByText('2 of 2 matched', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'My journey' }).click()
+  await page.reload()
+  await expect(page.getByText(/1 attempt · 0 successful/)).toBeVisible()
+  await page.locator('.attempt button').first().click()
+  await page.getByText('Review your rule').click()
+  await expect(page.getByLabel('Your rule')).toHaveValue(rule)
 })

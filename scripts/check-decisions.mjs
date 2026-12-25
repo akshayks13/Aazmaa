@@ -17,3 +17,19 @@ for (const c of fieldCases) {
     console.log(c.id, 'expected', expected, 'received', choice)
   }
 }
+
+// A direction can depend on a threshold. Check both orderings without revealing
+// which announcement plan belongs to a given rehearsal.
+const radio = fieldCases.find((c) => c.id === 'radio')
+const rule =
+  'If all three announcements take 60 seconds or less, broadcast them all now. Otherwise hold the last item for the next break.'
+for (const reversed of [false, true]) {
+  const actions = radio.alternatives.map((a) => a.action)
+  if (reversed) actions.reverse()
+  for (const { fact, action } of radio.alternatives) {
+    const { choice } = await sarvam('apprentice', { actions, rule, fact })
+    const expected = actions.indexOf(action)
+    if (choice !== expected) process.exitCode = 1
+    console.log('Radio rule expected', expected, 'received', choice)
+  }
+}

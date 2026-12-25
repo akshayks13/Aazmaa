@@ -18,6 +18,10 @@ The creator studio supports workplace and everyday experiences. A contributor ca
 
 *Aazmaa* comes from [आज़माना](https://www.rekhtadictionary.com/meaning-of-aazmaanaa?lang=hi), to try or put something to the test.
 
+## What would the other choice have cost?
+
+Each of the 15 built-in cases has two facts and two actions. Aazmaa shows the consequence of the action you actually took. For example, if only four cases fit in the van and you send it anyway, two stay behind. Compare the truck under the same conditions, then choose **Change one fact** to see when the extra ₹900 becomes unnecessary. Opening a comparison leaves your score and history unchanged. The offline pack includes this comparison for its 11 cases. Creators can review or add an optional consequence for the other choice in each situation.
+
 ## Can you teach an apprentice when to change the plan?
 
 A museum needs six display cases delivered. A larger truck costs ₹900 extra. “Always send the van” sounds economical until two of the wrapped cases have to stay behind.
@@ -52,6 +56,8 @@ Open **Skill paths** and select **Check capacity**. In the delivery exercise, ch
 
 In live mode, the field test hides the options until you respond. You can speak or type, check the matched action, explain why and mark your confidence. Using a hint, showing the actions or falling back to local word matching makes it a guided attempt. **Challenge my reasoning** asks a separate model to critique your explanation and ask a follow-up. It cannot change the result. Try **Change one fact** to test your answer.
 
+Choose **Answer with a rule** under the coach’s question. Your decision, explanation and the question stay in view as you write a rule for both situations. Prism receives the rule, one fact and both actions for each check. You can revisit the linked rule in **My journey**. Your original attempt keeps its score.
+
 An unaided solve schedules a review in the app after 24 hours. Returning to a field test opens the opposite situation from the last attempt. Recall requires independent solves of opposite variants at least 24 hours apart. This measures performance on the included exercises only. **My journey** keeps reasoning and feedback in the current browser. **Print progress** in Skill paths creates a summary without raw stories, typed answers or recordings.
 
 <details>
@@ -80,7 +86,7 @@ The server accepts one PDF page, a JPEG or PNG, or a supported audio clip up to 
 | [Dictate](https://docs.sarvam.ai/api/api-guides-tutorials/dictate/overview) | Review the cleaned wording beside the raw voice-note transcript | `npm run check:studio` |
 | [Token Factory](https://docs.sarvam.ai/api/token-factory) · Gemma 4 | Critique a learner’s reasoning and pose a follow-up after the decision | `npm run check:studio` |
 
-The optional `npm run check:decisions` runs 12 additional live checks for paraphrased actions and abstentions. All live checks send fictional inputs and consume API credits. The ordinary test suite uses no Sarvam credits. The downloadable offline pack contains the 11 starting cases. The full app also includes four field tests, three hands-on workshops and custom cases.
+The optional `npm run check:decisions` runs 12 live checks for paraphrased actions and abstentions plus four checks of a timing rule with both action orders. All live checks send fictional inputs and consume API credits. The ordinary test suite uses no Sarvam credits. The downloadable offline pack contains the 11 starting cases. The full app also includes four field tests, three hands-on workshops and custom cases.
 
 ## One changed fact, a different decision
 

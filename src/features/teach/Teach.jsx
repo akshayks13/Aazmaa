@@ -17,10 +17,11 @@ function Line({ text }) {
   )
 }
 
-export function Teach({ id }) {
+export function Teach({ id, attemptId }) {
   const { practices, live, notify, lessons, saveLessons, history } = useApp()
   const item = [...catalogue, ...fieldCases, ...practices].find((c) => c.id === id)
-  const previous = lessons.find((l) => l.caseId === id)
+  const attempt = history.find((h) => h.id === Number(attemptId) && h.fieldTest && h.practice === id)
+  const previous = lessons.find((l) => l.caseId === id && (!attempt || l.attemptId === attempt.id))
   const [rule, edit] = useState(previous?.rule || '')
   const [selfCheck, map] = useState(false)
   const manual = !live || selfCheck
@@ -77,6 +78,7 @@ export function Teach({ id }) {
         choices,
         matched: assessment.matched,
         manual,
+        ...(attempt && { attemptId: attempt.id }),
       }
       show({ ...run, ...assessment, before: previous })
       saveLessons((old) => [run, ...old].slice(0, 60))
@@ -106,6 +108,17 @@ export function Teach({ id }) {
           <div className="eyebrow">The assignment</div>
           <h3>{item.title}</h3>
           <Line text={item.opening} />
+          {attempt && (
+            <aside className="exam">
+              <h4>Your field decision</h4>
+              <Line text={attempt.selected} />
+              <p>{attempt.reason}</p>
+              <h4>When would you switch?</h4>
+              <Line
+                text={attempt.coach?.challenge || 'What change would make you choose the other action?'}
+              />
+            </aside>
+          )}
           <h4>Your apprentice can</h4>
           {options.map((action, i) => (
             <div key={i} className="teachOption">
@@ -216,7 +229,7 @@ export function Teach({ id }) {
           )}
           <div className="outcomes">
             {report.choices.map((choice, i) => {
-              const { fact, action, consequence } = item.alternatives[i]
+              const { fact, action, consequence, ifMissed } = item.alternatives[i]
               const ok = choice === i
               const Icon = ok ? CheckCircle2 : choice === -1 ? CircleHelp : XCircle
               return (
@@ -233,6 +246,7 @@ export function Teach({ id }) {
                   )}
                   {!ok && (
                     <>
+                      {choice !== -1 && ifMissed && <Line text={ifMissed} />}
                       <h4>Recommended action</h4>
                       <Line text={action} />
                     </>

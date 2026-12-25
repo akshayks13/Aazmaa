@@ -1,3 +1,24 @@
+.choiceOutcome p,
+.choiceCompare p {
+  margin: 8px 0;
+}
+.choiceOutcome,
+.choiceCompare {
+  margin: 14px 0;
+  border-left: 3px solid var(--accent);
+  padding: 6px 16px;
+}
+.choiceCompare {
+  background: #f0f5ec;
+  border-color: #417a60;
+  padding-block: 14px;
+  border-radius: 0 12px 12px 0;
+}
+.choiceCompare summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #245540;
+}
 .welcome {
   display: flex;
   align-items: center;

@@ -61,8 +61,8 @@ export function Progress() {
       ) : (
         <>
           <p>
-            {history.length} attempts · {history.filter((h) => h.ok).length} successful · Stored on this
-            device
+            {history.length} {history.length === 1 ? 'attempt' : 'attempts'} ·{' '}
+            {history.filter((h) => h.ok).length} successful · Stored on this device
           </p>
           {history.some((h) => h.practice) && (
             <div className="note">
@@ -113,8 +113,24 @@ export function Progress() {
                         )}
                       </>
                     )}
+                    {h.correct === undefined && h.selected !== h.recommended && h.recommended && (
+                      <strong>Recommended action · {h.recommended}</strong>
+                    )}
                     <p>{h.detail}</p>
+                    {h.correct === false && (
+                      <div className="choiceCompare">
+                        <strong>Recommended action · {h.recommended}</strong>
+                        <p>{h.comparison}</p>
+                      </div>
+                    )}
                     <p>{h.lesson}</p>
+                    {h.fieldTest && (
+                      <a className="btn light" href={'#teach/' + h.practice + '/' + h.id}>
+                        {lessons.some((l) => l.attemptId === h.id)
+                          ? 'Review your rule'
+                          : 'Answer with a rule'}
+                      </a>
+                    )}
                     <a className="btn light" href={'#practice/' + h.practice}>
                       Try again <ArrowRight />
                     </a>

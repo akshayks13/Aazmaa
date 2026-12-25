@@ -43,3 +43,31 @@ test('only prefill a supported keepsake length, never the shortfall', async () =
   assert.equal(verifiedStrip('35 cm or 25 cm', 25), null)
   assert.equal(verifiedStrip('Save some cloth', 20), null)
 })
+
+test('each action is tied to its own outcome under the same fact, including wrong answers', async () => {
+  const { fieldCases } = await import('../src/features/practice/fieldCases.ts')
+  for (const item of [...catalogue, ...fieldCases]) {
+    const draft = practiceSchema.parse(item)
+    for (const i of [0, 1]) {
+      const active = draft.alternatives[i]
+      assert.ok(active.ifMissed)
+      assert.notEqual(active.ifMissed, active.consequence)
+      const wrong = decide(draft, i, other(i), true, false)
+      const right = decide(draft, i, i, true, false)
+      assert.equal(wrong.detail, active.fact + ' ' + active.ifMissed)
+      assert.equal(wrong.comparison, right.outcome)
+      assert.equal(wrong.otherAction, right.selected)
+      assert.equal(right.comparison, wrong.outcome)
+      assert.equal(right.otherAction, wrong.selected)
+    }
+  }
+})
+
+test('old studio cases never show the recommended outcome as a consequence of a mistake', () => {
+  const item = practiceSchema.parse(catalogue[0])
+  delete item.alternatives[0].ifMissed
+  const wrong = decide(practiceSchema.parse(item), 0, 1, true, false)
+  assert.equal(wrong.detail, item.alternatives[0].fact)
+  assert.equal(wrong.comparison, item.alternatives[0].consequence)
+  assert.equal(wrong.outcome, undefined)
+})

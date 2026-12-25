@@ -1,7 +1,13 @@
 import { z } from 'zod'
 
 const line = z.string().trim().min(1).max(450)
-const alternative = z.object({ fact: line, action: line, consequence: line })
+// Older studio cases explain the recommended action only.
+const alternative = z.object({
+  fact: line,
+  action: line,
+  consequence: line,
+  ifMissed: line.optional(),
+})
 export const practiceSchema = z
   .object({
     title: line.max(70),
@@ -28,6 +34,7 @@ export function other(side: Side): Side {
 export function decide(item: Practice, side: Side, choice: Side, asked: boolean, hinted: boolean) {
   const active = item.alternatives[side]
   const correct = side === choice
+  const outcome = correct ? active.consequence : active.ifMissed
   return {
     ok: correct && asked,
     independent: correct && asked && !hinted,
@@ -36,7 +43,11 @@ export function decide(item: Practice, side: Side, choice: Side, asked: boolean,
       : !asked
         ? 'Right choice, unverified assumption'
         : 'A well-founded decision',
-    detail: active.fact + ' ' + active.consequence,
+    detail: [active.fact, outcome].filter(Boolean).join(' '),
+    outcome,
+    comparison: correct ? active.ifMissed : active.consequence,
+    otherAction: item.alternatives[other(choice)].action,
+    correct,
     selected: item.alternatives[choice].action,
     recommended: active.action,
   }

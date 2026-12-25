@@ -328,13 +328,22 @@ export function Practice({ id }) {
               </div>
               <h2>{result.title}</h2>
               {result.reply && <p>You said “{result.reply}”.</p>}
-              <p>
-                {result.reply ? 'Matched action' : 'You chose'} “{result.selected}”.
-              </p>
-              <Line text={result.detail} />
-              <p>
-                <b>Recommended action</b> · {result.recommended}
-              </p>
+              {!asked && <Line text={active.fact} />}
+              <div className="choiceOutcome">
+                <strong>{result.reply ? 'Matched action' : 'You chose'}</strong>
+                <Line text={result.selected} />
+                {result.outcome && <Line text={result.outcome} />}
+              </div>
+              {result.comparison && (
+                <details className="choiceCompare" open={!result.correct}>
+                  <summary>
+                    {result.correct ? 'What if I chose the other action?' : 'Recommended action'}
+                  </summary>
+                  <Line text={result.otherAction} />
+                  <Line text={result.comparison} />
+                  <small>Same facts · No change to your result</small>
+                </details>
+              )}
               <div className="tip">
                 <Translated text={item.lesson} />
                 {!fieldTest && !catalogue.includes(item) && (
@@ -365,7 +374,7 @@ export function Practice({ id }) {
                 <button className="btn primary" onClick={() => reset(other(side))}>
                   Change one fact <ArrowRight />
                 </button>
-                <a className="btn light" href={'#teach/' + id}>
+                <a className="btn light" href={'#teach/' + id + (fieldTest ? '/' + result.id : '')}>
                   Teach an apprentice <ArrowRight />
                 </a>
                 {next && (

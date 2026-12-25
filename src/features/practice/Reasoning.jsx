@@ -57,7 +57,7 @@ export function Coach({ item, active, result }) {
         fact: active.fact,
         decision: result.selected,
         explanation: result.reason,
-        outcome: active.consequence,
+        outcome: result.outcome,
         asked: !!result.question,
       })
       show(data)
@@ -102,6 +102,9 @@ export function Coach({ item, active, result }) {
             <Translated text={feedback.challenge} />
             <Speak text={feedback.challenge} />
           </p>
+          <a className="btn light" href={'#teach/' + item.id + '/' + result.id}>
+            Answer with a rule
+          </a>
         </div>
       )}
     </div>

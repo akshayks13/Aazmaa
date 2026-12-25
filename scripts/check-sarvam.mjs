@@ -41,7 +41,7 @@ await verify(
     sarvam('practice', {
       text: 'I run a print shop. Before printing the posters I asked whether the date was fixed. It was uncertain so we left the date blank and added it later, avoiding a wasted print run. When it is final we print it directly to avoid extra work.',
     }),
-  (r) => !!r.draft?.lesson,
+  (r) => !!r.draft?.lesson && r.draft.alternatives.every((a) => a.ifMissed),
 )
 
 await verify(

@@ -97,16 +97,18 @@ function Author() {
       else
         update({
           ...draft,
-          alternatives: draft.alternatives.map((a, j) => (i === j ? { ...a, [key]: value } : a)),
+          alternatives: draft.alternatives.map((a, j) =>
+            i === j ? { ...a, [key]: key === 'ifMissed' && !value.trim() ? undefined : value } : a,
+          ),
         })
     }
     return (
       <label>
         {label}
         <textarea
-          required
+          required={key !== 'ifMissed'}
           rows={['title', 'field'].includes(key) ? 1 : 2}
-          value={section[key]}
+          value={section[key] ?? ''}
           maxLength={key === 'field' ? 50 : key === 'title' ? 70 : 450}
           onChange={change}
         />
@@ -233,7 +235,8 @@ function Author() {
               <h3>{i ? '4. Change one fact' : '3. Original situation'}</h3>
               {field('fact', 'Answer to the question', i)}
               {field('action', 'Best action', i)}
-              {field('consequence', 'Why this works and the other choice fails', i)}
+              {field('consequence', 'Why this works', i)}
+              {field('ifMissed', 'What happens if they choose the other action? (optional)', i)}
             </div>
           ))}
         </div>
@@ -257,6 +260,11 @@ function Author() {
                   <p>
                     {variant.action} → {variant.consequence}
                   </p>
+                  {variant.ifMissed && (
+                    <p>
+                      {draft.alternatives[1 - i].action} → {variant.ifMissed}
+                    </p>
+                  )}
                 </div>
               ))}
               <p>
