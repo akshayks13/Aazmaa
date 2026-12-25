@@ -1,0 +1,192 @@
+import { useState } from 'react'
+import { PenLine, Trash2, ArrowRight } from 'lucide-react'
+import { canFinish, moves } from '../../../shared/rules'
+import { useApp, api, Record } from '../../components/ui'
+export function Studio() {
+  const { live, notify, cases, saveCases, go } = useApp()
+  const [draft, edit] = useState({ title: '', opening: '', lesson: '', trim: 20, story: '' })
+  const [busy, wait] = useState(false),
+    [question, ask] = useState('What would make you change your mind about the first cut?')
+  const field = (k, v) => edit((old) => ({ ...old, [k]: v }))
+  async function extract() {
+    wait(true)
+    try {
+      const c = await api('ai/draft', { text: draft.story })
+      edit((old) => ({
+        ...old,
+        title: c.title || '',
+        opening: c.opening || '',
+        lesson: c.lesson || '',
+        trim: Number.isInteger(c.trim) ? c.trim : old.trim,
+      }))
+      if (c.question) ask(c.question)
+    } catch (e) {
+      notify(e.message)
+    } finally {
+      wait(false)
+    }
+  }
+  const possible = moves([]).filter((i) => canFinish([i], +draft.trim))
+  function publish(e) {
+    e.preventDefault()
+    if (!draft.title.trim() || !draft.lesson.trim() || !draft.opening.trim())
+      return notify('Fill in the three case fields.')
+    const id = Date.now().toString()
+    const c = { ...draft, trim: +draft.trim, id }
+    try {
+      localStorage.setItem('az:cases', JSON.stringify([c, ...cases]))
+    } catch {
+      return notify('Local storage is full. Remove the recording or an old case first.')
+    }
+    saveCases((old) => [c, ...old])
+    go('work/0/' + id)
+  }
+  return (
+    <section className="studio">
+      <div className="eyebrow">
+        <PenLine />
+        Creator studio
+      </div>
+      <h1>Teach from experience</h1>
+      <p>
+        Turn a story into a private Katra challenge. Change one rule and test which cuts still work.
+      </p>
+      <form className="split" onSubmit={publish}>
+        <div className="panel">
+          <h3>1. Tell the story</h3>
+          <p>
+            Think of a time you had to save a border for another use. What did the customer ask? What
+            did you notice?
+          </p>
+          <textarea
+            rows="5"
+            value={draft.story}
+            placeholder="Describe a job in your own language…"
+            onChange={(e) => field('story', e.target.value)}
+          />
+          <div className="actions">
+            <Record onText={(text) => field('story', draft.story + ' ' + text)} />
+            {live ? (
+              <button
+                type="button"
+                disabled={busy || !draft.story}
+                className="btn light"
+                onClick={extract}
+              >
+                {busy ? 'Drafting…' : 'Draft with Sarvam'}
+              </button>
+            ) : (
+              <small>Local mode · Fill the case below manually.</small>
+            )}
+          </div>
+          <p className="note">{question}</p>
+          <h3>2. Set the constraint</h3>
+          <p>Two 40 cm panels. One 100 cm border. How much unbroken trim must remain?</p>
+          <label>
+            Extra strip · {draft.trim} cm
+            <input
+              type="range"
+              min={5}
+              max={35}
+              value={draft.trim}
+              onChange={(e) => field('trim', +e.target.value)}
+            />
+          </label>
+          <p className="note" role="status">
+            {possible.length
+              ? possible.length + ' of 61 first cuts can work. Example offset: ' + possible[0] + ' cm.'
+              : 'The job needs ' +
+                (80 + Number(draft.trim)) +
+                ' cm. This exercise will test whether learners decline before cutting.'}
+          </p>
+        </div>
+        <div className="panel">
+          <h3>3. Review the case</h3>
+          <label>
+            Title
+            <input
+              required
+              value={draft.title}
+              maxLength={64}
+              onChange={(e) => field('title', e.target.value)}
+              placeholder="The keepsake bag"
+            />
+          </label>
+          <label>
+            Customer’s opening request
+            <textarea
+              required
+              rows={3}
+              maxLength={450}
+              value={draft.opening}
+              onChange={(e) => field('opening', e.target.value)}
+              placeholder="Make a bag with this sari. Keep the border."
+            />
+          </label>
+          <label>
+            Explanation after the decision
+            <textarea
+              required
+              rows={4}
+              value={draft.lesson}
+              maxLength={950}
+              onChange={(e) => field('lesson', e.target.value)}
+              placeholder="Before cutting, I always…"
+            />
+          </label>
+          <label>
+            Optional recording of the explanation
+            <input
+              type="file"
+              accept="audio/*"
+              onChange={(e) => {
+                const file = e.target.files[0]
+                if (!file) return
+                if (!file.type.startsWith('audio/') || file.size > 800000) {
+                  e.target.value = ''
+                  return notify('Choose an audio file smaller than 800 KB.')
+                }
+                const reader = new FileReader()
+                reader.onload = () => field('audio', reader.result)
+                reader.readAsDataURL(file)
+              }}
+            />
+          </label>
+          {draft.audio && (
+            <>
+              <audio src={draft.audio} controls />
+              <button type="button" onClick={() => field('audio', null)}>
+                Remove recording
+              </button>
+            </>
+          )}
+          <label className="consent">
+            <input type="checkbox" required />I reviewed this story, the two bordered faces and the
+            extra {draft.trim} cm strip. I have permission to use this material.
+          </label>
+          <button className="btn primary" disabled={busy || draft.trim < 5 || draft.trim > 35}>
+            Save & play <ArrowRight />
+          </button>
+          <p>
+            <small>Saved in this browser. Use fictional or anonymised details.</small>
+          </p>
+        </div>
+      </form>
+      {cases.map((c) => (
+        <div className="rowBtn" key={c.id}>
+          <a href={'#work/0/' + c.id}>{c.title}</a>
+          <button
+            className="icon"
+            aria-label="Remove case"
+            onClick={() => {
+              if (confirm('Remove this case? Existing practice results will remain.'))
+                saveCases((old) => old.filter((x) => x.id !== c.id))
+            }}
+          >
+            <Trash2 />
+          </button>
+        </div>
+      ))}
+    </section>
+  )
+}

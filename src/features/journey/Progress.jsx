@@ -1,0 +1,128 @@
+import { useState } from 'react'
+import { History, BookOpen, ArrowRight, ChevronRight } from 'lucide-react'
+import { money, longest, jobs, clock } from '../../../shared/rules'
+import { useApp } from '../../components/ui'
+import { Bill, Checkpoint } from '../../components/Replay'
+import { Border } from '../workshops/Tools'
+function describe(h) {
+  const v = h.v
+  if (v.decline) return 'Order declined'
+  return h.job === 0
+    ? 'Cut offsets ' + v.cuts.join(' & ') + ' cm · ' + longest(v.cuts) + ' cm left in one piece'
+    : h.job === 1
+      ? money(v.quote) + ' · ' + (v.own ? 'Family' : 'Shop') + ' supplies envelopes'
+      : v.first + ' by 5 pm' + (v.first < 120 ? ', rest by ' + clock(v.second) : '')
+}
+export function Progress() {
+  const { history, go } = useApp()
+  const [detail, show] = useState()
+  return (
+    <section className="narrow">
+      <div className="eyebrow">
+        <History />
+        Practice history
+      </div>
+      <h1>My journey</h1>
+      {!history.length ? (
+        <div className="panel empty">
+          <BookOpen />
+          <h3>Your first decision awaits</h3>
+          <p>After each job, come back to review your choices and try a different approach.</p>
+          <a className="btn primary" href="#home">
+            Explore workshops <ArrowRight />
+          </a>
+        </div>
+      ) : (
+        <>
+          <p>
+            {history.length} attempts · {history.filter((h) => h.ok).length} successful · Stored on this
+            device
+          </p>
+          {history.some((h) => h.team && h.ok) && (
+            <a className="btn light" href="#work/2/challenge">
+              Try a new bakery customer <ArrowRight />
+            </a>
+          )}
+          {history.map((h, i) =>
+            h.practice ? (
+              <div className="panel attempt" key={h.id}>
+                <button
+                  className="rowBtn"
+                  aria-expanded={detail === i}
+                  onClick={() => show(detail === i ? null : i)}
+                >
+                  <span>
+                    <small>
+                      {new Date(h.id).toLocaleString()} · {h.caseTitle}
+                    </small>
+                    <strong>{h.title}</strong>
+                  </span>
+                  <ChevronRight />
+                </button>
+                {detail === i && (
+                  <>
+                    <p>
+                      {h.question || 'No decisive question recorded'} ·{' '}
+                      {h.hints ? 'Hint used' : 'No hints'}
+                    </p>
+                    <p>You chose “{h.selected}”.</p>
+                    <p>{h.detail}</p>
+                    <p>{h.lesson}</p>
+                    <a className="btn light" href={'#practice/' + h.practice}>
+                      Try again <ArrowRight />
+                    </a>
+                  </>
+                )}
+              </div>
+            ) : (
+              <div className="panel attempt" key={h.id}>
+                <button
+                  className="rowBtn"
+                  aria-expanded={detail === i}
+                  onClick={() => show(i === detail ? null : i)}
+                >
+                  <span>
+                    <small>
+                      {new Date(h.id).toLocaleString()} · {h.custom?.title || jobs[h.job]}
+                    </small>
+                    <strong>{h.title}</strong>
+                  </span>
+                  <span className="line">
+                    <span className="tag">{h.ok ? 'Kept' : 'Review'}</span>
+                    <ChevronRight />
+                  </span>
+                </button>
+                {detail === i && (
+                  <>
+                    <p>{describe(h)}</p>
+                    {h.job === 0 && !h.v.decline && <Border cuts={h.v.cuts} />}
+                    <p>{h.detail}</p>
+                    <Checkpoint attempt={h} />
+                    <p>{h.lesson}</p>
+                    {h.turns?.length > 0 && (
+                      <p>Questions asked: {h.turns.map((t) => t.q).join(' · ')}</p>
+                    )}
+                    {h.note && <p>“{h.note}”</p>}
+                    {h.team && <Bill v={h.v} previous={h.previous} />}
+                    <button
+                      className="btn light"
+                      onClick={() =>
+                        go(
+                          h.team
+                            ? 'work/0/wedding'
+                            : 'work/' + h.job + (h.variant ? '/' + h.variant : ''),
+                        )
+                      }
+                    >
+                      Try again <ArrowRight />
+                    </button>
+                  </>
+                )}
+              </div>
+            ),
+          )}
+        </>
+      )}
+    </section>
+  )
+}

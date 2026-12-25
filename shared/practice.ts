@@ -1,0 +1,56 @@
+import { z } from 'zod'
+
+const line = z.string().trim().min(1).max(450)
+const alternative = z.object({ fact: line, action: line, consequence: line })
+export const practiceSchema = z
+  .object({
+    title: line.max(70),
+    field: line.max(50),
+    opening: line,
+    question: line,
+    alternatives: z.tuple([alternative, alternative]),
+    lesson: line,
+  })
+  .refine(
+    ({ alternatives: [a, b] }) =>
+      a.action.toLowerCase() !== b.action.toLowerCase() &&
+      a.fact.toLowerCase() !== b.fact.toLowerCase(),
+    'Use two different facts and actions.',
+  )
+export type Practice = z.infer<typeof practiceSchema>
+export type SavedPractice = Practice & { id: string }
+export type Side = 0 | 1
+export function other(side: Side): Side {
+  return side === 0 ? 1 : 0
+}
+
+// The author owns the answer key. The language model can match a question but never scores a decision.
+export function decide(item: Practice, side: Side, choice: Side, asked: boolean, hinted: boolean) {
+  const active = item.alternatives[side]
+  const correct = side === choice
+  return {
+    ok: correct && asked,
+    independent: correct && asked && !hinted,
+    title: !correct
+      ? 'The decision missed a constraint'
+      : !asked
+        ? 'Right choice, unverified assumption'
+        : 'A well-founded decision',
+    detail: active.fact + ' ' + active.consequence,
+    selected: item.alternatives[choice].action,
+    recommended: active.action,
+  }
+}
+
+const ignored = new Set(
+  'a about an are can do for how i is it me of on or please should the there this to we what when which will you your'.split(
+    ' ',
+  ),
+)
+export function matches(text: string, question: string) {
+  const words = (s: string) => s.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []
+  const key = new Set(words(question).filter((w) => !ignored.has(w)))
+  return (
+    text.trim().toLowerCase() === question.trim().toLowerCase() || words(text).some((w) => key.has(w))
+  )
+}

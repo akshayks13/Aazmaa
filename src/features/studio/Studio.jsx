@@ -1,0 +1,220 @@
+import { useState } from 'react'
+import { ArrowRight, Download, Trash2 } from 'lucide-react'
+import { practiceSchema } from '../../../shared/practice'
+import { api, Record, useApp } from '../../components/ui'
+import { Studio as TailoringStudio } from './TailoringStudio'
+const empty = {
+  title: '',
+  field: '',
+  opening: '',
+  question: '',
+  alternatives: [0, 1].map(() => ({ fact: '', action: '', consequence: '' })),
+  lesson: '',
+}
+function download(item) {
+  const blob = new Blob([JSON.stringify(practiceSchema.parse(item), null, 2)], {
+    type: 'application/json',
+  })
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(blob)
+  link.download = 'aazmaa-case.json'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000)
+}
+export function Studio({ tailoring }) {
+  return (
+    <>
+      <div className="studioTabs">
+        <a aria-current={!tailoring ? 'page' : undefined} href="#studio">
+          Any profession
+        </a>
+        <a aria-current={tailoring ? 'page' : undefined} href="#studio/tailoring">
+          Tailoring simulator
+        </a>
+      </div>
+      {tailoring ? <TailoringStudio /> : <Author />}
+    </>
+  )
+}
+function Author() {
+  const { live, notify, go, practices, savePractices } = useApp()
+  const [draft, edit] = useState(empty),
+    [story, setStory] = useState(''),
+    [busy, wait] = useState(false),
+    [question, ask] = useState('')
+  const [reviewed, review] = useState(false)
+  function update(value) {
+    edit(value)
+    review(false)
+  }
+  async function extract() {
+    wait(true)
+    try {
+      const data = await api('ai/practice', { text: story })
+      if (data.clarification) ask(data.clarification)
+      else {
+        update(practiceSchema.parse(data.draft))
+        ask('Check both variations. The second is hypothetical.')
+      }
+    } catch (e) {
+      notify(e.message)
+    } finally {
+      wait(false)
+    }
+  }
+  async function load(e) {
+    const file = e.target.files[0]
+    if (!file) return
+    e.target.value = ''
+    try {
+      if (file.size > 32000) throw Error()
+      update(practiceSchema.parse(JSON.parse(await file.text())))
+      ask('Review the imported case before saving.')
+    } catch {
+      notify('Choose a valid Aazmaa case JSON file under 32 KB.')
+    }
+  }
+  function field(key, label, i) {
+    const section = i == null ? draft : draft.alternatives[i]
+    function change(e) {
+      const value = e.target.value
+      if (i == null) update({ ...draft, [key]: value })
+      else
+        update({
+          ...draft,
+          alternatives: draft.alternatives.map((a, j) => (i === j ? { ...a, [key]: value } : a)),
+        })
+    }
+    return (
+      <label>
+        {label}
+        <textarea
+          required
+          rows={['title', 'field'].includes(key) ? 1 : 2}
+          value={section[key]}
+          maxLength={key === 'field' ? 50 : key === 'title' ? 70 : 450}
+          onChange={change}
+        />
+      </label>
+    )
+  }
+  function publish(e) {
+    e.preventDefault()
+    const valid = practiceSchema.safeParse(draft)
+    if (!valid.success) return notify('Complete all fields with two different facts and actions.')
+    const id = crypto.randomUUID()
+    const next = [{ ...valid.data, id }, ...practices]
+    try {
+      localStorage.setItem('az:practices', JSON.stringify(next))
+    } catch {
+      return notify('This browser is out of storage. Export and remove an older case.')
+    }
+    savePractices(next)
+    go('practice/' + id)
+  }
+  return (
+    <section className="studio">
+      <div className="eyebrow">Creator studio</div>
+      <h1>Teach from experience</h1>
+      <p>
+        Describe a decision from your work. Change one fact that would reverse your advice. A learner
+        can play both versions.
+      </p>
+      <form onSubmit={publish}>
+        <div className="split">
+          <div className="panel">
+            <h3>1. Tell the story</h3>
+            <label>
+              What happened at work?
+              <textarea
+                rows={4}
+                maxLength={2800}
+                placeholder="A customer asked for… I nearly agreed, but first I checked…"
+                value={story}
+                onChange={(e) => setStory(e.target.value)}
+              />
+            </label>
+            <div className="actions">
+              <Record disabled={busy} onText={(s) => setStory((old) => (old + ' ' + s).trim())} />
+              {live ? (
+                <button
+                  type="button"
+                  className="btn primary"
+                  disabled={busy || !story.trim()}
+                  onClick={extract}
+                >
+                  {busy ? 'Drafting…' : 'Draft with Sarvam'}
+                </button>
+              ) : (
+                <small>Local practice · Write the case manually or import one.</small>
+              )}
+            </div>
+            {question && <p className="note">{question}</p>}
+            <label>
+              Import an Aazmaa case
+              <input type="file" accept=".json,application/json" onChange={load} />
+            </label>
+            <small>Use anonymised stories. Only the reviewed case fields are saved or exported.</small>
+          </div>
+          <div className="panel">
+            <h3>2. Set the scene</h3>
+            {field('title', 'Case title')}
+            {field('field', 'Profession')}
+            {field('opening', 'Opening request for both versions')}
+            {field('question', 'The question that reveals the missing fact')}
+          </div>
+        </div>
+        <div className="split">
+          {draft.alternatives.map((a, i) => (
+            <div key={i} className="panel">
+              <h3>{i ? '4. Change one fact' : '3. Original situation'}</h3>
+              {field('fact', 'Answer to the question', i)}
+              {field('action', 'Best action', i)}
+              {field('consequence', 'Why this works and the other choice fails', i)}
+            </div>
+          ))}
+        </div>
+        <div className="panel">
+          {field('lesson', 'What should the learner remember?')}
+          <label className="consent">
+            <input
+              type="checkbox"
+              required
+              checked={reviewed}
+              onChange={(e) => review(e.target.checked)}
+            />
+            I checked both variations and have permission to use this material.
+          </label>
+          <button className="btn primary" disabled={busy || !reviewed}>
+            Save & play <ArrowRight />
+          </button>
+        </div>
+      </form>
+      {practices.map((item) => (
+        <div className="rowBtn" key={item.id}>
+          <a href={'#practice/' + item.id}>{item.title}</a>
+          <div className="line">
+            <button
+              type="button"
+              className="icon"
+              aria-label="Export case"
+              onClick={() => download(item)}
+            >
+              <Download />
+            </button>
+            <button
+              className="icon"
+              aria-label="Remove case"
+              onClick={() => {
+                if (confirm('Remove this case? Practice results will remain.'))
+                  savePractices(practices.filter((c) => c.id !== item.id))
+              }}
+            >
+              <Trash2 />
+            </button>
+          </div>
+        </div>
+      ))}
+    </section>
+  )
+}
