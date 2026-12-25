@@ -1,0 +1,403 @@
+@media (max-width: 1060px) {
+  .wrap {
+    width: 92vw;
+  }
+  nav {
+    gap: 18px;
+  }
+  .hero {
+    padding: 35px;
+    min-height: 330px;
+    background-position: 56% center;
+  }
+  .hero:before {
+    background: linear-gradient(90deg, #29102bd9 0, #2c112bd9 31%, #2c112b40 63%, transparent);
+  }
+  .grid {
+    gap: 16px;
+  }
+  .cardCopy {
+    padding: 18px;
+  }
+  .card h3 {
+    font-size: 28px;
+  }
+  .split {
+    gap: 16px;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .hero p {
+    max-width: 365px;
+  }
+}
+@media (max-width: 850px) {
+  .barInner {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 12px;
+  }
+  .brand {
+    font-size: 27px;
+  }
+  .brand img {
+    width: 35px;
+  }
+  .headActions {
+    gap: 12px;
+  }
+  nav {
+    width: 100%;
+    order: 3;
+    height: 49px;
+    justify-content: center;
+    gap: 34px;
+  }
+  nav a {
+    font-size: 14px;
+  }
+  .wrap {
+    width: 93%;
+  }
+  main {
+    padding-top: 22px;
+  }
+  .hero h1 em {
+    display: block;
+  }
+  .heroText {
+    max-width: 52%;
+  }
+  .hero .actions {
+    gap: 14px;
+  }
+  .hero {
+    padding: 26px;
+  }
+  .hero h1 {
+    margin: 10px 0;
+  }
+  .how {
+    font-size: 13px;
+  }
+  .heroMeta {
+    margin: 15px 0;
+  }
+  .gold {
+    font-size: 14px;
+    padding: 11px 13px;
+  }
+  .grid {
+    gap: 12px;
+  }
+  .cover {
+    aspect-ratio: 1.65;
+  }
+  .cardCopy {
+    padding: 16px;
+  }
+  .card p {
+    font-size: 14px;
+  }
+  .card h3 {
+    font-size: 26px;
+  }
+  .circle {
+    width: 30px;
+    height: 30px;
+  }
+  .split,
+  .studio form {
+    grid-template-columns: 1fr;
+  }
+  .chat .messages {
+    max-height: 205px;
+  }
+  .workshops {
+    margin-top: 30px;
+  }
+}
+@media (max-width: 680px) {
+  nav {
+    justify-content: space-between;
+    gap: 0;
+    height: 51px;
+  }
+  nav a {
+    font-size: 13px;
+    gap: 5px;
+  }
+  nav svg {
+    width: 16px;
+  }
+  .hero {
+    padding: 0;
+    background-size: auto 244px;
+    background-position: 86% top;
+    align-items: end;
+    min-height: 445px;
+    border-radius: 18px;
+    background-color: #2a112b;
+  }
+  .hero:before {
+    background: linear-gradient(
+      0deg,
+      #2a112b 0%,
+      #2a112b calc(100% - 239px),
+      transparent calc(100% - 130px)
+    );
+  }
+  .heroText {
+    padding: 0 23px 26px;
+    max-width: 100%;
+    width: 100%;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 8.5vw, 44px);
+    margin: 12px 0;
+  }
+  .hero h1 em {
+    display: inline;
+  }
+  .hero p {
+    font-size: 15px;
+    line-height: 1.45;
+    max-width: 410px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+  .heroMeta {
+    font-size: 13px;
+    margin: 15px 0 20px;
+  }
+  .hero .actions {
+    gap: 18px;
+  }
+  .sectionHeading h2 {
+    font-size: clamp(23px, 5.8vw, 30px);
+  }
+  .filter {
+    font-size: 13px;
+    padding: 6px 9px;
+    gap: 5px;
+  }
+  .filter svg:first-child {
+    display: none;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+  .cover {
+    aspect-ratio: 2.55;
+  }
+  .cardCopy {
+    padding: 18px 22px 20px;
+  }
+  .card h3 {
+    font-size: 30px;
+  }
+  .card p {
+    font-size: 15px;
+    max-width: none;
+  }
+  .sectionHeading {
+    margin-bottom: 15px;
+  }
+  .barInner {
+    padding-top: 14px;
+  }
+  main {
+    padding-top: 16px;
+  }
+  .avatar {
+    width: 33px;
+    height: 33px;
+    font-size: 17px;
+  }
+  .lang {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .panel {
+    padding: 18px;
+    border-radius: 15px;
+  }
+  .stepList {
+    font-size: 12px;
+    padding: 11px;
+    gap: 9px;
+  }
+  .pageHeading {
+    margin-bottom: 17px;
+    align-items: center;
+  }
+  .pageHeading .btn {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .pageHeading h1 {
+    font-size: 33px;
+  }
+  .modalContent {
+    padding: 30px 22px;
+  }
+  .btn {
+    font-size: 14px;
+    padding: 11px 14px;
+  }
+  footer {
+    margin-top: 28px;
+  }
+  .toast {
+    bottom: 12px;
+  }
+}
+@media (max-width: 400px) {
+  nav a {
+    font-size: 12px;
+  }
+  nav svg {
+    display: none;
+  }
+  .heroText {
+    padding: 0 16px 21px;
+  }
+  .hero .actions {
+    gap: 11px;
+  }
+  .hero .actions button {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .hero .btn {
+    padding: 10px;
+  }
+  .hero {
+    min-height: 430px;
+  }
+  .paper small {
+    font-size: 11px;
+  }
+  .oven button {
+    font-size: 13px;
+    padding: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.ruler span {
+  white-space: nowrap;
+}
+.split > .panel + .panel {
+  margin-top: 0;
+}
+.split > .panel + .desk {
+  margin-top: 0;
+}
+@media (min-width: 851px) {
+  .fabricArea {
+    max-width: clamp(286px, 38vh, 410px);
+    margin-top: 18px;
+  }
+  .desk .panelTitle {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+  }
+  .desk .strip {
+    margin: 10px 0 6px;
+  }
+  .desk .actions {
+    margin-top: 12px;
+  }
+  .pageHeading h1 {
+    font-size: 42px;
+    margin: 4px 0 0;
+  }
+  .back {
+    margin-bottom: 16px;
+  }
+  .desk {
+    padding: 21px 25px;
+  }
+  .stepList {
+    margin-bottom: 16px;
+  }
+  main:has(.pageHeading) {
+    padding-top: 20px;
+  }
+}
+@media (max-width: 850px) {
+  .split > .panel + .panel {
+    margin-top: 0;
+  }
+}
+@media (min-width: 681px) {
+  .hero:before {
+    background: linear-gradient(90deg, #2c112b94 0, #2c112beb 29%, #2c112b92 44%, transparent 65%);
+  }
+}
+@media (max-width: 680px) {
+  .hero {
+    background-image:
+      linear-gradient(0deg, transparent 0, #2a112b 6%, transparent 44%), url('/wedding.webp');
+    background-size:
+      100% 100%,
+      auto 244px;
+    background-position:
+      center,
+      86% top;
+  }
+  .hero:before {
+    background: linear-gradient(
+      0deg,
+      #2a112b 0%,
+      #2a112b calc(100% - 240px),
+      transparent calc(100% - 108px)
+    );
+  }
+}
+audio {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+}
+.demoArt {
+  height: 105px;
+  width: calc(100% + 52px);
+  object-fit: cover;
+  display: block;
+  margin: -26px -26px 18px;
+  border-radius: 19px 19px 0 0;
+}
+@media (max-width: 1060px) {
+  .demoArt {
+    width: calc(100% + 40px);
+    margin: -20px -20px 18px;
+  }
+}
+@media (max-width: 680px) {
+  .demoArt {
+    display: none;
+  }
+}
+.choice {
+  background: #f6efe6;
+  padding: 15px;
+  border-radius: 14px;
+  margin-top: 18px;
+}
+.choice h4 {
+  margin-top: 0;
+}
+.choice p {
+  font-size: 14px;
+}

@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { History, BookOpen, ArrowRight, ChevronRight } from 'lucide-react'
 import { money, longest, jobs, clock } from '../../../shared/rules'
-import { useApp } from '../../components/ui'
+import { useApp } from '../../app/context'
 import { Bill, Checkpoint } from '../../components/Replay'
-import { Border } from '../workshops/Tools'
+import { Border } from '../workshops/tables/Tailor'
 function describe(h) {
   const v = h.v
   if (v.decline) return 'Order declined'
@@ -38,6 +38,16 @@ export function Progress() {
             {history.length} attempts · {history.filter((h) => h.ok).length} successful · Stored on this
             device
           </p>
+          {history.some((h) => h.practice) && (
+            <div className="note">
+              <b>
+                {new Set(history.filter((h) => h.independent).map((h) => h.practice)).size} distinct
+                cases solved without hints
+              </b>
+              <br />
+              An independent result requires checking the missing fact and choosing a supported action.
+            </div>
+          )}
           {history.some((h) => h.team && h.ok) && (
             <a className="btn light" href="#work/2/challenge">
               Try a new bakery customer <ArrowRight />
@@ -65,7 +75,7 @@ export function Progress() {
                       {h.question || 'No decisive question recorded'} ·{' '}
                       {h.hints ? 'Hint used' : 'No hints'}
                     </p>
-                    <p>You chose “{h.selected}”.</p>
+                    {h.reply && <p>You said “{h.reply}”.</p>} <p>You chose “{h.selected}”.</p>
                     <p>{h.detail}</p>
                     <p>{h.lesson}</p>
                     <a className="btn light" href={'#practice/' + h.practice}>

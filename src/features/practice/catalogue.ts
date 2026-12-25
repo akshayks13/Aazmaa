@@ -1,6 +1,8 @@
 import type { SavedPractice } from '../../../shared/practice'
 
+import { conversations } from './people'
 export const catalogue: SavedPractice[] = [
+  ...conversations,
   {
     id: 'delivery',
     field: 'Logistics',

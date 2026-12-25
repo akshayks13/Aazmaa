@@ -1,0 +1,162 @@
+footer button {
+  font-weight: 500;
+}
+.status,
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e89a42;
+}
+.live,
+.dot {
+  background: #27875a;
+}
+.primary {
+  background: #46253f;
+  color: #fffaf1;
+}
+.primary:hover {
+  background: #653159;
+}
+.light,
+.icon {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+}
+.light:hover,
+.icon:hover,
+.filter:hover {
+  background: #f5ece2;
+}
+.icon {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+dialog {
+  margin: auto;
+  width: min(480px, 92vw);
+  background: var(--paper);
+  border: 0;
+  border-radius: 22px;
+  padding: 0;
+  color: var(--ink);
+  box-shadow: 0 20px 90px #20001f4a;
+}
+dialog::backdrop {
+  background: #20122388;
+  backdrop-filter: blur(4px);
+}
+.modalContent,
+dialog.invite {
+  padding: 36px;
+}
+.close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  width: 32px;
+  height: 32px;
+}
+.modalContent h2,
+.lobby h2 {
+  margin: 13px 0 10px;
+}
+.modalContent h2 {
+  font-size: 30px;
+}
+.modalContent p,
+dialog p,
+.lobby p {
+  margin: 10px 0 18px;
+}
+.helpItem {
+  align-items: flex-start;
+  gap: 14px;
+  margin: 19px 0;
+}
+.helpItem svg {
+  color: var(--accent);
+}
+.helpItem p {
+  font-size: 14px;
+  margin: 3px 0;
+}
+.note {
+  border-radius: 12px;
+  background: #f6efe5;
+  padding: 14px 17px;
+  font-size: 14px;
+  margin: 14px 0 22px;
+  color: #614952;
+}
+.rowBtn {
+  display: flex;
+  text-align: left;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 0;
+  border-top: 1px solid var(--edge);
+  gap: 12px;
+}
+.rowBtn:hover {
+  color: var(--accent);
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: #32192f;
+  color: white;
+  z-index: 20;
+  width: max-content;
+  max-width: 90vw;
+}
+input,
+textarea,
+select {
+  border-radius: 11px;
+  border: 1px solid #e2d7c7;
+  padding: 12px 14px;
+  background: white;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 440;
+}
+input[type='range'] {
+  padding: 0;
+  accent-color: var(--tint, #bc501e);
+}
+textarea {
+  resize: vertical;
+}
+label {
+  display: block;
+  font-size: 15px;
+  font-weight: 610;
+  margin: 18px 0;
+}
+label input,
+label textarea,
+label select {
+  margin-top: 6px;
+}
+label.consent {
+  display: flex;
+  align-items: flex-start;
+  font-size: 14px;
+  font-weight: 460;
+  gap: 10px;
+}
+.consent input {
+  width: 18px;
+  flex-shrink: 0;
+  accent-color: var(--ink);
+}

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import {
+  BookOpen,
   Headphones,
   History,
   UsersRound,
@@ -12,7 +13,8 @@ import {
   Check,
   ChevronRight,
 } from 'lucide-react'
-import { useApp, kit } from '../components/ui'
+import { useApp } from './context'
+import { kit } from '../features/workshops/catalogue'
 import { jobs } from '../../shared/rules'
 import { PracticeGrid } from '../features/practice/Practice'
 import { catalogue } from '../features/practice/catalogue'
@@ -63,12 +65,30 @@ export function Home() {
       <section className="welcome">
         <div>
           <h1>Practise real decisions.</h1>
-          <p>Ask the right question, make a call and see what changes across professions.</p>
+          <p>Practise a difficult conversation, run a business or learn a craft.</p>
         </div>
         <a className="btn light" href="#studio">
           Teach from experience <ArrowRight />
         </a>
       </section>
+      <nav className="paths" aria-label="Start practising">
+        <a href="#practice/leadership">
+          <UsersRound />
+          Lead a meeting
+        </a>
+        <a href="#practice/family">
+          <Headphones />
+          Handle a difficult call
+        </a>
+        <a href="#practice/retail">
+          <Layers />
+          Run a shop
+        </a>
+        <a href="#work/0">
+          <BookOpen />
+          Learn a craft
+        </a>
+      </nav>
       <section className="hero">
         <div className="heroText">
           <div className="eyebrow">

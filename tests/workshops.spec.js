@@ -1,4 +1,8 @@
 import { test, expect } from '@playwright/test'
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/status', (route) => route.fulfill({ json: { live: false } }))
+  await page.route('**/api/ai/**', (route) => route.abort())
+})
 test('home and tailoring render at both sizes', async ({ page }) => {
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -165,4 +169,53 @@ test('author and export an apprenticeship outside the wedding', async ({ page })
   const path = await (await file).path()
   await page.getByLabel('Import an Aazmaa case').setInputFiles(path)
   await expect(page.getByLabel('Case title')).toHaveValue('Delivering the report')
+})
+
+test('simulated live roleplay distinguishes the learner reply from the matched action', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  await page.route('**/api/ai/match', (r) => r.fulfill({ json: { matches: true } }))
+  await page.route('**/api/ai/decision', (r) => r.fulfill({ json: { choice: 0 } }))
+  await page.goto('/#practice/leadership')
+  await page.getByLabel('Ask a question').fill('Would you like to present this?')
+  await page.getByRole('button', { name: 'Ask', exact: true }).click()
+  await expect(page.getByText(/I’d like to finish|I don’t want the spotlight/)).toBeVisible()
+  await page.getByLabel('Your response').fill('I will give you five minutes to speak.')
+  await page.getByLabel('Check response').click()
+  await expect(page.getByText('Is this what you meant?')).toBeVisible()
+  await expect(page.getByText(/Matched action/)).toHaveCount(0)
+  await page.getByText('Confirm response').click()
+  await expect(page.getByText(/You said “I will give you five minutes/)).toBeVisible()
+  await expect(page.getByText(/Matched action/)).toBeVisible()
+  await page.getByRole('link', { name: /Try the skill in/ }).click()
+  await expect(page).toHaveURL(/#practice\/(family|reporting)/)
+})
+
+test('an interview follow-up is included in the draft and still requires author review', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  const { catalogue } = await import('../src/features/practice/catalogue.ts')
+  let story = ''
+  await page.route('**/api/ai/practice', (r) => {
+    story = r.request().postDataJSON().text
+    return r.fulfill({
+      json: story.includes('interruptions')
+        ? { draft: catalogue[0] }
+        : { clarification: 'What happened next?' },
+    })
+  })
+  await page.goto('/#studio')
+  await page.getByLabel('What happened?', { exact: true }).fill('There was a meeting.')
+  await page.getByText('Draft with Sarvam').click()
+  await page.getByLabel('Your answer').fill('We stopped interruptions.')
+  await page.getByText('Continue interview').click()
+  await expect(page.getByText('Preview what a learner will hear')).toBeVisible()
+  expect(story).toContain('What happened next?')
+  await expect(page.getByText('Save & play')).toBeDisabled()
+  await page.getByRole('checkbox').check()
+  await expect(page.getByText('Save & play')).toBeEnabled()
+  await page.getByLabel('Case title').fill('A modified case')
+  await expect(page.getByText('Save & play')).toBeDisabled()
 })

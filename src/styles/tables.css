@@ -1,0 +1,184 @@
+.fabricArea {
+  margin: 30px auto 4px;
+  max-width: 455px;
+  padding: 0 8px;
+  user-select: none;
+}
+.ruler {
+  position: relative;
+  height: 30px;
+  font-size: 11px;
+  color: #564244;
+  background: repeating-linear-gradient(90deg, #b7a8a0 0 1px, transparent 1px 2%) left bottom/100% 6px
+    no-repeat;
+}
+.ruler span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.fabric {
+  position: relative;
+  background-color: #9d2044;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cg fill='%23e49356' opacity='.6'%3E%3Cpath d='M25 14Q38 28 25 34Q12 28 25 14M15 22Q23 24 23 33Q16 32 15 22M35 22Q27 24 27 33Q34 32 35 22'/%3E%3Ccircle cx='2' cy='2' r='2'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(115deg, #680c3066, transparent, #550c27a1);
+  aspect-ratio: 5/4;
+  border-radius: 3px;
+  box-shadow: 0 5px 10px #41122524;
+  touch-action: none;
+  cursor: ew-resize;
+  overflow: hidden;
+}
+.clothLabel {
+  color: white;
+  position: absolute;
+  left: 50%;
+  top: 23%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  background: #520e27d9;
+  padding: 5px 15px;
+  border-radius: 22px;
+}
+.goldBorder {
+  position: absolute;
+  bottom: 0;
+  height: 12%;
+  width: 100%;
+  border-block: 6px double #ffda77;
+  background: repeating-linear-gradient(45deg, #d18d35 0 5px, #ffdb74 5px 10px, #a45325 10px 15px);
+}
+.paper,
+.cut {
+  background: #fff0cced;
+  border: 2px dashed #7d5624;
+  outline: 3px solid #fffcdfab;
+  position: absolute;
+  bottom: 0;
+  width: 40%;
+  height: 43.75%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-weight: 680;
+  pointer-events: none;
+  color: #482f28;
+}
+.cut {
+  background: #f3ece0;
+  color: #917e76;
+  border: 1px dotted #b59682;
+  outline: none;
+  font-size: 14px;
+}
+.strip {
+  margin: 19px 0 10px;
+}
+.slide {
+  gap: 16px;
+}
+.receipt {
+  background: #faf2e3;
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin: 20px 0;
+  border-block: 1px dashed #baa595;
+  font-variant-numeric: tabular-nums;
+}
+.receipt .line {
+  padding: 6px 0;
+}
+.receipt .line:last-of-type {
+  border-top: 1px dashed #baa595;
+  margin-top: 6px;
+  padding-top: 13px;
+}
+.receipt .eyebrow {
+  margin-bottom: 10px;
+}
+.oven {
+  display: grid;
+  gap: 8px;
+  margin-top: 21px;
+}
+.oven button {
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+}
+.oven button[aria-pressed='true'] {
+  background: #f1e6f6;
+  border-color: #ab89c1;
+}
+.oven span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.borderBar {
+  display: flex;
+  height: 48px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.borderBar > * {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #efbb51;
+}
+.borderBar span {
+  background: #8a2040;
+  color: white;
+  border-right: 1px dashed #fbe0c1;
+}
+.outcome h2 {
+  margin-top: 12px;
+}
+.outcome .actions + .actions {
+  margin-top: 12px;
+}
+.tip {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.45;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  font-weight: 420;
+}
+details,
+.offer {
+  border-top: 1px solid var(--edge);
+  margin-top: 16px;
+  padding: 16px 0 0;
+}
+details {
+  font-weight: 600;
+}
+.offer .btn {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+.invite {
+  text-align: center;
+}
+.invite .actions {
+  justify-content: center;
+}
+.recording {
+  color: #fff !important;
+  background: #bd402a !important;
+}
+.spin {
+  animation: rotate 1s linear infinite;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

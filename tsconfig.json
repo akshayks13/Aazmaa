@@ -23,5 +23,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src","shared","server","vite.config.ts","playwright.config.js"]
+  "include": ["src", "shared", "server", "vite.config.ts", "playwright.config.js"]
 }

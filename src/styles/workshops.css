@@ -1,0 +1,219 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 580;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.back svg {
+  width: 17px;
+}
+.narrow,
+.studio,
+.lobby {
+  margin: 16px auto 32px;
+}
+.lobby {
+  max-width: 480px;
+}
+.narrow {
+  max-width: 840px;
+}
+.studio {
+  max-width: 1050px;
+}
+.narrow h1,
+.studio h1,
+.pageHeading h1 {
+  margin: 8px 0 12px;
+}
+.pageHeading {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.pageHeading .eyebrow {
+  color: var(--tint, var(--accent));
+}
+.stepList {
+  gap: 16px;
+  padding: 13px 19px;
+  border-radius: 12px;
+  background: #eee6db;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 14px;
+}
+.stepList b {
+  margin-left: auto;
+  color: var(--ink);
+}
+.stepList .on {
+  color: #9f3514;
+  font-weight: 720;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.36fr);
+  gap: 26px;
+  align-items: start;
+}
+.panel {
+  padding: 26px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.panel + .panel,
+.studio form,
+.attempt,
+.empty {
+  margin-top: 22px;
+}
+.panelTitle {
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 680;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--edge);
+}
+.panelTitle svg,
+.studio .eyebrow {
+  color: var(--tint, var(--accent));
+}
+.panel p {
+  margin-top: 8px;
+}
+.panel .actions {
+  margin-top: 18px;
+}
+.panel h4:not(:first-child) {
+  margin: 18px 0 9px;
+}
+.studio form {
+  grid-template-columns: 1fr 1fr;
+}
+.studio textarea {
+  margin-top: 14px;
+}
+.studio .note {
+  margin: 20px 0;
+}
+.empty {
+  text-align: center;
+  padding: 58px 14px;
+}
+.empty h3 {
+  margin-top: 14px;
+}
+.empty p,
+.studio > p {
+  margin: 12px auto 22px;
+}
+.empty > svg {
+  color: var(--accent);
+  width: 38px;
+  height: 38px;
+}
+.attempt {
+  padding: 18px 24px;
+}
+.attempt .rowBtn {
+  border: none;
+  padding: 0;
+}
+.attempt strong {
+  display: block;
+}
+.messages {
+  max-height: 310px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+  padding-right: 4px;
+}
+.who {
+  font-weight: 630;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.bubble {
+  background: #f6efe6;
+  padding: 13px 16px;
+  border-radius: 4px 16px 16px 16px;
+  margin: 9px 0 14px;
+  font-size: 16px;
+  width: fit-content;
+  max-width: 95%;
+  overflow-wrap: anywhere;
+}
+.bubble .icon,
+.inlineIcon {
+  background: none;
+  vertical-align: middle;
+  border: none;
+  color: var(--tint, var(--accent));
+  width: 26px;
+  height: 24px;
+  margin-left: 5px;
+}
+.mine {
+  margin-left: auto;
+  border-radius: 16px 4px 16px 16px;
+  background: var(--wash, #f4e7f3);
+}
+.suggest {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.suggest button,
+.tag {
+  font-size: 13px;
+  color: var(--tint, #733a5c);
+  font-weight: 580;
+  background: var(--wash, #f5e9ee);
+  padding: 7px 12px;
+  border-radius: 18px;
+}
+.suggest button:hover {
+  box-shadow: inset 0 0 0 1px var(--tint);
+}
+.inputBar {
+  gap: 5px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 6px;
+  margin: 20px 0 7px;
+}
+.inputBar input {
+  background: none;
+  border: none;
+  padding: 7px 2px;
+  min-width: 0;
+  outline: none;
+}
+.inputBar:focus-within {
+  border-color: var(--tint, var(--accent));
+}
+.inputBar button {
+  background: #44233c;
+  color: white;
+  border: none;
+}
+.inputBar button:first-child {
+  background: var(--wash, #f6efe5);
+  color: var(--tint, var(--ink));
+}
+.end {
+  justify-content: flex-end;
+}
+.fields label {
+  flex: 1;
+}

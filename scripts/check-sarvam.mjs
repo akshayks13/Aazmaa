@@ -1,0 +1,55 @@
+// Explicit opt-in only. Never print credentials, upstream response bodies, or user data.
+import { sarvam } from '../server/services/sarvam.js'
+if (!process.env.SARVAM_API_KEY) throw Error('Set SARVAM_API_KEY in .env first')
+async function verify(label, request, valid) {
+  try {
+    const result = await request()
+    if (!valid(result)) throw Error('Unexpected output')
+    console.log(label + ' passed')
+    return result
+  } catch (e) {
+    const reason = e.message.match(/failed \(\d{3}\)/)?.[0] || e.cause?.code || e.name
+    console.error(label + ' failed · ' + reason)
+    process.exitCode = 1
+  }
+}
+const speech = await verify(
+  'Bulbul',
+  () => sarvam('speech', { text: 'कितने डिब्बे गाड़ी में आएंगे?', lang: 'hi' }),
+  (r) => r.audio?.length > 2000,
+)
+if (speech)
+  await verify(
+    'Saaras',
+    () => sarvam('listen', { audio: speech.audio, type: 'audio/wav' }),
+    (r) => r.text?.length > 3,
+  )
+await verify(
+  'Sarvam Translate',
+  () => sarvam('translate', { text: 'The van holds 6 boxes.', lang: 'kn' }),
+  (r) => /[ಅ-೿]/.test(r.text) && r.text.includes('6'),
+)
+await verify(
+  '105B matching',
+  () =>
+    sarvam('match', { text: 'गाड़ी में कितने बक्से रख सकते हैं?', reference: 'How many boxes fit in the van?' }),
+  (r) => r.matches === true,
+)
+await verify(
+  '105B authoring',
+  () =>
+    sarvam('practice', {
+      text: 'I run a print shop. Before printing the posters I asked whether the date was fixed. It was uncertain so we left the date blank and added it later, avoiding a wasted print run. When it is final we print it directly to avoid extra work.',
+    }),
+  (r) => !!r.draft?.lesson,
+)
+
+await verify(
+  '105B decision',
+  () =>
+    sarvam('decision', {
+      text: 'I will get the larger truck.',
+      actions: ['Send the van', 'Book the larger truck'],
+    }),
+  (r) => r.choice === 1,
+)

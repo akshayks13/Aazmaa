@@ -1,0 +1,107 @@
+:root {
+  --ink: #331f31;
+  --muted: #72666b;
+  --sand: #fbf8f2;
+  --paper: #fffdf9;
+  --edge: #e7ddd1;
+  --accent: #bf481c;
+  --gold: #ffb84e;
+  --serif: 'Fraunces Variable', Georgia, serif;
+  font-family: 'DM Sans Variable', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--sand);
+  font-synthesis: none;
+  line-height: 1.55;
+}
+* {
+  box-sizing: border-box;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+a,
+select,
+input[type='range'],
+summary {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 600;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+:focus-visible {
+  outline: 3px solid #d17c21;
+  outline-offset: 4px;
+}
+svg {
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+button svg,
+nav svg,
+.line svg,
+.eyebrow svg {
+  width: 19px;
+  height: 19px;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+.brand {
+  font-family: var(--serif);
+  font-weight: 540;
+  letter-spacing: -0.044em;
+  line-height: 1.12;
+}
+h1 {
+  font-size: clamp(36px, 4vw, 56px);
+}
+h2 {
+  font-size: clamp(29px, 2.55vw, 38px);
+}
+h3 {
+  font-size: 29px;
+}
+h4 {
+  font-size: 19px;
+  letter-spacing: -0.45px;
+}
+p {
+  color: var(--muted);
+  font-size: 16px;
+}
+small {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.wrap {
+  width: min(1240px, 89vw);
+  margin-inline: auto;
+}

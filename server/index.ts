@@ -1,8 +1,7 @@
 import http from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname, resolve } from 'node:path'
-import { room } from './rooms.js'
-import { sarvam } from './services/sarvam.js'
+import { handleApi } from './http/api.ts'
 
 const prod = process.argv.includes('--production')
 const server = http.createServer(handler)
@@ -38,33 +37,6 @@ async function handler(req: http.IncomingMessage, res: http.ServerResponse) {
       return res.end()
     }
   }
-  res.setHeader('Content-Type', 'application/json')
-  res.setHeader('Cache-Control', 'no-store')
-  try {
-    if (
-      req.method !== 'POST' ||
-      !req.headers['content-type']?.startsWith('application/json') ||
-      (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host)
-    )
-      throw Error('Invalid request')
-    let raw = ''
-    req.setEncoding('utf8')
-    for await (const part of req) {
-      raw += part
-      if (raw.length > 4500000) throw Error('Please use a shorter recording.')
-    }
-    const data = JSON.parse(raw)
-    const [, , group, action] = path.split('/')
-    const body =
-      group === 'status'
-        ? { live: !!process.env.SARVAM_API_KEY }
-        : group === 'room'
-          ? room(action, data)
-          : await sarvam(action, data)
-    res.end(JSON.stringify(body))
-  } catch (e) {
-    res.statusCode = 400
-    res.end(JSON.stringify({ error: e instanceof Error ? e.message.slice(0, 130) : 'Invalid request' }))
-  }
+  return handleApi(req, res, path)
 }
 server.listen(port, host, () => console.log('Aazmaa running at http://' + host + ':' + port))

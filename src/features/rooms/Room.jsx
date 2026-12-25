@@ -1,19 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react'
 import QRCode from 'qrcode'
-import {
-  ArrowRight,
-  UsersRound,
-  UserRound,
-  Send,
-  Copy,
-  Plus,
-  RotateCcw,
-  ChevronLeft,
-  MessageCircle,
-} from 'lucide-react'
-import { api, useApp, get, Record, Translated } from '../../components/ui'
+import { UsersRound, Send, Copy, RotateCcw, MessageCircle } from 'lucide-react'
+import { api } from '../../lib/api'
+import { useApp } from '../../app/context'
+import { get } from '../../hooks/useLocal'
+import { Record, Translated } from '../../components/Speech'
 import { jobs, roles, blank, pickTrade, longest, money, clock, judge } from '../../../shared/rules'
-import { Desk } from '../workshops/Tools'
+import { Desk } from '../workshops/Desk'
 import { Back, Bill } from '../../components/Replay'
 const briefs = [
   'Make a bag with two 40 cm panels along the 100 cm gold edge. Find out who else needs this sari before cutting.',
@@ -21,124 +14,6 @@ const briefs = [
   'The family wants 120 cupcakes by 5 pm. Your 2:40 slot is booked. Find out when the guests arrive.',
   'You have ₹3,700 left. You want original sari trim on the invitation. You can supply envelopes for a quote up to ₹3,000, or pay ₹3,500 including envelopes. 90 guests eat at five, 30 at six. A second pickup adds ₹300.',
 ]
-export function Lobby({ initial }) {
-  const { go, notify } = useApp()
-  const [mode, set] = useState(initial ? 'join' : 'choose'),
-    [code, change] = useState(initial || ''),
-    [busy, wait] = useState(false),
-    [seats, taken] = useState([])
-  const old = get('lastRoom', null)
-  async function enter(action, role) {
-    wait(true)
-    try {
-      const r = await api('room/' + action, { role, code })
-      if (action === 'preview') {
-        taken(r.seats)
-        set('pick')
-        return
-      }
-      localStorage.setItem('az:seat' + r.code, JSON.stringify(r.key))
-      localStorage.setItem('az:lastRoom', JSON.stringify(r.code))
-      go('room/' + r.code)
-    } catch (e) {
-      notify(e.message)
-    } finally {
-      wait(false)
-    }
-  }
-  return (
-    <div className="lobby">
-      {initial && <Back />}
-      <div className="eyebrow">Featured simulation</div>
-      <h2>The Wedding Rush</h2>
-      {mode === 'choose' ? (
-        <>
-          <p>Bring a wedding to life together, or run all three workshops on your own.</p>
-          <button className="rowBtn" onClick={() => go(get('soloPage', 'work/0/wedding'))}>
-            <span className="line">
-              <UserRound />
-              {get('soloPage', null) ? 'Resume solo' : 'Play solo'}
-            </span>
-            <ArrowRight />
-          </button>
-          <button className="rowBtn" onClick={() => set('host')}>
-            <span className="line">
-              <Plus />
-              Host a room
-            </span>
-            <ArrowRight />
-          </button>
-          <button className="rowBtn" onClick={() => set('join')}>
-            <span className="line">
-              <UsersRound />
-              Join with a code
-            </span>
-            <ArrowRight />
-          </button>
-          {old && (
-            <button className="rowBtn" onClick={() => go('room/' + old)}>
-              Rejoin {old}
-              <ArrowRight />
-            </button>
-          )}
-        </>
-      ) : mode === 'join' ? (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            if (get('seat' + code, null)) go('room/' + code)
-            else enter('preview')
-          }}
-        >
-          <label>
-            Room code
-            <input
-              value={code}
-              onChange={(e) => change(e.target.value.trim().toUpperCase())}
-              required
-              minLength={6}
-              maxLength={6}
-            />
-          </label>
-          <button className="btn primary" disabled={busy}>
-            Find room <ArrowRight />
-          </button>
-        </form>
-      ) : (
-        <>
-          <p>
-            Choose your seat. Play on separate devices or browser profiles. The organiser can cover
-            unclaimed jobs.
-          </p>
-          {roles.map((t, i) => (
-            <button
-              className="rowBtn"
-              disabled={seats[i] || busy}
-              key={t}
-              onClick={() => enter(mode === 'host' ? 'create' : 'join', i)}
-            >
-              {t}
-              {seats[i] ? 'Taken' : <ArrowRight />}
-            </button>
-          ))}
-        </>
-      )}
-      {mode !== 'choose' && (
-        <button
-          className="back"
-          onClick={() => {
-            set('choose')
-            taken([])
-            change('')
-          }}
-        >
-          <ChevronLeft />
-          Back
-        </button>
-      )}
-    </div>
-  )
-}
 function summary(i, v) {
   if (!v) return 'Waiting for a proposal'
   return [

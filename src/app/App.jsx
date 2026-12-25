@@ -1,12 +1,16 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Compass, BookOpen, Layers, Globe2, ChevronDown, Check, CircleHelp } from 'lucide-react'
-import { AppCtx, api, useLocal, Modal, langNames } from '../components/ui'
+import { AppCtx, langNames } from './context'
+import { api } from '../lib/api'
+import { useLocal } from '../hooks/useLocal'
+import { Modal } from '../components/Modal'
 import { jobs } from '../../shared/rules'
 import { Workshop } from '../features/workshops/Workshop'
 import { Progress } from '../features/journey/Progress'
 import { Studio } from '../features/studio/Studio'
 import { Practice } from '../features/practice/Practice'
-import { Lobby, Room } from '../features/rooms/Room'
+import { Lobby } from '../features/rooms/Lobby'
+import { Room } from '../features/rooms/Room'
 import { Home, Help } from './Home'
 export function App() {
   const [lang, setLang] = useLocal('lang', 'en'),

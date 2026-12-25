@@ -1,0 +1,100 @@
+.bar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--edge);
+}
+.barInner,
+.headActions,
+.brand,
+.line,
+nav,
+nav a,
+.actions,
+.heroMeta,
+.heroMeta span,
+.filter,
+.pageHeading,
+.panelTitle,
+.inputBar,
+.stepList,
+.helpItem {
+  display: flex;
+  align-items: center;
+}
+.line {
+  gap: 10px;
+}
+.between,
+.barInner,
+.pageHeading {
+  justify-content: space-between;
+}
+.barInner {
+  height: 82px;
+  gap: 20px;
+}
+.brand {
+  font-size: 32px;
+  gap: 8px;
+  font-weight: 630;
+  letter-spacing: -1.65px;
+}
+.brand img {
+  width: 41px;
+}
+nav {
+  gap: 34px;
+  height: 100%;
+}
+nav a {
+  position: relative;
+  gap: 9px;
+  height: 100%;
+  font-size: 15px;
+  font-weight: 560;
+  color: #675a61;
+}
+nav a[aria-current],
+nav a:hover,
+.back:hover {
+  color: var(--accent);
+}
+nav a[aria-current]:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #dc6127;
+  border-radius: 6px 6px 0 0;
+}
+.lang {
+  font-weight: 540;
+  font-size: 14px;
+}
+.lang svg:last-child,
+.filter svg:last-of-type {
+  width: 15px;
+}
+.headActions {
+  gap: 22px;
+}
+.divider {
+  height: 24px;
+  width: 1px;
+  background: var(--edge);
+}
+.avatar {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  color: #ffdb9d;
+  background: #48233f;
+  font-family: var(--serif);
+  font-weight: 530;
+  font-size: 20px;
+}
+main {
+  min-height: calc(100vh - 190px);
+  padding-top: 34px;
+}

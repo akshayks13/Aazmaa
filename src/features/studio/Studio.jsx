@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { ArrowRight, Download, Trash2 } from 'lucide-react'
 import { practiceSchema } from '../../../shared/practice'
-import { api, Record, useApp } from '../../components/ui'
+import { api } from '../../lib/api'
+import { Record, Speak } from '../../components/Speech'
+import { useApp } from '../../app/context'
 import { Studio as TailoringStudio } from './TailoringStudio'
 const empty = {
   title: '',
@@ -26,7 +28,7 @@ export function Studio({ tailoring }) {
     <>
       <div className="studioTabs">
         <a aria-current={!tailoring ? 'page' : undefined} href="#studio">
-          Any profession
+          Any experience
         </a>
         <a aria-current={tailoring ? 'page' : undefined} href="#studio/tailoring">
           Tailoring simulator
@@ -43,6 +45,9 @@ function Author() {
     [busy, wait] = useState(false),
     [question, ask] = useState('')
   const [reviewed, review] = useState(false)
+  const [followUp, setFollowUp] = useState('')
+  const [reply, answer] = useState('')
+
   function update(value) {
     edit(value)
     review(false)
@@ -50,10 +55,18 @@ function Author() {
   async function extract() {
     wait(true)
     try {
-      const data = await api('ai/practice', { text: story })
-      if (data.clarification) ask(data.clarification)
-      else {
+      const context = followUp ? story + '\n' + followUp + '\n' + reply : story
+      const data = await api('ai/practice', { text: context })
+      if (data.clarification) {
+        setStory(context)
+        setFollowUp(data.clarification)
+        answer('')
+        ask('')
+      } else {
         update(practiceSchema.parse(data.draft))
+        setFollowUp('')
+        answer('')
+        setStory(context)
         ask('Check both variations. The second is hypothetical.')
       }
     } catch (e) {
@@ -69,6 +82,9 @@ function Author() {
     try {
       if (file.size > 32000) throw Error()
       update(practiceSchema.parse(JSON.parse(await file.text())))
+      setStory('')
+      setFollowUp('')
+      answer('')
       ask('Review the imported case before saving.')
     } catch {
       notify('Choose a valid Aazmaa case JSON file under 32 KB.')
@@ -117,15 +133,15 @@ function Author() {
       <div className="eyebrow">Creator studio</div>
       <h1>Teach from experience</h1>
       <p>
-        Describe a decision from your work. Change one fact that would reverse your advice. A learner
-        can play both versions.
+        Describe a decision from work or everyday life. Change one fact that would reverse your advice.
+        A learner can play both versions.
       </p>
       <form onSubmit={publish}>
         <div className="split">
           <div className="panel">
             <h3>1. Tell the story</h3>
             <label>
-              What happened at work?
+              What happened?
               <textarea
                 rows={4}
                 maxLength={2800}
@@ -136,7 +152,7 @@ function Author() {
             </label>
             <div className="actions">
               <Record disabled={busy} onText={(s) => setStory((old) => (old + ' ' + s).trim())} />
-              {live ? (
+              {live && !followUp ? (
                 <button
                   type="button"
                   className="btn primary"
@@ -145,10 +161,43 @@ function Author() {
                 >
                   {busy ? 'Drafting…' : 'Draft with Sarvam'}
                 </button>
-              ) : (
+              ) : !live ? (
                 <small>Local practice · Write the case manually or import one.</small>
-              )}
+              ) : null}
             </div>
+            {followUp && (
+              <div className="note">
+                <b>One detail is missing</b>
+                <p>
+                  {followUp} <Speak text={followUp} />
+                </p>
+                <label>
+                  Your answer
+                  <textarea
+                    rows={2}
+                    value={reply}
+                    onChange={(e) => answer(e.target.value)}
+                    maxLength={650}
+                  />
+                </label>
+                <div className="actions">
+                  <Record onText={answer} disabled={busy} />
+                  <button
+                    type="button"
+                    className="btn primary"
+                    disabled={
+                      !reply.trim() || busy || story.length + followUp.length + reply.length + 2 > 2800
+                    }
+                    onClick={extract}
+                  >
+                    Continue interview
+                  </button>
+                </div>
+                {story.length + followUp.length + reply.length + 2 > 2800 && (
+                  <p>Shorten the story to keep your full answer within 2,800 characters.</p>
+                )}
+              </div>
+            )}
             {question && <p className="note">{question}</p>}
             <label>
               Import an Aazmaa case
@@ -159,7 +208,7 @@ function Author() {
           <div className="panel">
             <h3>2. Set the scene</h3>
             {field('title', 'Case title')}
-            {field('field', 'Profession')}
+            {field('field', 'Profession or life skill')}
             {field('opening', 'Opening request for both versions')}
             {field('question', 'The question that reveals the missing fact')}
           </div>
@@ -176,6 +225,31 @@ function Author() {
         </div>
         <div className="panel">
           {field('lesson', 'What should the learner remember?')}
+          {practiceSchema.safeParse(draft).success && (
+            <details className="note">
+              <summary>Preview what a learner will hear</summary>
+              <p>
+                {draft.opening} <Speak text={draft.opening} />
+              </p>
+              <p>
+                {draft.question} <Speak text={draft.question} />
+              </p>
+              {draft.alternatives.map((variant, i) => (
+                <div key={i}>
+                  <strong>{i ? 'Changed fact' : 'Original situation'}</strong>
+                  <p>
+                    {variant.fact} <Speak text={variant.fact} />
+                  </p>
+                  <p>
+                    {variant.action} → {variant.consequence}
+                  </p>
+                </div>
+              ))}
+              <p>
+                {draft.lesson} <Speak text={draft.lesson} />
+              </p>
+            </details>
+          )}
           <label className="consent">
             <input
               type="checkbox"

@@ -10,12 +10,29 @@ import {
   Send,
   ShoppingBasket,
 } from 'lucide-react'
-import { api, Record, Speak, Translated, useApp } from '../../components/ui'
+import { api } from '../../lib/api'
+import { Record, Speak, Translated } from '../../components/Speech'
+import { useApp } from '../../app/context'
 import { Back } from '../../components/Replay'
 import { decide, other, matches } from '../../../shared/practice'
 import { catalogue } from './catalogue'
+import { OwnResponse } from './OwnResponse'
+import { nextPractice } from './transfer'
+import { UsersRound, Phone, Mic, Newspaper, Handshake } from 'lucide-react'
 
-const icons = [Package, BookOpen, Camera, Hotel, ShoppingBasket, Palette]
+const icons = [
+  UsersRound,
+  Phone,
+  Mic,
+  Newspaper,
+  Handshake,
+  Package,
+  BookOpen,
+  Camera,
+  Hotel,
+  ShoppingBasket,
+  Palette,
+]
 export function PracticeGrid({ filter }) {
   const { practices } = useApp()
   return (
@@ -58,7 +75,7 @@ function Line({ text }) {
 const pickSide = () => (Math.random() < 0.5 ? 0 : 1)
 
 export function Practice({ id }) {
-  const { practices, saveHistory, notify, live } = useApp()
+  const { practices, history, saveHistory, notify, live } = useApp()
   const item = [...catalogue, ...practices].find((c) => c.id === id)
   const [side, change] = useState(pickSide),
     [first] = useState(pickSide)
@@ -77,6 +94,10 @@ export function Practice({ id }) {
       </>
     )
   const active = item.alternatives[side]
+  const next = nextPractice(
+    id,
+    history.filter((h) => h.independent).map((h) => h.practice),
+  )
   async function ask(e) {
     e.preventDefault()
     const text = q.trim()
@@ -95,8 +116,8 @@ export function Practice({ id }) {
     } else respond('I need a more specific question. Try different words or reveal a hint.')
     setBusy(false)
   }
-  function choose(choice) {
-    const outcome = decide(item, side, choice, !!asked, hint)
+  function choose(choice, reply) {
+    const outcome = { ...decide(item, side, choice, !!asked, hint), reply }
     show(outcome)
     saveHistory((old) =>
       [
@@ -202,6 +223,7 @@ export function Practice({ id }) {
               <div className="eyebrow">Your decision</div>
               <h2>What would you do?</h2>
               <p>Ask before committing, or decide with the information you have.</p>
+              <OwnResponse item={item} busy={busy} setBusy={setBusy} choose={choose} />
               {[first, other(first)].map((index) => (
                 <div className="decision" key={index}>
                   <Line text={item.alternatives[index].action} />
@@ -222,13 +244,24 @@ export function Practice({ id }) {
                 {result.independent ? 'Independent decision' : hint ? 'Hint used' : 'Decision replay'}
               </div>
               <h2>{result.title}</h2>
-              <p>You chose “{result.selected}”.</p>
+              {result.reply && <p>You said “{result.reply}”.</p>}
+              <p>
+                {result.reply ? 'Matched action' : 'You chose'} “{result.selected}”.
+              </p>
               <Line text={result.detail} />
               <p>
                 <b>Recommended action</b> · {result.recommended}
               </p>
               <div className="tip">
                 <Translated text={item.lesson} />
+                {!catalogue.includes(item) && (
+                  <details>
+                    <summary>What the author did</summary>
+                    <Line text={item.alternatives[0].fact} />
+                    <Line text={item.alternatives[0].action} />
+                    <Line text={item.alternatives[0].consequence} />
+                  </details>
+                )}
               </div>
               <div className="actions">
                 <button className="btn light" onClick={() => reset(side)}>
@@ -238,6 +271,11 @@ export function Practice({ id }) {
                 <button className="btn primary" onClick={() => reset(other(side))}>
                   Change one fact <ArrowRight />
                 </button>
+                {next && (
+                  <a className="btn light" href={'#practice/' + next.id}>
+                    Try the skill in {next.field.toLowerCase()} <ArrowRight />
+                  </a>
+                )}
               </div>
             </>
           )}

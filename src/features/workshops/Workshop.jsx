@@ -10,9 +10,14 @@ import {
   longest,
   pickTrade,
 } from '../../../shared/rules'
-import { useApp, useLocal, kit, Translated } from '../../components/ui'
+import { useApp } from '../../app/context'
+import { useLocal } from '../../hooks/useLocal'
+import { kit } from './catalogue'
+import { Translated } from '../../components/Speech'
 import { Back, Bill, Checkpoint } from '../../components/Replay'
-import { Desk, Chat, Border } from './Tools'
+import { Desk } from './Desk'
+import { Chat } from './Chat'
+import { Border } from './tables/Tailor'
 export function Workshop({ job, variant }) {
   const { cases, go, saveHistory, notify } = useApp()
   const team = variant === 'wedding'

@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { PenLine, Trash2, ArrowRight } from 'lucide-react'
 import { canFinish, moves } from '../../../shared/rules'
-import { useApp, api, Record } from '../../components/ui'
+import { useApp } from '../../app/context'
+import { api } from '../../lib/api'
+import { Record } from '../../components/Speech'
 export function Studio() {
   const { live, notify, cases, saveCases, go } = useApp()
   const [draft, edit] = useState({ title: '', opening: '', lesson: '', trim: 20, story: '' })
