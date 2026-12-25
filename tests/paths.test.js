@@ -118,3 +118,40 @@ test('translation retries a changed number only once and checks every marked amo
   )
   assert.equal(calls, 1)
 })
+
+test('a direct reply sends named actions to Prism without a hidden condition or score', async (t) => {
+  const { sarvam } = await import('../server/services/sarvam.js')
+  const old = process.env.SARVAM_API_KEY
+  t.after(() => {
+    if (old === undefined) delete process.env.SARVAM_API_KEY
+    else process.env.SARVAM_API_KEY = old
+  })
+  process.env.SARVAM_API_KEY = 'test-only'
+  const choices = ['first', 'second', 'unclear']
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.ok(url.endsWith('/v2/systemone'))
+    const input = JSON.parse(options.body)
+    assert.deepEqual(input.state, { reply: 'a response' })
+    assert.equal(input.questions.action.criteria.first, 'Print the chosen name')
+    assert.equal(input.questions.action.criteria.second, 'Leave the artist unnamed')
+    const choice = choices.shift()
+    return Response.json({
+      answers: {
+        action: {
+          type: 'choice',
+          choice,
+          probabilities: { first: 0.01, second: 0.01, unclear: 0.01, [choice]: 0.98 },
+        },
+      },
+    })
+  })
+  for (const expected of [0, 1, -1]) {
+    const out = await sarvam('decision', {
+      text: 'a response',
+      actions: ['Print the chosen name', 'Leave the artist unnamed'],
+      answer: 1,
+      fact: 'private',
+    })
+    assert.equal(out.choice, expected)
+  }
+})

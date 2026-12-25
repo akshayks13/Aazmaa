@@ -74,13 +74,13 @@ The server accepts one PDF page, a JPEG or PNG, or a supported audio clip up to 
 | Saaras v4 | Transcribe spoken questions, instructions and explanations | `npm run check:sarvam` |
 | Bulbul v4 Flash | Read a case or feedback aloud | `npm run check:languages` |
 | Sarvam Translate v1 | Translate and verify numeric digits before playback | `npm run check:languages` |
-| Sarvam 105B Conversations | Create cases, ask for missing details and interpret questions and decisions | `npm run check:sarvam` |
-| Prism | Apply a learner’s rule independently to two facts | `npm run check:sarvam` |
+| Sarvam 105B Conversations | Create cases, ask for missing details and interpret questions | `npm run check:sarvam` |
+| Prism | Match free replies to named actions and apply a rule separately to two facts | `npm run check:sarvam` |
 | [Document AI](https://docs.sarvam.ai/doc-ai/parse/response-format) | Read a single page, poll completion and recover ordered text blocks | `npm run check:studio` |
 | [Dictate](https://docs.sarvam.ai/api/api-guides-tutorials/dictate/overview) | Review the cleaned wording beside the raw voice-note transcript | `npm run check:studio` |
 | [Token Factory](https://docs.sarvam.ai/api/token-factory) · Gemma 4 | Critique a learner’s reasoning and pose a follow-up after the decision | `npm run check:studio` |
 
-All three live checks send fictional inputs and consume API credits. The ordinary test suite uses no Sarvam credits. The downloadable offline pack contains the 11 starting cases. The full app also includes four field tests, three hands-on workshops and custom cases.
+The optional `npm run check:decisions` runs 12 additional live checks for paraphrased actions and abstentions. All live checks send fictional inputs and consume API credits. The ordinary test suite uses no Sarvam credits. The downloadable offline pack contains the 11 starting cases. The full app also includes four field tests, three hands-on workshops and custom cases.
 
 ## One changed fact, a different decision
 

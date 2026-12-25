@@ -45,7 +45,7 @@ await verify(
 )
 
 await verify(
-  '105B decision',
+  'Prism decision',
   () =>
     sarvam('decision', {
       text: 'I will get the larger truck.',

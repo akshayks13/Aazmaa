@@ -51,3 +51,26 @@ export function interpretAction(raw: unknown) {
   if (choice === 'unclear' || p[choice] < 0.8) return { choice: -1 }
   return { choice: choice === 'first' ? 0 : 1 }
 }
+
+// A direct reply and a conditional teaching rule require different questions.
+// Do not supply a hidden field-test fact to interpret a learner's direct reply.
+export function decisionRequest(input: unknown) {
+  const parsed = z.object({ text: line, actions }).safeParse(input)
+  if (!parsed.success) throw Error('Enter a response and two distinct actions.')
+  const {
+    text,
+    actions: [first, second],
+  } = parsed.data
+  return {
+    model: 'sarvam-prism',
+    state: { reply: text },
+    questions: {
+      action: {
+        type: 'choice',
+        instructions:
+          'Which action is expressed by the reply? Match paraphrases, including indirect requests and multilingual replies. Never infer the best decision. If a reply commits to both or neither action, mark it unclear.',
+        criteria: { first, second, unclear: 'The person has not settled on either specific action.' },
+      },
+    },
+  }
+}
