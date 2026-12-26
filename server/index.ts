@@ -1,7 +1,8 @@
 import http from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname, resolve } from 'node:path'
-import { handleApi } from './http/api.ts'
+import { attachVoice } from './services/voice.ts'
+import { handleApi, limitCalls } from './http/api.ts'
 
 const prod = process.argv.includes('--production')
 const server = http.createServer(handler)
@@ -40,4 +41,5 @@ async function handler(req: http.IncomingMessage, res: http.ServerResponse) {
   }
   return handleApi(req, res, path)
 }
+attachVoice(server, limitCalls)
 server.listen(port, host, () => console.log('Aazmaa running at http://' + host + ':' + port))

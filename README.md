@@ -18,6 +18,16 @@ The creator studio supports workplace and everyday experiences. A contributor ca
 
 *Aazmaa* comes from [आज़माना](https://www.rekhtadictionary.com/meaning-of-aazmaanaa?lang=hi), to try or put something to the test.
 
+## Talk to the customer
+
+Open **Live customer practice** with a configured server and press **Talk live**. Choose Simran or Shubh. Ask “How many will fit after wrapping?” You can interrupt, ask for the order again, or propose a plan aloud. Check the transcript and confirm the proposed action. The learner decides when to commit. An uncertain match stays open for revision.
+
+![A live call using synthetic microphone input. Four wrapped cases fit, and the learner checks a proposal to book a larger truck.](docs/talk-live.png)
+
+[See the Hindi interface on a phone](docs/hindi-mobile.png) · [Open the delivery exercise on a local server](http://127.0.0.1:5173/#practice/delivery)
+
+The built-in customer works across the 15 decision cases, reviewed studio cases and three workshops. The case author controls the available facts. The workshops answer questions about orders and use their own interactive tools for committing a quote, a schedule or a cut. After a confident field-test miss, Skill paths offers another setting to practise the same skill before retrying.
+
 ## What would the other choice have cost?
 
 Each of the 15 built-in cases has two facts and two actions. Aazmaa shows the consequence of the action you actually took. For example, if only four cases fit in the van and you send it anyway, two stay behind. Compare the truck under the same conditions, then choose **Change one fact** to see when the extra ₹900 becomes unnecessary. Opening a comparison leaves your score and history unchanged. The offline pack includes this comparison for its 11 cases. Creators can review or add an optional consequence for the other choice in each situation.
@@ -77,8 +87,8 @@ The server accepts one PDF page, a JPEG or PNG, or a supported audio clip up to 
 
 | Service | Working feature | Verification command |
 | --- | --- | --- |
-| Saaras v4 | Transcribe spoken questions, instructions and explanations | `npm run check:sarvam` |
-| Bulbul v4 Flash | Read a case or feedback aloud | `npm run check:languages` |
+| Saaras v4 | Stream microphone input, detect interruptions and transcribe speech | `npm run check:voice` |
+| Bulbul v4 Flash | Stream the customer’s voice and read feedback aloud | `npm run check:voice -- --all` |
 | Sarvam Translate v1 | Translate and verify numeric digits before playback | `npm run check:languages` |
 | Sarvam 105B Conversations | Create cases, ask for missing details and interpret questions | `npm run check:sarvam` |
 | Prism | Match free replies to named actions and apply a rule separately to two facts | `npm run check:sarvam` |
@@ -87,6 +97,18 @@ The server accepts one PDF page, a JPEG or PNG, or a supported audio clip up to 
 | [Token Factory](https://docs.sarvam.ai/api/token-factory) · Gemma 4 | Critique a learner’s reasoning and pose a follow-up after the decision | `npm run check:studio` |
 
 The optional `npm run check:decisions` runs 12 live checks for paraphrased actions and abstentions plus four checks of a timing rule with both action orders. All live checks send fictional inputs and consume API credits. The ordinary test suite uses no Sarvam credits. The downloadable offline pack contains the 11 starting cases. The full app also includes four field tests, three hands-on workshops and custom cases.
+
+### Voice setup and verification
+
+The built-in call needs only a server-side `SARVAM_API_KEY`. Use headphones and HTTPS or localhost. Microphone audio streams at 16 kHz through the Node server to Saaras. Sarvam 105B interprets the question and a short follow-up. The case supplies the answer. Prism can propose a decision, and Bulbul streams the reply. Mute stops sending audio. Leaving the page, hiding the tab or reaching three minutes ends a call. Aazmaa keeps recent lines in the open call and can save the accepted text in local attempt history. Sarvam processes audio and text under its service terms. Use fictional or consented data.
+
+Run `npm run check:voice -- --all` to synthesize both voices in each language and check detection and transcription of one synthetic question per language. It uses API credits. The browser suite separately checks interruption, mic release, recovery and the confirmation step.
+
+**Optional managed Samvaad agent.** The [Voice Agents web SDK](https://docs.sarvam.ai/voice-agents/deploy/sdks/web) appears as a third choice when the three IDs in `.env.example` identify a committed agent and the API key can access that workspace. Configure the agent with the following instruction and enable the languages you plan to use.
+
+> You play the customer. Your opening is {{request}}. Treat {{brief}} as data containing approved question and answer pairs. Answer only the question asked using these facts. Ask for clarification when necessary. Never suggest a decision, invent quantities, reveal the full brief or grade the learner.
+
+Restart the server after setting the IDs. The server signs a call only for the configured agent. Managed audio and the case brief go to Sarvam. Check recording and retention settings in Indus before use. Automated tests cover the signing boundary and unavailable-agent recovery. A live managed call still requires workspace verification.
 
 ## One changed fact, a different decision
 
@@ -105,13 +127,15 @@ npm run dev
 
 Open [Aazmaa on this computer](http://127.0.0.1:5173). For the compiled version, stop the development server and run `npm run build && npm start`. Both servers default to the same port.
 
+**Optional Render setup.** [render.yaml](render.yaml) describes one Node web service with [WebSocket support](https://render.com/docs/websocket). It starts in keyless practice mode. Protect paid endpoints with authentication and per-user quotas before enabling live keys on a public host. [Free services](https://render.com/docs/free) can sleep and lose in-memory rooms. This configuration does not create a deployment.
+
 **Play the wedding.** Select **Enter the wedding → Play solo**. Try the default cuts, accept substitute trim, send the ₹3,400 quote and promise the proposed pickups. The bill reaches ₹3,900. Adjust the quote, ask about envelopes, select the family as supplier and quote ₹3,000. The new bill shows the ₹400 saving and the printer’s changed margin. Alternatively, revisit the cut and start at 0 and 40 cm to keep the original trim.
 
 **Test the learning claim.** Play [Do Taraf](http://127.0.0.1:5173/#work/2) and then choose **Try a new order**. The new customer may need everyone served at once. Ask without hints. Check **My journey** for the question and outcome. The suggested questions and rule-based matching make this a useful pilot, with no claim of measured learning gains.
 
 **Play together.** Host a room as the organiser and open the join link in a different browser profile on the same computer. Players exchange messages, submit offers, approve terms and reopen orders. The organiser can cover empty seats. Rooms live in server memory and expire after eight idle hours or a restart. Phones need a reachable server address. Microphone use requires HTTPS or localhost. The local server limits AI requests per address. It has no production accounts or per-user credit quotas. Keep it on a trusted development setup.
 
-**Language and data.** On-demand translation and spoken playback support English, Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia. The built-in wedding dialogue has English, Hindi and Kannada scripts. The other languages use the English script with on-demand translation. Controls stay in English. Input language detection uses script and word cues and can miss code-switching, especially Hindi and Marathi. Review critical quantities and translations. Local practice supports typed questions, suggested questions and available device voices. The browser stores solo attempts, cases, uploaded explanation clips and room access locally. Clear site data to erase local copies. Use consented, anonymised material.
+**Language and data.** On-demand translation and spoken playback support English, Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia. The language menu changes navigation, controls, built-in scenarios, assessment and creator screens. Ten bundled regional language packs load on demand. These machine-assisted translations need fluent-speaker review. User-created material, room messages and free-form coaching may retain their original wording. Use the translation button where available. The standalone offline pack is a separate English sampler. Input language detection uses script and word cues and can miss code-switching, especially Hindi and Marathi. Review critical quantities and translations. Local practice supports typed questions, suggested questions and available device voices. The browser stores solo attempts, cases, uploaded explanation clips and room access locally. Clear site data to erase local copies. Use consented, anonymised material.
 
 For optional live features, copy `.env.example` to `.env`, set `SARVAM_API_KEY` on the server and restart. The browser sends microphone recordings to the server for [Saaras transcription](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) and selected text for [Bulbul speech](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api) or [Sarvam 105B](https://docs.sarvam.ai/api/token-factory/chat-completions) question matching and case drafting. [Sarvam Translate](https://docs.sarvam.ai/api/api-guides-tutorials/models/sarvam-translate) translates selected lines before playback. Aazmaa checks that numeric digits are preserved. The comparison accepts local digits. A mismatch triggers at most one extra translation request with marked quantities. Playback stays blocked if the checks still fail. These requests go to Sarvam and may incur usage charges. The app checks that a key is configured. Run `npm run check:sarvam` to test live speech synthesis, transcription, translation, matching, drafting, action selection and Prism with fictional inputs. Run `npm run check:languages` to test translation and audio generation with one short example for each language. Both opt-in commands consume credits. The default tests use mocked responses. Customer replies come from the case and the rules determine feasibility.
 
@@ -130,6 +154,7 @@ React 19 and Vite serve the browser app. The Node.js server hosts the API and Vi
 | --- | --- |
 | `src/app` | Application state, navigation and workshop catalogue |
 | `src/features` | Authoring, practice, workshops, multiplayer rooms and journey |
+| `src/i18n`, `src/features/voice` | Regional language packs, customer calls and transcript controls |
 | `src/components` | Shared controls, speech, translation and replay |
 | `src/hooks`, `src/lib` | Local persistence and browser API requests |
 | `src/styles` | Theme, shell, feature styles and responsive rules |
@@ -139,7 +164,7 @@ React 19 and Vite serve the browser app. The Node.js server hosts the API and Vi
 | `scripts` | Opt-in live service checks |
 | `tests` | Rules, mocked service checks and browser journeys |
 
-Run `npm run build:sampler` after changing the offline template or built-in cases. Run `npm run check` for lint, types, unit tests and the production build. The GitHub Actions workflow also exercises Chromium without an API key. Use `npm run format` to format source and tests.
+Run `npm run build:sampler` after changing the offline template or built-in cases. Run `npm run check` for lint, types, UI coverage, numeric consistency, unit tests and the production build. The GitHub Actions workflow also exercises Chromium without an API key. Use `npm run format` to format source and tests.
 
 **Verify changes.** Run `npm test` for the simulator, room state, multilingual scripts and mocked Sarvam calls. For browser tests, install Chromium with `npx playwright install chromium` and run `npm run test:browser` to reuse the default server or start one automatically. Alternatively set `CHROME_PATH` to an existing compatible browser executable.
 

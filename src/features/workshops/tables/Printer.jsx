@@ -1,13 +1,16 @@
+import { useUI } from '../../../i18n/locale'
 import { ArrowRight } from 'lucide-react'
 import { money } from '../../../../shared/rules'
 export function Printer({ value: v, set, submit, label }) {
+  const ui = useUI()
+
   const cost = 2500 + (v.own ? 0 : 800)
   return (
     <>
-      <h4>Quote for 200 invitations</h4>
-      <p>Confirm the scope with the family, then propose a total price.</p>
+      <h4>{ui('Quote for 200 invitations')}</h4>
+      <p>{ui('Confirm the scope with the family, then propose a total price.')}</p>
       <div className="receipt">
-        <div className="eyebrow">Print shop · Cost sheet</div>
+        <div className="eyebrow">{ui('Print shop · Cost sheet')}</div>
         {[
           ['200 cards × ₹11', 2200],
           [v.own ? 'Envelopes from family' : '200 envelopes × ₹4', v.own ? 0 : 800],
@@ -15,24 +18,24 @@ export function Printer({ value: v, set, submit, label }) {
           ['Order cost', cost],
         ].map(([item, n]) => (
           <div className="line between" key={item}>
-            {item}
+            {ui(item)}
             <b>{money(n)}</b>
           </div>
         ))}
       </div>
       <label>
-        Who provides the envelopes?
+        {ui('Who provides the envelopes?')}
         <select value={String(v.own)} onChange={(e) => set({ ...v, own: e.target.value === 'true' })}>
-          <option value="false">Our print shop</option>
-          <option value="true">The family</option>
+          <option value="false">{ui('Our print shop')}</option>
+          <option value="true">{ui('The family')}</option>
         </select>
       </label>
       <div className="line between strip">
-        <b>Your quote</b>
+        <b>{ui('Your quote')}</b>
         <strong>{money(v.quote)}</strong>
       </div>
       <input
-        aria-label="Your quote"
+        aria-label={ui('Your quote')}
         type="range"
         min="2400"
         max="4000"
@@ -42,7 +45,7 @@ export function Printer({ value: v, set, submit, label }) {
       />
       <div className="actions end">
         <button className="btn primary" onClick={() => submit(v)}>
-          {label} <ArrowRight />
+          {ui(label)} <ArrowRight />
         </button>
       </div>
     </>

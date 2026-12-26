@@ -1,3 +1,4 @@
+import { useUI } from '../../i18n/locale'
 import React, { useState, useEffect, useRef } from 'react'
 import QRCode from 'qrcode'
 import { UsersRound, Send, Copy, RotateCcw, MessageCircle } from 'lucide-react'
@@ -23,6 +24,8 @@ function summary(i, v) {
   ][i]()
 }
 export function Room({ code }) {
+  const ui = useUI()
+
   const { notify, go } = useApp()
   const [state, update] = useState(),
     [text, type] = useState(''),
@@ -81,7 +84,7 @@ export function Room({ code }) {
     return (
       <>
         <Back />
-        <h2>{error || 'Joining the wedding…'}</h2>
+        <h2>{ui(error || 'Joining the wedding…')}</h2>
       </>
     )
   const { me, offers, approved, result } = state
@@ -100,21 +103,29 @@ export function Room({ code }) {
       <Back />
       <div className="pageHeading">
         <div>
-          <div className="eyebrow">Shared wedding · {roles[me]}</div>
-          <h1>Room {code}</h1>
+          <div className="eyebrow">
+            {ui('Shared wedding ·')} {ui(roles[me])}
+          </div>
+          <h1>
+            {ui('Room')} {code}
+          </h1>
         </div>
         <button className="btn light" onClick={() => bot.current.showModal()}>
           <UsersRound />
-          Invite players
+          {ui('Invite players')}
         </button>
       </div>
       <dialog ref={bot} className="invite">
-        <h2>Join {code}</h2>
+        <h2>
+          {ui('Join')} {code}
+        </h2>
         <img src={qr} width={168} />
         <p>
-          {['localhost', '127.0.0.1'].includes(location.hostname)
-            ? 'This local address only works on this computer. Open the link in another browser profile. For phones use a shared server address.'
-            : 'Scan on a device that can reach this server.'}
+          {ui(
+            ['localhost', '127.0.0.1'].includes(location.hostname)
+              ? 'This local address only works on this computer. Open the link in another browser profile. For phones use a shared server address.'
+              : 'Scan on a device that can reach this server.',
+          )}
         </p>
         <div className="actions">
           <button
@@ -127,26 +138,26 @@ export function Room({ code }) {
             }}
           >
             <Copy />
-            Copy link
+            {ui('Copy link')}
           </button>
           <button className="btn primary" onClick={() => bot.current.close()}>
-            Done
+            {ui('Done')}
           </button>
         </div>
       </dialog>
       <div className="stepList">
         {roles.map((r, i) => (
           <span className={state.seats[i] ? 'on' : ''} key={r}>
-            {state.seats[i] ? '● ' : '○ '}
-            {r}
-            {me === i ? ' · You' : ''}
+            {ui(state.seats[i] ? '● ' : '○ ')}
+            {ui(r)}
+            {ui(me === i ? ' · You' : '')}
           </span>
         ))}
       </div>
       <div className="split">
         <div>
           <div className="panel">
-            <h4>Your private brief</h4>
+            <h4>{ui('Your private brief')}</h4>
             <p>
               <Translated text={briefs[me]} />
             </p>
@@ -154,13 +165,15 @@ export function Room({ code }) {
           <div className="panel chat">
             <div className="panelTitle">
               <MessageCircle />
-              Wedding group
+              {ui('Wedding group')}
             </div>
             <div className="messages" ref={end} aria-live="polite">
-              {state.chat.length === 0 && <p>Find out what the other trades need before you commit.</p>}
+              {state.chat.length === 0 && (
+                <p>{ui('Find out what the other trades need before you commit.')}</p>
+              )}
               {state.chat.map((c, i) => (
                 <div className={'bubble ' + (me === c.role ? 'mine' : '')} key={i}>
-                  <small>{roles[c.role]}</small>
+                  <small>{ui(roles[c.role])}</small>
                   <br />
                   <Translated text={c.text} />
                 </div>
@@ -175,13 +188,13 @@ export function Room({ code }) {
             >
               <Record onText={type} />
               <input
-                aria-label="Room message"
-                placeholder="Message the team…"
+                aria-label={ui('Room message')}
+                placeholder={ui('Message the team…')}
                 value={text}
                 maxLength={480}
                 onChange={(e) => type(e.target.value)}
               />
-              <button className="icon" aria-label="Send message" disabled={!text.trim()}>
+              <button className="icon" aria-label={ui('Send message')} disabled={!text.trim()}>
                 <Send />
               </button>
             </form>
@@ -190,7 +203,7 @@ export function Room({ code }) {
         <div>
           {result && (
             <div className="panel">
-              <h2>{result.ok ? 'Wedding ready!' : 'Revise the plan'}</h2>
+              <h2>{ui(result.ok ? 'Wedding ready!' : 'Revise the plan')}</h2>
               <Bill
                 v={all}
                 previous={
@@ -200,33 +213,35 @@ export function Room({ code }) {
               {me === 3 && (
                 <button className="btn light" onClick={() => send('reset')}>
                   <RotateCcw />
-                  Start a new round
+                  {ui('Start a new round')}
                 </button>
               )}
             </div>
           )}
           {vendor != null && !approved[vendor] && (
             <>
-              <div className="note">{briefs[vendor]}</div>
+              <div className="note">{ui(briefs[vendor])}</div>
               <Desk key={vendor} job={vendor} set={set} value={v} label="Propose" submit={offer} />
             </>
           )}
           <div className="panel">
-            <h3>Shared promises</h3>
+            <h3>{ui('Shared promises')}</h3>
             {jobs.map((k, i) => (
               <div key={k} className="offer">
                 <div className="line between">
-                  <b>{roles[i]}</b>
-                  {approved[i] && <span className="tag">Approved</span>}
+                  <b>{ui(roles[i])}</b>
+                  {approved[i] && <span className="tag">{ui('Approved')}</span>}
                 </div>
-                <p>{summary(i, offers[i])}</p>
+                <p>{ui(summary(i, offers[i]))}</p>
                 {offers[i] && (
                   <small>
-                    {i === 0
-                      ? substitute
-                        ? 'Substitute trim +₹200'
-                        : 'Original trim fits'
-                      : judge(i, offers[i]).detail}
+                    {ui(
+                      i === 0
+                        ? substitute
+                          ? 'Substitute trim +₹200'
+                          : 'Original trim fits'
+                        : judge(i, offers[i]).detail,
+                    )}
                   </small>
                 )}
                 {me === 3 && (
@@ -239,17 +254,17 @@ export function Room({ code }) {
                           set(blank())
                         }}
                       >
-                        {cover === i ? 'Close' : 'Cover this job'}
+                        {ui(cover === i ? 'Close' : 'Cover this job')}
                       </button>
                     )}
                     {offers[i] && !approved[i] && (
                       <button className="btn primary" onClick={() => send('approve', { trade: i })}>
-                        {i === 0 && substitute ? 'Accept substitute' : 'Approve'}
+                        {ui(i === 0 && substitute ? 'Accept substitute' : 'Approve')}
                       </button>
                     )}
                     {offers[i] && (
                       <button className="btn light" onClick={() => send('return', { trade: i })}>
-                        Reopen
+                        {ui('Reopen')}
                       </button>
                     )}
                   </div>
@@ -259,7 +274,9 @@ export function Room({ code }) {
           </div>
           {state.history.map((h, i) => (
             <details key={i}>
-              <summary>Earlier round · {money(h.result.total)}</summary>
+              <summary>
+                {ui('Earlier round ·')} {money(h.result.total)}
+              </summary>
               <Bill v={Object.assign(blank(), ...h.offers)} />
             </details>
           ))}

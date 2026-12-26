@@ -1,6 +1,9 @@
+import { useUI } from '../i18n/locale'
 import { useRef, useEffect } from 'react'
 import { X } from 'lucide-react'
 export function Modal({ onClose, children }) {
+  const ui = useUI()
+
   const ref = useRef()
   useEffect(() => {
     const modal = ref.current
@@ -16,7 +19,7 @@ export function Modal({ onClose, children }) {
       }}
     >
       <div className="modalContent">
-        <button className="icon close" aria-label="Close" onClick={onClose}>
+        <button className="icon close" aria-label={ui('Close')} onClick={onClose}>
           <X />
         </button>
         {children}

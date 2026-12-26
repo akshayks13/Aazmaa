@@ -71,3 +71,23 @@ for (const [label, rule, expected] of [
     (results) => results.every((result, i) => result.choice === expected[i]),
   )
 }
+
+const conversation = {
+  opening: 'A museum needs six cases by 4 pm. The van can make only one trip.',
+  reference: 'How many wrapped cases fit in the van?',
+}
+await verify(
+  'Voice request clarification',
+  () => sarvam('match', { ...conversation, text: 'When do you need them?' }),
+  (r) => r.request && !r.matches,
+)
+await verify(
+  'Voice follow-up',
+  () =>
+    sarvam('match', {
+      ...conversation,
+      previous: 'Tell me about your van.',
+      text: 'And how many will fit after wrapping?',
+    }),
+  (r) => r.matches,
+)

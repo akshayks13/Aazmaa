@@ -1,6 +1,7 @@
-export async function api(path, body = {}) {
+export async function api(path, body = {}, signal) {
   const r = await fetch('/api/' + path, {
     method: 'POST',
+    signal,
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
   })

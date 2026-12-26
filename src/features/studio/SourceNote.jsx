@@ -1,3 +1,4 @@
+import { useUI } from '../../i18n/locale'
 import { useState } from 'react'
 import { FileScan, LoaderCircle, NotebookPen } from 'lucide-react'
 import { useApp, langNames } from '../../app/context'
@@ -12,6 +13,8 @@ function encode(file) {
   })
 }
 export function SourceNote({ busy, story, append }) {
+  const ui = useUI()
+
   const { lang } = useApp()
   const [file, pick] = useState(null)
   const [pending, wait] = useState(false)
@@ -65,14 +68,15 @@ export function SourceNote({ busy, story, append }) {
   return (
     <details className="sourceNote">
       <summary>
-        <FileScan size={17} /> Start from a document or voice note
+        <FileScan size={17} /> {ui('Start from a document or voice note')}
       </summary>
       <p>
-        Use a redacted order, receipt or field note. Your selected file goes to Sarvam only when you
-        choose to read it. Use material you have permission to share.
+        {ui(
+          'Use a redacted order, receipt or field note. Your selected file goes to Sarvam only when you choose to read it. Use material you have permission to share.',
+        )}
       </p>
       <label>
-        One page or a voice note
+        {ui('One page or a voice note')}
         <input
           type="file"
           key={version}
@@ -81,13 +85,13 @@ export function SourceNote({ busy, story, append }) {
           onChange={(e) => change(e.target.files?.[0])}
         />
       </label>
-      <small>Single-page PDF, PNG, JPEG or audio up to 30 seconds · 3 MB max</small>
+      <small>{ui('Single-page PDF, PNG, JPEG or audio up to 30 seconds · 3 MB max')}</small>
       <div className="actions">
         <button type="button" disabled={pending || busy} className="exampleRule" onClick={sample}>
-          Use sample print order
+          {ui('Use sample print order')}
         </button>
         <a href="/practice-order.pdf" target="_blank" rel="noreferrer">
-          View sample ↗
+          {ui('View sample ↗')}
         </a>
       </div>
       {file && (
@@ -97,7 +101,7 @@ export function SourceNote({ busy, story, append }) {
           </p>
           {!voice && (
             <label>
-              Language on the page
+              {ui('Language on the page')}
               <select
                 disabled={pending || busy}
                 value={language}
@@ -119,32 +123,34 @@ export function SourceNote({ busy, story, append }) {
               {pending ? (
                 <>
                   <LoaderCircle className="spin" />
-                  Reading source…
+                  {ui('Reading source…')}
                 </>
               ) : voice ? (
-                'Transcribe with Dictate'
+                ui('Transcribe with Dictate')
               ) : (
-                'Read with Document AI'
+                ui('Read with Document AI')
               )}
             </button>
           )}
         </>
       )}
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{ui(error)}</p>}
       {source && (
         <>
           <details>
-            <summary>{voice ? 'Raw transcript' : 'Original extracted text'}</summary>
+            <summary>{ui(voice ? 'Raw transcript' : 'Original extracted text')}</summary>
             <p className="sourceText">{source.raw || source.text}</p>
           </details>
-          {source.degraded && <p>Dictate returned the raw transcript. Check the wording yourself.</p>}
+          {source.degraded && (
+            <p>{ui('Dictate returned the raw transcript. Check the wording yourself.')}</p>
+          )}
           <label>
-            Review the source
+            {ui('Review the source')}
             <textarea rows={6} value={draft} onChange={(e) => edit(e.target.value)} />
           </label>
           <small>
-            Check dates and quantities against the original. Remove personal details.{' '}
-            {length.toLocaleString()} / 2,800 characters with your story.
+            {ui('Check dates and quantities against the original. Remove personal details.')}{' '}
+            {ui(length.toLocaleString())} {ui('/ 2,800 characters with your story.')}
           </small>
           <div className="actions">
             <button
@@ -158,7 +164,7 @@ export function SourceNote({ busy, story, append }) {
               }}
             >
               <NotebookPen />
-              Add to story
+              {ui('Add to story')}
             </button>
           </div>
         </>

@@ -1,3 +1,4 @@
+import { useUI } from '../../i18n/locale'
 import { fieldCases } from '../practice/fieldCases'
 import { useState } from 'react'
 import { History, BookOpen, ArrowRight, ChevronRight } from 'lucide-react'
@@ -16,31 +17,36 @@ function describe(h) {
       : v.first + ' by 5 pm' + (v.first < 120 ? ', rest by ' + clock(v.second) : '')
 }
 export function Progress() {
+  const ui = useUI()
+
   const { history, go, lessons, practices } = useApp()
   const [detail, show] = useState()
   return (
     <section className="narrow">
       <div className="eyebrow">
         <History />
-        Practice history
+        {ui('Practice history')}
       </div>
-      <h1>My journey</h1>
+      <h1>{ui('My journey')}</h1>
       <a className="btn light" href="#paths">
-        Skill paths and reviews <ArrowRight />
+        {ui('Skill paths and reviews')} <ArrowRight />
       </a>
       {lessons.length > 0 && (
         <div className="panel teachingLog">
-          <h3>Rules you taught</h3>
-          <p>{lessons.length} attempts · Saved on this device</p>
+          <h3>{ui('Rules you taught')}</h3>
+          <p>
+            {lessons.length} {ui('attempts · Saved on this device')}
+          </p>
           {lessons.map((l) => (
             <details key={l.id}>
               <summary>
-                {l.title} · {l.matched} of 2 matched · {l.manual ? 'Self-check' : 'Prism'}
+                {ui(l.title)} · {ui(l.matched)} {ui('of 2 matched ·')}{' '}
+                {ui(l.manual ? 'Self-check' : 'Prism')}
               </summary>
               <p>{l.rule}</p>
               {[...catalogue, ...fieldCases, ...practices].some((c) => c.id === l.caseId) && (
                 <a className="btn light" href={'#teach/' + l.caseId}>
-                  Revise latest rule <ArrowRight />
+                  {ui('Revise latest rule')} <ArrowRight />
                 </a>
               )}
             </details>
@@ -51,32 +57,36 @@ export function Progress() {
         lessons.length ? null : (
           <div className="panel empty">
             <BookOpen />
-            <h3>Your first decision awaits</h3>
-            <p>After each job, come back to review your choices and try a different approach.</p>
+            <h3>{ui('Your first decision awaits')}</h3>
+            <p>
+              {ui('After each job, come back to review your choices and try a different approach.')}
+            </p>
             <a className="btn primary" href="#home">
-              Explore workshops <ArrowRight />
+              {ui('Explore workshops')} <ArrowRight />
             </a>
           </div>
         )
       ) : (
         <>
           <p>
-            {history.length} {history.length === 1 ? 'attempt' : 'attempts'} ·{' '}
-            {history.filter((h) => h.ok).length} successful · Stored on this device
+            {history.length} {ui(history.length === 1 ? 'attempt' : 'attempts')} ·{' '}
+            {history.filter((h) => h.ok).length} {ui('successful · Stored on this device')}
           </p>
           {history.some((h) => h.practice) && (
             <div className="note">
               <b>
-                {new Set(history.filter((h) => h.independent).map((h) => h.practice)).size} distinct
-                cases solved without hints
+                {new Set(history.filter((h) => h.independent).map((h) => h.practice)).size}{' '}
+                {ui('distinct cases solved without hints')}
               </b>
               <br />
-              An independent result requires checking the missing fact and choosing a supported action.
+              {ui(
+                'An independent result requires checking the missing fact and choosing a supported action.',
+              )}
             </div>
           )}
           {history.some((h) => h.team && h.ok) && (
             <a className="btn light" href="#work/2/challenge">
-              Try a new bakery customer <ArrowRight />
+              {ui('Try a new bakery customer')} <ArrowRight />
             </a>
           )}
           {history.map((h, i) =>
@@ -89,50 +99,81 @@ export function Progress() {
                 >
                   <span>
                     <small>
-                      {new Date(h.id).toLocaleString()} · {h.caseTitle}
+                      {new Date(h.id).toLocaleString()} · {ui(h.caseTitle)}
                     </small>
-                    <strong>{h.title}</strong>
+                    <strong>{ui(h.title)}</strong>
                   </span>
                   <ChevronRight />
                 </button>
                 {detail === i && (
                   <>
                     <p>
-                      {h.question || 'No decisive question recorded'} ·{' '}
-                      {h.hints ? 'Hint used' : 'No hints'}
+                      {ui(h.question || 'No decisive question recorded')} ·{' '}
+                      {ui(
+                        h.localMatch || h.options
+                          ? 'Guided attempt'
+                          : h.hints
+                            ? 'Hint used'
+                            : 'No hints',
+                      )}
                     </p>
-                    {h.reply && <p>You said “{h.reply}”.</p>} <p>You chose “{h.selected}”.</p>
+                    {h.reply && (
+                      <p>
+                        {ui('You said “')}
+                        {h.reply}”.
+                      </p>
+                    )}{' '}
+                    <p>
+                      {ui('You chose “')}
+                      {ui(h.selected)}”.
+                    </p>
                     {h.fieldTest && (
                       <>
-                        <h4>Field test · {h.confidence}</h4>
+                        <h4>
+                          {ui('Field test ·')} {ui(h.confidence)}
+                        </h4>
                         <p>{h.reason}</p>
                         {h.coach && (
                           <p>
-                            Coach · {h.coach.observation} {h.coach.challenge}
+                            {ui('Coach ·')} {ui(h.coach.observation)} {ui(h.coach.challenge)}
                           </p>
                         )}
                       </>
                     )}
                     {h.correct === undefined && h.selected !== h.recommended && h.recommended && (
-                      <strong>Recommended action · {h.recommended}</strong>
+                      <strong>
+                        {ui('Recommended action ·')} {ui(h.recommended)}
+                      </strong>
                     )}
-                    <p>{h.detail}</p>
+                    <p>
+                      {h.fact ? (
+                        <>
+                          {ui(h.fact)} {ui(h.outcome)}
+                        </>
+                      ) : (
+                        ui(h.detail)
+                      )}
+                    </p>
                     {h.correct === false && (
                       <div className="choiceCompare">
-                        <strong>Recommended action · {h.recommended}</strong>
-                        <p>{h.comparison}</p>
+                        <strong>
+                          {ui('Recommended action ·')} {ui(h.recommended)}
+                        </strong>
+                        <p>{ui(h.comparison)}</p>
                       </div>
                     )}
-                    <p>{h.lesson}</p>
+                    <p>{ui(h.lesson)}</p>
                     {h.fieldTest && (
                       <a className="btn light" href={'#teach/' + h.practice + '/' + h.id}>
-                        {lessons.some((l) => l.attemptId === h.id)
-                          ? 'Review your rule'
-                          : 'Answer with a rule'}
+                        {ui(
+                          lessons.some((l) => l.attemptId === h.id)
+                            ? 'Review your rule'
+                            : 'Answer with a rule',
+                        )}
                       </a>
                     )}
                     <a className="btn light" href={'#practice/' + h.practice}>
-                      Try again <ArrowRight />
+                      {ui('Try again')} <ArrowRight />
                     </a>
                   </>
                 )}
@@ -146,24 +187,26 @@ export function Progress() {
                 >
                   <span>
                     <small>
-                      {new Date(h.id).toLocaleString()} · {h.custom?.title || jobs[h.job]}
+                      {new Date(h.id).toLocaleString()} · {ui(h.custom?.title || jobs[h.job])}
                     </small>
-                    <strong>{h.title}</strong>
+                    <strong>{ui(h.title)}</strong>
                   </span>
                   <span className="line">
-                    <span className="tag">{h.ok ? 'Kept' : 'Review'}</span>
+                    <span className="tag">{ui(h.ok ? 'Kept' : 'Review')}</span>
                     <ChevronRight />
                   </span>
                 </button>
                 {detail === i && (
                   <>
-                    <p>{describe(h)}</p>
+                    <p>{ui(describe(h))}</p>
                     {h.job === 0 && !h.v.decline && <Border cuts={h.v.cuts} />}
-                    <p>{h.detail}</p>
+                    <p>{ui(h.detail)}</p>
                     <Checkpoint attempt={h} />
-                    <p>{h.lesson}</p>
+                    <p>{ui(h.lesson)}</p>
                     {h.turns?.length > 0 && (
-                      <p>Questions asked: {h.turns.map((t) => t.q).join(' · ')}</p>
+                      <p>
+                        {ui('Questions asked:')} {h.turns.map((t) => t.q).join(' · ')}
+                      </p>
                     )}
                     {h.note && <p>“{h.note}”</p>}
                     {h.team && <Bill v={h.v} previous={h.previous} />}
@@ -177,7 +220,7 @@ export function Progress() {
                         )
                       }
                     >
-                      Try again <ArrowRight />
+                      {ui('Try again')} <ArrowRight />
                     </button>
                   </>
                 )}

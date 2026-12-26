@@ -1,3 +1,4 @@
+import { useUI } from '../../i18n/locale'
 import { useState, useEffect } from 'react'
 import { ArrowRight, RotateCcw, BookOpen, Save } from 'lucide-react'
 import {
@@ -19,6 +20,8 @@ import { Desk } from './Desk'
 import { Chat } from './Chat'
 import { Border } from './tables/Tailor'
 export function Workshop({ job, variant }) {
+  const ui = useUI()
+
   const { cases, go, saveHistory, notify } = useApp()
   const team = variant === 'wedding'
   const custom = cases.find((c) => c.id === variant)
@@ -122,7 +125,7 @@ export function Workshop({ job, variant }) {
     return (
       <>
         <Back />
-        <h2>Case no longer available</h2>
+        <h2>{ui('Case no longer available')}</h2>
       </>
     )
   const advance =
@@ -133,20 +136,22 @@ export function Workshop({ job, variant }) {
       <div className="pageHeading">
         <div>
           <div className="eyebrow">
-            {team
-              ? 'The Wedding Rush · ' + (job + 1) + ' / 3'
-              : custom
-                ? 'Studio case'
-                : independent || scenario.strict
-                  ? 'New customer · Try without hints'
-                  : j.label + ' workshop'}
+            {ui(
+              team
+                ? 'The Wedding Rush · ' + (job + 1) + ' / 3'
+                : custom
+                  ? 'Studio case'
+                  : independent || scenario.strict
+                    ? 'New customer · Try without hints'
+                    : ui(j.label) + ' ' + ui('workshop'),
+            )}
           </div>
-          <h1>{custom?.title || jobs[job]}</h1>
+          <h1>{ui(custom?.title || jobs[job])}</h1>
         </div>
         {!result && (
           <button className="btn light" onClick={() => attemptAgain(true)}>
             <RotateCcw />
-            Reset job
+            {ui('Reset job')}
           </button>
         )}
       </div>
@@ -154,16 +159,18 @@ export function Workshop({ job, variant }) {
         <div className="stepList">
           {jobs.map((k, i) => (
             <span key={i} className={i === job ? 'on' : ''}>
-              {i + 1}. {k}
+              {i + 1}. {ui(k)}
             </span>
           ))}
           <b>
-            Budget ₹3,700
-            {job === 1
-              ? ' · Trim ' + (longest(v.cuts) < 20 ? '₹200' : '₹0') + ' · Second pickup ₹300'
-              : job === 2
-                ? ' · Second pickup ₹300'
-                : ''}
+            {ui('Budget ₹3,700')}
+            {ui(
+              job === 1
+                ? ' · Trim ' + (longest(v.cuts) < 20 ? '₹200' : '₹0') + ' · Second pickup ₹300'
+                : job === 2
+                  ? ' · Second pickup ₹300'
+                  : '',
+            )}
           </b>
         </div>
       )}
@@ -197,35 +204,41 @@ export function Workshop({ job, variant }) {
         <div className="split">
           <div className="panel outcome">
             <span className="eyebrow">
-              {final ? 'Wedding outcome' : result.ok ? 'Promise kept' : 'Decision replay'}
+              {ui(final ? 'Wedding outcome' : result.ok ? 'Promise kept' : 'Decision replay')}
             </span>
-            <h2>{final ? (bill.ok ? 'A wedding on budget' : 'Time to renegotiate') : result.title}</h2>
-            <p>{result.detail}</p>
+            <h2>
+              {ui(final ? (bill.ok ? 'A wedding on budget' : 'Time to renegotiate') : result.title)}
+            </h2>
+            <p>{ui(result.detail)}</p>
             {job === 0 && !result.v.decline && (
               <>
-                <h4>Your layout</h4>
+                <h4>{ui('Your layout')}</h4>
                 <Border cuts={v.cuts} />
                 {result.firstLost > 0 && !result.ok && (
                   <p>
-                    Cut {result.firstLost} was the first point where the original order became
-                    impossible.
+                    {ui('Cut')} {ui(result.firstLost)}{' '}
+                    {ui('was the first point where the original order became impossible.')}
                   </p>
                 )}
                 {scenario.trim <= 20 && (
                   <>
-                    <h4>{result.ok ? 'Compare a split edge' : 'An alternative layout'}</h4>
+                    <h4>{ui(result.ok ? 'Compare a split edge' : 'An alternative layout')}</h4>
                     <Border cuts={result.ok ? [10, 50] : [0, 40]} />
                     <p>
-                      {result.ok
-                        ? 'This example leaves two 10 cm scraps. The printer needs ' +
-                          scenario.trim +
-                          ' cm in one piece.'
-                        : 'Starting at 0 cm and 40 cm leaves one 20 cm strip for the printer.'}
+                      {ui(
+                        result.ok
+                          ? 'This example leaves two 10 cm scraps. The printer needs ' +
+                              scenario.trim +
+                              ' cm in one piece.'
+                          : 'Starting at 0 cm and 40 cm leaves one 20 cm strip for the printer.',
+                      )}
                     </p>
                   </>
                 )}
                 {team && !result.ok && result.complete && (
-                  <p>Proceed only if you accept ₹200 for substitute trim on the family’s behalf.</p>
+                  <p>
+                    {ui('Proceed only if you accept ₹200 for substitute trim on the family’s behalf.')}
+                  </p>
                 )}
               </>
             )}
@@ -239,7 +252,7 @@ export function Workshop({ job, variant }) {
                     go('work/1/wedding')
                   }}
                 >
-                  Adjust quote
+                  {ui('Adjust quote')}
                 </button>
                 <button
                   className="btn light"
@@ -248,26 +261,28 @@ export function Workshop({ job, variant }) {
                     go('work/0/wedding')
                   }}
                 >
-                  Revisit cut
+                  {ui('Revisit cut')}
                 </button>
               </div>
             )}
             <div className="actions">
               <button className="btn light" onClick={() => attemptAgain()}>
                 <RotateCcw />
-                Rewind
+                {ui('Rewind')}
               </button>
               {advance && (
                 <button className="btn primary" onClick={next}>
-                  {team && job === 0 && !result.ok
-                    ? 'Accept substitute'
-                    : final
-                      ? 'Finish wedding'
-                      : job === 2
-                        ? independent || scenario.strict
-                          ? 'Finish'
-                          : 'Try a new order'
-                        : 'Next workshop'}{' '}
+                  {ui(
+                    team && job === 0 && !result.ok
+                      ? 'Accept substitute'
+                      : final
+                        ? 'Finish wedding'
+                        : job === 2
+                          ? independent || scenario.strict
+                            ? 'Finish'
+                            : 'Try a new order'
+                          : 'Next workshop',
+                  )}{' '}
                   <ArrowRight />
                 </button>
               )}
@@ -276,7 +291,7 @@ export function Workshop({ job, variant }) {
           <div className="panel">
             <div className="panelTitle">
               <BookOpen />
-              {custom ? 'Creator’s explanation' : 'Workshop notes · Fictional case'}
+              {ui(custom ? 'Creator’s explanation' : 'Workshop notes · Fictional case')}
             </div>
             <Checkpoint attempt={result} />
             <p className="tip">
@@ -284,12 +299,12 @@ export function Workshop({ job, variant }) {
             </p>
             {custom?.audio && (
               <>
-                <p>Practitioner’s original clip</p>
+                <p>{ui('Practitioner’s original clip')}</p>
                 <audio src={custom.audio} controls />
               </>
             )}
             <label>
-              What would you check next time?
+              {ui('What would you check next time?')}
               <textarea rows={3} value={reflect} onChange={(e) => setNote(e.target.value)} />
             </label>
             <button
@@ -301,11 +316,11 @@ export function Workshop({ job, variant }) {
               }}
             >
               <Save />
-              Save reflection
+              {ui('Save reflection')}
             </button>
             {result.turns.length > 0 && (
               <details>
-                <summary>Your questions</summary>
+                <summary>{ui('Your questions')}</summary>
                 {turns.map((t, i) => (
                   <p key={i}>{t.q}</p>
                 ))}

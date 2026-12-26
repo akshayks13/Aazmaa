@@ -1,3 +1,4 @@
+import { useUI } from '../../i18n/locale'
 import { useState } from 'react'
 import { MessageCircle } from 'lucide-react'
 import { api } from '../../lib/api'
@@ -5,17 +6,19 @@ import { useApp } from '../../app/context'
 import { Record, Speak, Translated } from '../../components/Speech'
 
 export function Reasoning({ reason, setReason, confidence, setConfidence, busy }) {
+  const ui = useUI()
+
   const { live } = useApp()
   return (
     <div className="reason">
       <label>
-        Why this decision?
+        {ui('Why this decision?')}
         <textarea
           rows={3}
           maxLength={450}
           value={reason}
           disabled={busy}
-          placeholder="Which fact makes your plan work?"
+          placeholder={ui('Which fact makes your plan work?')}
           onChange={(e) => setReason(e.target.value)}
         />
       </label>
@@ -24,7 +27,7 @@ export function Reasoning({ reason, setReason, confidence, setConfidence, busy }
         <small>{reason.length}/450</small>
       </div>
       <fieldset disabled={busy}>
-        <legend>How confident are you?</legend>
+        <legend>{ui('How confident are you?')}</legend>
         <div className="actions">
           {['Unsure', 'Fairly sure', 'Sure'].map((value) => (
             <button
@@ -33,7 +36,7 @@ export function Reasoning({ reason, setReason, confidence, setConfidence, busy }
               aria-pressed={confidence === value}
               onClick={() => setConfidence(value)}
             >
-              {value}
+              {ui(value)}
             </button>
           ))}
         </div>
@@ -43,6 +46,8 @@ export function Reasoning({ reason, setReason, confidence, setConfidence, busy }
 }
 
 export function Coach({ item, active, result }) {
+  const ui = useUI()
+
   const { live, saveHistory } = useApp()
   const [feedback, show] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -72,38 +77,42 @@ export function Coach({ item, active, result }) {
     <div className="exam">
       <div className="line">
         <MessageCircle />
-        <b>Your reasoning · {result.confidence}</b>
+        <b>
+          {ui('Your reasoning ·')} {ui(result.confidence)}
+        </b>
       </div>
       <p>{result.reason}</p>
       {!result.ok && result.confidence === 'Sure' && (
-        <p>Before committing next time, look for evidence that could overturn your first choice.</p>
+        <p>
+          {ui('Before committing next time, look for evidence that could overturn your first choice.')}
+        </p>
       )}
       {live && !feedback && (
         <>
           <button className="btn light" disabled={busy} onClick={review}>
-            {busy ? 'Reviewing…' : 'Challenge my reasoning'}
+            {ui(busy ? 'Reviewing…' : 'Challenge my reasoning')}
           </button>
           <small>
             {' '}
-            Sends this case and your explanation to Gemma 4 on Sarvam. Your score stays fixed.
+            {ui('Sends this case and your explanation to Gemma 4 on Sarvam. Your score stays fixed.')}
           </small>
         </>
       )}
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{ui(error)}</p>}
       {feedback && (
         <div role="status">
-          <h4>Coach’s note</h4>
+          <h4>{ui('Coach’s note')}</h4>
           <p>
             <Translated text={feedback.observation} />
             <Speak text={feedback.observation} />
           </p>
-          <h4>Before you replay</h4>
+          <h4>{ui('Before you replay')}</h4>
           <p>
             <Translated text={feedback.challenge} />
             <Speak text={feedback.challenge} />
           </p>
           <a className="btn light" href={'#teach/' + item.id + '/' + result.id}>
-            Answer with a rule
+            {ui('Answer with a rule')}
           </a>
         </div>
       )}

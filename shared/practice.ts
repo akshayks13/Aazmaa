@@ -43,6 +43,7 @@ export function decide(item: Practice, side: Side, choice: Side, asked: boolean,
       : !asked
         ? 'Right choice, unverified assumption'
         : 'A well-founded decision',
+    fact: active.fact,
     detail: [active.fact, outcome].filter(Boolean).join(' '),
     outcome,
     comparison: correct ? active.ifMissed : active.consequence,
@@ -61,7 +62,9 @@ const ignored = new Set(
 export function matches(text: string, question: string) {
   const words = (s: string) => s.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []
   const key = new Set(words(question).filter((w) => !ignored.has(w)))
-  return (
-    text.trim().toLowerCase() === question.trim().toLowerCase() || words(text).some((w) => key.has(w))
-  )
+  const typed = new Set(words(text).filter((w) => !ignored.has(w)))
+  if (words(text).join(' ') === words(question).join(' ')) return key.size > 0
+  // A shared object alone (e.g. "van") tells us nothing about the learner's question.
+  const overlap = [...key].filter((w) => typed.has(w))
+  return overlap.length >= Math.max(2, Math.ceil(key.size * 0.5)) && overlap.length >= typed.size * 0.6
 }

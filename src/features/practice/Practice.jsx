@@ -1,3 +1,5 @@
+import { useUI } from '../../i18n/locale'
+import { Roleplay } from '../voice/Roleplay'
 import { fieldCases } from './fieldCases'
 import { Reasoning, Coach } from './Reasoning'
 import { useState } from 'react'
@@ -37,6 +39,8 @@ const icons = [
   Palette,
 ]
 export function PracticeGrid({ filter }) {
+  const ui = useUI()
+
   const { practices } = useApp()
   return (
     <>
@@ -51,15 +55,16 @@ export function PracticeGrid({ filter }) {
           >
             <div className="eyebrow">
               <Icon />
-              {item.field}
+              {ui(item.field)}
             </div>
             <div className="line between">
-              <h3>{item.title}</h3>
+              <h3>{ui(item.title)}</h3>
               <ArrowRight />
             </div>
-            <p>{item.opening}</p>
+            <p>{ui(item.opening)}</p>
             <small>
-              {i >= catalogue.length ? 'From your studio' : 'Practice case'} · Two variations
+              {ui(i >= catalogue.length ? 'From your studio' : 'Practice case')}{' '}
+              {ui('· Two variations')}
             </small>
           </a>
         )
@@ -78,11 +83,12 @@ function Line({ text }) {
 const pickSide = () => (Math.random() < 0.5 ? 0 : 1)
 
 export function Practice({ id }) {
-  const { practices, history, saveHistory, notify, live } = useApp()
+  const { practices, history, saveHistory, notify, live, lang, ui } = useApp()
   const item = [...catalogue, ...fieldCases, ...practices].find((c) => c.id === id)
   const fieldTest = fieldCases.includes(item)
   const [reason, setReason] = useState(''),
     [confidence, setConfidence] = useState('')
+  const [spoken, setSpoken] = useState(null)
   const [options, revealOptions] = useState(false)
   const [localMatch, markLocal] = useState(false)
   const previous = history.find((h) => h.practice === id && h.fieldTest)
@@ -92,7 +98,7 @@ export function Practice({ id }) {
   const [q, type] = useState(''),
     [asked, record] = useState(''),
     [hint, reveal] = useState(false)
-  const assisted = hint || (fieldTest && (options || localMatch))
+  const assisted = hint || localMatch || (fieldTest && options)
   const [busy, setBusy] = useState(false),
     [checking, setChecking] = useState(false),
     [feedback, respond] = useState('')
@@ -102,7 +108,7 @@ export function Practice({ id }) {
     return (
       <>
         <Back />
-        <h2>Case unavailable on this device</h2>
+        <h2>{ui('Case unavailable on this device')}</h2>
       </>
     )
   const active = item.alternatives[side]
@@ -111,13 +117,51 @@ export function Practice({ id }) {
     id,
     history.filter((h) => h.independent).map((h) => h.practice),
   )
+  async function liveTurn(text, signal, previous) {
+    const request = { text, previous, opening: item.opening, reference: item.question }
+    if (!asked) {
+      const { matches: found, repeat, request: restate } = await api('ai/match', request, signal)
+      if (repeat || restate) return { line: item.opening }
+      if (found)
+        return {
+          line: active.fact,
+          apply: () => {
+            record(text)
+            respond('')
+            type('')
+          },
+        }
+      return {
+        line: 'I need a more specific question. Could you ask that another way?',
+        apply: () => type(text),
+      }
+    }
+    const { choice } = await api(
+      'ai/decision',
+      { text, actions: item.alternatives.map((a) => a.action) },
+      signal,
+    )
+    if (choice === -1) {
+      const topic = await api('ai/match', request, signal)
+      if (topic.request) return { line: item.opening }
+      if (topic.repeat || topic.matches) return { line: active.fact }
+      return {
+        line: 'I need a more specific question. Could you ask that another way?',
+        apply: () => setSpoken({ text, choice }),
+      }
+    }
+    return {
+      line: 'I heard your plan. Please check the proposed action before you confirm.',
+      apply: () => setSpoken({ text, choice }),
+    }
+  }
   async function ask(e) {
     e.preventDefault()
     const text = q.trim()
     if (!text || busy) return
     setBusy(true)
     setChecking(true)
-    let found = matches(text, item.question)
+    let found = matches(text, item.question) || matches(text, ui(item.question))
     let local = !live
     if (live)
       try {
@@ -151,13 +195,15 @@ export function Practice({ id }) {
           practice: id,
           caseTitle: item.title,
           lesson: item.lesson,
-          hints: assisted,
+          hints: hint,
+          localMatch,
         },
         ...old,
       ].slice(0, 150),
     )
   }
   function reset(s) {
+    setSpoken(null)
     compare({ ...result, side })
     change(s)
     show(null)
@@ -176,23 +222,25 @@ export function Practice({ id }) {
       <div className="pageHeading">
         <div>
           <div className="eyebrow">
-            {item.field} ·{' '}
-            {fieldTest
-              ? 'Field test'
-              : catalogue.includes(item)
-                ? 'Fictional practice case'
-                : 'Studio case'}
+            {ui(item.field)} ·{' '}
+            {ui(
+              fieldTest
+                ? 'Field test'
+                : catalogue.includes(item)
+                  ? 'Fictional practice case'
+                  : 'Studio case',
+            )}
           </div>
-          <h1>{item.title}</h1>
+          <h1>{ui(item.title)}</h1>
         </div>
         {!fieldTest && (
           <button
             type="button"
             className="btn light"
-            title="Download this case and its answer key as a playable HTML file"
+            title={ui('Download this case and its answer key as a playable HTML file')}
             onClick={() => downloadCase(item, true)}
           >
-            Download offline case
+            {ui('Download offline case')}
           </button>
         )}
       </div>
@@ -200,62 +248,79 @@ export function Practice({ id }) {
         <div className="panel">
           <div className="panelTitle">
             <BookOpen />
-            The request
+            {ui('The request')}
           </div>
           <Line text={item.opening} />
+          {!result && (
+            <Roleplay
+              key={lang}
+              brief={JSON.stringify([{ question: item.question, answer: active.fact }])}
+              opening={asked ? active.fact : item.opening}
+              onTurn={liveTurn}
+              disabled={busy}
+            />
+          )}
           {asked ? (
             <>
               <div className="bubble mine">{asked}</div>
               <Line text={active.fact} />
             </>
           ) : result ? (
-            <p className="note">You committed without checking the hidden condition.</p>
+            <p className="note">{ui('You committed without checking the hidden condition.')}</p>
           ) : (
             <>
               <form className="inputBar" onSubmit={ask}>
                 <Record onText={type} disabled={busy} />
                 <input
-                  aria-label="Ask a question"
-                  placeholder="What would you check?"
+                  aria-label={ui('Ask a question')}
+                  placeholder={ui('What would you check?')}
                   disabled={busy}
                   value={q}
                   maxLength={450}
                   onChange={(e) => type(e.target.value)}
                 />
-                <button className="icon" aria-label="Ask" disabled={!q.trim() || busy}>
+                <button className="icon" aria-label={ui('Ask')} disabled={!q.trim() || busy}>
                   <Send />
                 </button>
               </form>
-              <p role="status">{checking ? 'Checking your question…' : feedback}</p>
+              <p role="status">{ui(checking ? 'Checking your question…' : feedback)}</p>
               {hint ? (
                 <>
                   <Line text={item.question} />
-                  <button className="btn light" disabled={busy} onClick={() => record(item.question)}>
-                    Ask this question
+                  <button
+                    className="btn light"
+                    disabled={busy}
+                    onClick={() => record(ui(item.question))}
+                  >
+                    {ui('Ask this question')}
                   </button>
                 </>
               ) : (
                 <button className="btn light" disabled={busy} onClick={() => reveal(true)}>
-                  Reveal a hint
+                  {ui('Reveal a hint')}
                 </button>
               )}
               <p>
                 <small>
-                  {live
-                    ? 'Sarvam checks what you asked against the author’s question.'
-                    : 'Local practice matches keywords in the author’s language.'}
+                  {ui(
+                    live
+                      ? 'Sarvam checks what you asked against the author’s question.'
+                      : 'Local word matching is guided practice. Ask in the displayed language or reveal a hint.',
+                  )}
                 </small>
               </p>
             </>
           )}
           {last && result && (
             <div className="note">
-              <b>{last.side === side ? 'Previous decision' : 'What changed'}</b>
+              <b>{ui(last.side === side ? 'Previous decision' : 'What changed')}</b>
               <p>
-                {item.alternatives[last.side].fact} You chose “{last.selected}”.
+                {ui(item.alternatives[last.side].fact)} {ui('You chose “')}
+                {ui(last.selected)}”.
               </p>
               <p>
-                {active.fact} You chose “{result.selected}”.
+                {ui(active.fact)} {ui('You chose “')}
+                {ui(result.selected)}”.
               </p>
             </div>
           )}
@@ -263,15 +328,17 @@ export function Practice({ id }) {
         <div className="panel">
           {!result ? (
             <>
-              <div className="eyebrow">Your decision</div>
-              <h2>What would you do?</h2>
-              <p>Ask before committing, or decide with the information you have.</p>
+              <div className="eyebrow">{ui('Your decision')}</div>
+              <h2>{ui('What would you do?')}</h2>
+              <p>{ui('Ask before committing, or decide with the information you have.')}</p>
               {fieldTest && (
                 <>
                   <p className="note">
-                    {live
-                      ? 'Ask a question and respond in your own words for an unaided attempt. Revealing a hint or the actions makes this a guided run.'
-                      : 'Local mode · Guided attempt. Ask a question, then reveal the actions.'}
+                    {ui(
+                      live
+                        ? 'Ask a question and respond in your own words for an unaided attempt. Revealing a hint or the actions makes this a guided run.'
+                        : 'Local mode · Guided attempt. Ask a question, then reveal the actions.',
+                    )}
                   </p>
                   <Reasoning
                     reason={reason}
@@ -288,16 +355,17 @@ export function Practice({ id }) {
                 setBusy={setBusy}
                 choose={choose}
                 canCommit={canCommit}
+                spoken={spoken}
                 blind={fieldTest && !options}
               />
               {fieldTest && !canCommit && (
                 <p>
-                  <small>Explain your decision and select your confidence to commit.</small>
+                  <small>{ui('Explain your decision and select your confidence to commit.')}</small>
                 </p>
               )}
               {fieldTest && !options ? (
                 <button className="btn light" disabled={busy} onClick={() => revealOptions(true)}>
-                  Reveal actions · Guided
+                  {ui('Reveal actions · Guided')}
                 </button>
               ) : (
                 [first, other(first)].map((index) => (
@@ -306,10 +374,10 @@ export function Practice({ id }) {
                     <button
                       className="btn light"
                       disabled={busy || !canCommit}
-                      aria-label={'Choose ' + item.alternatives[index].action}
+                      aria-label={ui('Choose') + ' ' + ui(item.alternatives[index].action)}
                       onClick={() => choose(index)}
                     >
-                      Choose <ArrowRight />
+                      {ui('Choose')} <ArrowRight />
                     </button>
                   </div>
                 ))
@@ -318,37 +386,44 @@ export function Practice({ id }) {
           ) : (
             <>
               <div className="eyebrow">
-                {result.independent
-                  ? 'Independent decision'
-                  : assisted
-                    ? fieldTest
-                      ? 'Guided attempt'
-                      : 'Hint used'
-                    : 'Decision replay'}
+                {ui(
+                  result.independent
+                    ? 'Independent decision'
+                    : assisted
+                      ? fieldTest || localMatch
+                        ? 'Guided attempt'
+                        : 'Hint used'
+                      : 'Decision replay',
+                )}
               </div>
-              <h2>{result.title}</h2>
-              {result.reply && <p>You said “{result.reply}”.</p>}
+              <h2>{ui(result.title)}</h2>
+              {result.reply && (
+                <p>
+                  {ui('You said “')}
+                  {result.reply}”.
+                </p>
+              )}
               {!asked && <Line text={active.fact} />}
               <div className="choiceOutcome">
-                <strong>{result.reply ? 'Matched action' : 'You chose'}</strong>
+                <strong>{ui(result.reply ? 'Matched action' : 'You chose')}</strong>
                 <Line text={result.selected} />
                 {result.outcome && <Line text={result.outcome} />}
               </div>
               {result.comparison && (
                 <details className="choiceCompare" open={!result.correct}>
                   <summary>
-                    {result.correct ? 'What if I chose the other action?' : 'Recommended action'}
+                    {ui(result.correct ? 'What if I chose the other action?' : 'Recommended action')}
                   </summary>
                   <Line text={result.otherAction} />
                   <Line text={result.comparison} />
-                  <small>Same facts · No change to your result</small>
+                  <small>{ui('Same facts · No change to your result')}</small>
                 </details>
               )}
               <div className="tip">
                 <Translated text={item.lesson} />
                 {!fieldTest && !catalogue.includes(item) && (
                   <details>
-                    <summary>What the author did</summary>
+                    <summary>{ui('What the author did')}</summary>
                     <Line text={item.alternatives[0].fact} />
                     <Line text={item.alternatives[0].action} />
                     <Line text={item.alternatives[0].consequence} />
@@ -358,28 +433,28 @@ export function Practice({ id }) {
               {fieldTest && <Coach item={item} active={active} result={result} />}
               {challenge && result.independent && (
                 <a className="rowBtn tryField" href={'#practice/' + challenge.id}>
-                  Field test in {challenge.field.toLowerCase()} <ArrowRight />
+                  {ui('Field test in')} {ui(challenge.field.toLowerCase())} <ArrowRight />
                 </a>
               )}
               <div className="actions">
                 {fieldTest && (
                   <a className="btn light" href="#paths">
-                    Review skill paths
+                    {ui('Review skill paths')}
                   </a>
                 )}
                 <button className="btn light" onClick={() => reset(side)}>
                   <RotateCcw />
-                  Replay
+                  {ui('Replay')}
                 </button>
                 <button className="btn primary" onClick={() => reset(other(side))}>
-                  Change one fact <ArrowRight />
+                  {ui('Change one fact')} <ArrowRight />
                 </button>
                 <a className="btn light" href={'#teach/' + id + (fieldTest ? '/' + result.id : '')}>
-                  Teach an apprentice <ArrowRight />
+                  {ui('Teach an apprentice')} <ArrowRight />
                 </a>
                 {next && (
                   <a className="btn light" href={'#practice/' + next.id}>
-                    Try the skill in {next.field.toLowerCase()} <ArrowRight />
+                    {ui('Try the skill in')} {ui(next.field.toLowerCase())} <ArrowRight />
                   </a>
                 )}
               </div>

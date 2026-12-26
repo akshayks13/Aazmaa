@@ -1,3 +1,4 @@
+import { useUI } from '../../i18n/locale'
 import { verifiedStrip } from '../../../shared/strip'
 import { useState } from 'react'
 import { PenLine, Trash2, ArrowRight } from 'lucide-react'
@@ -6,6 +7,8 @@ import { useApp } from '../../app/context'
 import { api } from '../../lib/api'
 import { Record } from '../../components/Speech'
 export function Studio() {
+  const ui = useUI()
+
   const { live, notify, cases, saveCases, go } = useApp()
   const [draft, edit] = useState({ title: '', opening: '', lesson: '', trim: 20, story: '' })
   const [busy, wait] = useState(false),
@@ -55,24 +58,27 @@ export function Studio() {
     <section className="studio">
       <div className="eyebrow">
         <PenLine />
-        Creator studio
+        {ui('Creator studio')}
       </div>
-      <h1>Teach from experience</h1>
+      <h1>{ui('Teach from experience')}</h1>
       <p>
-        Turn a story into a private Katra challenge. Change one rule and test which cuts still work.
+        {ui(
+          'Turn a story into a private Katra challenge. Change one rule and test which cuts still work.',
+        )}
       </p>
       <form className="split" onSubmit={publish}>
         <div className="panel">
-          <h3>1. Tell the story</h3>
+          <h3>{ui('1. Tell the story')}</h3>
           <p>
-            Think of a time you had to save a border for another use. What did the customer ask? What
-            did you notice?
+            {ui(
+              'Think of a time you had to save a border for another use. What did the customer ask? What did you notice?',
+            )}
           </p>
           <textarea
             rows="5"
             disabled={busy}
             value={draft.story}
-            placeholder="Describe a job in your own language…"
+            placeholder={ui('Describe a job in your own language…')}
             onChange={(e) => field('story', e.target.value)}
           />
           <div className="actions">
@@ -84,17 +90,17 @@ export function Studio() {
                 className="btn light"
                 onClick={extract}
               >
-                {busy ? 'Drafting…' : 'Draft with Sarvam'}
+                {ui(busy ? 'Drafting…' : 'Draft with Sarvam')}
               </button>
             ) : (
-              <small>Local mode · Fill the case below manually.</small>
+              <small>{ui('Local mode · Fill the case below manually.')}</small>
             )}
           </div>
-          <p className="note">{question}</p>
-          <h3>2. Set the constraint</h3>
-          <p>Two 40 cm panels. One 100 cm border. How much unbroken trim must remain?</p>
+          <p className="note">{ui(question)}</p>
+          <h3>{ui('2. Set the constraint')}</h3>
+          <p>{ui('Two 40 cm panels. One 100 cm border. How much unbroken trim must remain?')}</p>
           <label>
-            Extra strip · {missing ? 'Set the length' : draft.trim + ' cm'}
+            {ui('Extra strip ·')} {ui(missing ? 'Set the length' : draft.trim + ' cm')}
             <input
               type="range"
               min={5}
@@ -105,60 +111,62 @@ export function Studio() {
           </label>
           {missing ? (
             <div role="alert">
-              We couldn’t verify the strip length. Check the story and move the slider, or
+              {ui('We couldn’t verify the strip length. Check the story and move the slider, or')}
               <button type="button" className="btn light" onClick={() => field('trim', 20)}>
-                Use 20 cm
+                {ui('Use 20 cm')}
               </button>
             </div>
           ) : (
             <p className="note" role="status">
-              {possible.length
-                ? possible.length +
-                  ' of 61 first cuts can work. Example offset: ' +
-                  possible[0] +
-                  ' cm.'
-                : 'The job needs ' +
-                  (80 + Number(draft.trim)) +
-                  ' cm. This exercise will test whether learners decline before cutting.'}
+              {ui(
+                possible.length
+                  ? possible.length +
+                      ' of 61 first cuts can work. Example offset: ' +
+                      possible[0] +
+                      ' cm.'
+                  : 'The job needs ' +
+                      (80 + Number(draft.trim)) +
+                      ' cm. This exercise will test whether learners decline before cutting.',
+              )}
             </p>
           )}
         </div>
         <div className="panel">
-          <h3>3. Review the case</h3>
+          <h3>{ui('3. Review the case')}</h3>
           <label>
-            Title
+            {ui('Title')}
             <input
               required
               value={draft.title}
               maxLength={64}
               onChange={(e) => field('title', e.target.value)}
-              placeholder="The keepsake bag"
+              placeholder={ui('The keepsake bag')}
             />
           </label>
           <label>
-            Customer’s opening request
+            {ui('Customer’s opening request')}
             <textarea
               required
               rows={3}
               maxLength={450}
               value={draft.opening}
               onChange={(e) => field('opening', e.target.value)}
-              placeholder="Make a bag with this sari. Keep the border."
+              placeholder={ui('Make a bag with this sari. Keep the border.')}
             />
           </label>
           <label>
-            Explanation after the decision
+            {ui('Explanation after the decision')}
             <textarea
               required
               rows={4}
               value={draft.lesson}
               maxLength={950}
               onChange={(e) => field('lesson', e.target.value)}
-              placeholder="Before cutting, I always…"
+              placeholder={ui('Before cutting, I always…')}
             />
           </label>
           <label>
-            Optional recording of the explanation
+            {ui('Optional recording of the explanation')}
             <input
               type="file"
               accept="audio/*"
@@ -179,7 +187,7 @@ export function Studio() {
             <>
               <audio src={draft.audio} controls />
               <button type="button" onClick={() => field('audio', null)}>
-                Remove recording
+                {ui('Remove recording')}
               </button>
             </>
           )}
@@ -191,26 +199,27 @@ export function Studio() {
               disabled={busy || missing}
               required
             />
-            I reviewed this story, the two bordered faces and the extra{' '}
-            {missing ? '' : draft.trim + ' cm '}strip. I have permission to use this material.
+            {ui('I reviewed this story, the two bordered faces and the extra')}{' '}
+            {ui(missing ? '' : draft.trim + ' cm ')}
+            {ui('strip. I have permission to use this material.')}
           </label>
           <button
             className="btn primary"
             disabled={busy || missing || !reviewed || draft.trim < 5 || draft.trim > 35}
           >
-            Save & play <ArrowRight />
+            {ui('Save & play')} <ArrowRight />
           </button>
           <p>
-            <small>Saved in this browser. Use fictional or anonymised details.</small>
+            <small>{ui('Saved in this browser. Use fictional or anonymised details.')}</small>
           </p>
         </div>
       </form>
       {cases.map((c) => (
         <div className="rowBtn" key={c.id}>
-          <a href={'#work/0/' + c.id}>{c.title}</a>
+          <a href={'#work/0/' + c.id}>{ui(c.title)}</a>
           <button
             className="icon"
-            aria-label="Remove case"
+            aria-label={ui('Remove case')}
             onClick={() => {
               if (confirm('Remove this case? Existing practice results will remain.'))
                 saveCases((old) => old.filter((x) => x.id !== c.id))

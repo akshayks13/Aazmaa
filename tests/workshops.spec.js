@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+const labels = (lang) => JSON.parse(readFileSync('src/i18n/messages/' + lang + '.json'))
 import { test, expect } from '@playwright/test'
 test.beforeEach(async ({ page }) => {
   await page.route('**/api/status', (route) => route.fulfill({ json: { live: false } }))
@@ -64,8 +66,8 @@ test('create a case, switch language, discover an impossible job', async ({ page
   await page.getByText('हिन्दी').click()
   await page.locator('.suggest button').nth(1).click()
   await expect(page.locator('.messages')).toContainText('25')
-  await page.getByText('Decline order').click()
-  await expect(page.getByText('Good catch before cutting')).toBeVisible()
+  await page.getByText(labels('hi')['Decline order']).click()
+  await expect(page.getByText(labels('hi')['Good catch before cutting'])).toBeVisible()
 })
 test('room host and another player exchange a cut and approve it', async ({ browser, page }) => {
   await page.goto('/')
@@ -133,7 +135,7 @@ test('discover a logistics constraint, replay with a different fact, inspect his
     await expect(page.locator('.panel').first()).toContainText(/All six wrapped|Only four wrapped/)
     const six = await page.getByText(/All six wrapped/).isVisible()
     await page.getByLabel(six ? 'Choose Send the van' : 'Choose Book the larger truck').click()
-    await expect(page.getByText('Independent decision')).toBeVisible()
+    await expect(page.getByText('Guided attempt')).toBeVisible()
     if (!round) await page.getByText('Change one fact').click()
   }
   await expect(page.getByText('What changed')).toBeVisible()
@@ -161,7 +163,7 @@ test('author and export an apprenticeship outside the wedding', async ({ page })
   await page.getByLabel('What should the learner remember').fill('Check format.')
   await page.getByRole('checkbox').check()
   await page.getByText('Save & play').click()
-  await page.getByText('Reveal a hint').click()
+  await page.getByRole('button', { name: 'Reveal a hint', exact: true }).click()
   await page.getByText('Ask this question').click()
   await page.getByRole('link', { name: 'Creator studio' }).click()
   const file = page.waitForEvent('download')
@@ -298,23 +300,32 @@ test('translated playback uses the selected voice and reuses the displayed trans
   await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
   let count = 0
   const text = 'மாலை 4 மணிக்கு ஒரு பெரிய வண்டி வேண்டும். கட்டணம் ₹900.'
+  const { catalogue } = await import('../src/features/practice/catalogue.ts')
+  const sample = {
+    ...catalogue.find((c) => c.id === 'delivery'),
+    id: 'private',
+    opening: 'I want a big van for ₹900 at 4 pm.',
+  }
+  await page.addInitScript((c) => localStorage.setItem('az:practices', JSON.stringify([c])), sample)
   await page.route('**/api/ai/translate', (r) => {
     count++
     return r.fulfill({ json: { text } })
   })
   await page.route('**/api/ai/speech', (r) => r.fulfill({ json: { audio: 'empty' } }))
-  await page.goto('/#practice/delivery')
+  await page.goto('/#practice/private')
   await page.locator('.lang').click()
   await page.getByText('தமிழ்', { exact: true }).click()
-  await page.getByTitle('Translate').first().click()
+  await page.getByTitle(labels('ta')['Translate']).first().click()
   await expect(page.getByText(text, { exact: true })).toBeVisible()
   const req = page.waitForRequest('**/api/ai/speech')
-  await page.locator('.panel p > button[aria-label="Read aloud"]').first().click()
+  await page.locator('.panel p > button.icon').first().click()
   expect((await req).postDataJSON()).toEqual({ text, lang: 'ta' })
   expect(count).toBe(1)
   await page.goto('/#work/0')
   await expect(page.locator('.messages .bubble').first()).toBeVisible()
-  await expect(page.locator('.bubble').getByTitle('Translate')).toBeVisible()
+  await expect(page.locator('.bubble').first()).toContainText(
+    labels('ta')['Please turn my mother’s sari into a wedding bag. Keep the gold border.'],
+  )
 })
 
 test('downloaded case and all eleven sample cases work with the network off', async ({
@@ -402,7 +413,7 @@ test('a field test hides options, saves the learner explanation and challenges i
   await expect(page.locator('.studyBanner')).toBeHidden()
   await page.emulateMedia({ media: 'screen' })
   await page.getByText('Retry field test').click()
-  await page.getByText('Reveal a hint').click()
+  await page.getByRole('button', { name: 'Reveal a hint', exact: true }).click()
   await page.getByText('Ask this question').click()
   await expect(page.getByText(fits ? /78 seconds/ : /54 seconds/)).toBeVisible()
   await page.getByText(/Reveal actions/).click()
@@ -453,6 +464,13 @@ test('a second numeric mismatch blocks speech instead of playing a changed amoun
   page,
 }) => {
   await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  const { catalogue } = await import('../src/features/practice/catalogue.ts')
+  const sample = {
+    ...catalogue.find((c) => c.id === 'delivery'),
+    id: 'private',
+    opening: 'I want a big van for ₹900 at 4 pm.',
+  }
+  await page.addInitScript((c) => localStorage.setItem('az:practices', JSON.stringify([c])), sample)
   let speech = 0
   const queries = []
   await page.route('**/api/ai/translate', (r) => {
@@ -466,11 +484,13 @@ test('a second numeric mismatch blocks speech instead of playing a changed amoun
     speech++
     return r.abort()
   })
-  await page.goto('/#practice/delivery')
+  await page.goto('/#practice/private')
   await page.locator('.lang').click()
   await page.getByText('മലയാളം', { exact: true }).click()
-  await page.getByLabel('Read aloud', { exact: true }).first().click()
-  await expect(page.getByText(/Numbers changed/)).toBeVisible()
+  await page.getByLabel(labels('ml')['Read aloud'], { exact: true }).first().click()
+  await expect(
+    page.getByText(labels('ml')['Numbers changed in translation. Review the original text.']),
+  ).toBeVisible()
   expect(queries).toHaveLength(2)
   expect(queries[1]).toContain('₹[900]')
   expect(speech).toBe(0)
@@ -530,7 +550,7 @@ test('coach sees the missed outcome and a rule stays linked to that field attemp
   })
   await page.goto('/#practice/exhibit')
   await expect(page.getByLabel('Your response')).toBeVisible()
-  await page.getByText('Reveal a hint').click()
+  await page.getByRole('button', { name: 'Reveal a hint', exact: true }).click()
   await page.getByText('Ask this question').click()
   const unnamed = await page.getByText(/displayed anonymously/).isVisible()
   await page.getByText(/Reveal actions/).click()
@@ -553,4 +573,124 @@ test('coach sees the missed outcome and a rule stays linked to that field attemp
   await page.locator('.attempt button').first().click()
   await page.getByText('Review your rule').click()
   await expect(page.getByLabel('Your rule')).toHaveValue(rule)
+})
+
+test('local recognition cannot unlock a fact on a single noun or award independent credit', async ({
+  page,
+}) => {
+  await page.goto('/#practice/delivery')
+  await page.getByLabel('Ask a question').fill('What colour is the van?')
+  await page.getByRole('button', { name: 'Ask', exact: true }).click()
+  await expect(page.getByText(/more specific question/)).toBeVisible()
+  await expect(page.getByText(/All six wrapped|Only four wrapped/)).toHaveCount(0)
+  await page.getByLabel('Ask a question').fill('How many cases fit in the van?')
+  await page.getByRole('button', { name: 'Ask', exact: true }).click()
+  const six = await page.getByText(/All six wrapped/).isVisible()
+  await page.getByLabel(six ? 'Choose Send the van' : 'Choose Book the larger truck').click()
+  await expect(page.getByText('Guided attempt')).toBeVisible()
+  await page.getByRole('link', { name: 'My journey' }).click()
+  await expect(page.getByText(/0 distinct cases solved/)).toBeVisible()
+})
+for (const code of ['hi', 'kn', 'ta', 'ml', 'mr', 'te', 'pa', 'od', 'gu', 'bn']) {
+  test('offline regional interface · ' + code, async ({ page }) => {
+    const d = labels(code)
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.addInitScript((l) => localStorage.setItem('az:lang', JSON.stringify(l)), code)
+    await page.goto('/')
+    await expect(page.getByText(d['Workshops'], { exact: true })).toBeVisible()
+    await page.getByRole('link', { name: d['Skill paths'] }).click()
+    await expect(page.locator('.pathGrid article')).toHaveCount(4)
+    await page.getByText(d['Practise now'], { exact: true }).click()
+    await expect(page.getByLabel(d['Ask a question'], { exact: true })).toBeVisible()
+    await page.getByRole('button', { name: d['Reveal a hint'], exact: true }).click()
+    await page.getByText(d['Ask this question']).click()
+    await expect(page.locator('.bubble.mine')).toBeVisible()
+    await page.locator('.decision button.btn').first().click()
+    await expect(page.locator('.choiceOutcome')).toBeVisible()
+    await page.getByRole('link', { name: d['Creator studio'] }).click()
+    await expect(page.getByText(d['What happened?'], { exact: true })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+  })
+}
+
+test('live customer accepts an interruption, waits for confirmation and releases capture', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  await page.route('**/api/ai/match', (r) =>
+    r.fulfill({
+      json:
+        r.request().postDataJSON().text === 'Please repeat the order.'
+          ? { request: true }
+          : { matches: true },
+    }),
+  )
+  await page.route('**/api/ai/decision', (r) => r.fulfill({ json: { choice: 1 } }))
+  const voices = []
+  await page.route('**/api/ai/stream', (r) => {
+    voices.push(r.request().postDataJSON())
+    return r.fulfill({ body: Buffer.alloc(64000), contentType: 'audio/pcm' })
+  })
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+      value: async () => {
+        const ctx = new AudioContext()
+        const stream = ctx.createMediaStreamDestination().stream
+        window.demoStream = stream
+        return stream
+      },
+    })
+  })
+  let socket
+  await page.routeWebSocket('**/api/voice/listen*', (w) => {
+    socket = w
+    w.send('{"type":"ready"}')
+  })
+  await page.goto('/#practice/delivery')
+  await page.getByLabel('Customer voice').selectOption('shubh')
+  await page.getByRole('button', { name: 'Talk live' }).click()
+  await expect(page.getByText('Speaking', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Mute', exact: true }).click()
+  expect(await page.evaluate(() => window.demoStream.getTracks()[0].enabled)).toBe(false)
+  await page.getByRole('button', { name: 'Unmute', exact: true }).click()
+  socket.send('{"type":"interrupt"}')
+  socket.send(JSON.stringify({ type: 'text', text: 'Please repeat the order.' }))
+  await expect.poll(() => voices.length).toBe(2)
+  expect(voices[1].text).toBe(voices[0].text)
+  await expect(page.locator('.bubble.mine')).toHaveCount(0)
+  socket.send('{"type":"interrupt"}')
+  socket.send(JSON.stringify({ type: 'text', text: 'Do all the wrapped boxes fit?' }))
+  await expect(page.locator('.voiceLines')).toContainText(/Only four wrapped|All six wrapped/)
+  await expect.poll(() => voices.length).toBe(3)
+  socket.send('{"type":"interrupt"}')
+  socket.send(JSON.stringify({ type: 'text', text: 'Book a larger truck.' }))
+  await expect(page.getByText('Confirm response')).toBeVisible()
+  await expect(page.locator('.choiceOutcome')).toHaveCount(0)
+  expect(voices[0].persona).toBe('shubh')
+  await page.getByRole('button', { name: 'End call' }).click()
+  expect(await page.evaluate(() => window.demoStream.getTracks()[0].readyState)).toBe('ended')
+  await page.getByText('Confirm response').click()
+  await expect(page.locator('.choiceOutcome')).toContainText('Book the larger truck')
+})
+
+test('managed voice SDK signs via the local proxy and can recover from an offline agent', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) =>
+    r.fulfill({ json: { live: true, agent: { org_id: 'demo', workspace_id: 'one', app_id: 'case' } } }),
+  )
+  let signed
+  await page.route('**/api/samvaad/**', (r) => {
+    signed = r.request()
+    return r.fulfill({ status: 503, json: { error: 'Unavailable' } })
+  })
+  await page.goto('/#practice/delivery')
+  await page.getByLabel('Customer voice').selectOption('samvaad')
+  await page.getByRole('button', { name: 'Talk live' }).click()
+  await expect.poll(() => signed?.method()).toBe('GET')
+  expect(signed.url()).toContain('/api/samvaad/orgs/demo/workspaces/one/apps/case/url')
+  expect(signed.headers()['x-aazmaa-call']).toBe('start')
+  expect(signed.headers()['x-api-key'] || '').toBe('')
+  await expect(page.getByRole('button', { name: 'Talk live' })).toBeEnabled()
+  await page.getByLabel('Customer voice').selectOption('simran')
 })

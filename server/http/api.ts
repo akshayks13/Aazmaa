@@ -1,10 +1,12 @@
+import { agentSettings, signAgent } from '../services/samvaad.ts'
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { synthesize } from '../services/voice.ts'
 import { room } from '../rooms.js'
 import { sarvam } from '../services/sarvam.js'
 
 // Bound accidental usage from repeated clicks during a demo. Public deployments still need accounts and quotas.
 const windows = new Map<string, { until: number; count: number }>()
-function limitCalls(address: string) {
+export function limitCalls(address: string) {
   const now = Date.now()
   const current = windows.get(address)
   if (!current || current.until <= now) {
@@ -16,6 +18,15 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse, path:
   res.setHeader('Content-Type', 'application/json')
   res.setHeader('Cache-Control', 'no-store')
   try {
+    if (req.method === 'GET' && path.startsWith('/api/samvaad/')) {
+      if (
+        req.headers['x-aazmaa-call'] !== 'start' ||
+        (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host)
+      )
+        throw Error('Invalid request')
+      limitCalls(req.socket.remoteAddress ?? 'local')
+      return res.end(JSON.stringify(await signAgent(path)))
+    }
     if (
       req.method !== 'POST' ||
       !req.headers['content-type']?.startsWith('application/json') ||
@@ -33,14 +44,23 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse, path:
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw Error('Invalid request')
     if (!['room', 'ai', 'status'].includes(group)) throw Error('Unknown endpoint')
     if (group === 'ai') limitCalls(req.socket.remoteAddress ?? 'local')
+    if (group === 'ai' && action === 'stream') {
+      const controller = new AbortController()
+      res.once('close', () => controller.abort())
+      const stream = await synthesize(data, controller.signal)
+      res.setHeader('Content-Type', 'audio/pcm')
+      for await (const chunk of stream) res.write(chunk)
+      return res.end()
+    }
     const body =
       group === 'status'
-        ? { live: !!process.env.SARVAM_API_KEY }
+        ? { live: !!process.env.SARVAM_API_KEY, agent: agentSettings() }
         : group === 'room'
           ? room(action, data)
           : await sarvam(action, data)
     res.end(JSON.stringify(body))
   } catch (e) {
+    if (res.headersSent) return res.destroy()
     res.statusCode = 400
     res.end(JSON.stringify({ error: e instanceof Error ? e.message.slice(0, 130) : 'Invalid request' }))
   }

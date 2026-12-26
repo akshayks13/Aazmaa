@@ -1,3 +1,4 @@
+import { useMessages } from '../i18n/locale'
 import { StudyPlan } from '../features/journey/StudyPlan'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Compass, BookOpen, Layers, Globe2, ChevronDown, Check, CircleHelp } from 'lucide-react'
@@ -21,6 +22,8 @@ export function App() {
     [practices, savePractices] = useLocal('practices', []),
     [cases, saveCases] = useLocal('cases', []),
     [name, setName] = useLocal('name', 'Apprentice')
+  const [agent, setAgent] = useState(null)
+  const [calling, setCalling] = useState(false)
   const [live, setLive] = useState(false),
     [toast, pop] = useState(''),
     [modal, dialog] = useState(null)
@@ -38,7 +41,10 @@ export function App() {
   }, [])
   useEffect(() => {
     api('status')
-      .then((v) => setLive(v.live))
+      .then((v) => {
+        setLive(v.live)
+        setAgent(v.agent)
+      })
       .catch(() => notify('Server unreachable. Using local practice.'))
     function change() {
       pageSet(location.hash.slice(1) || 'home')
@@ -48,7 +54,12 @@ export function App() {
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])
+  const ui = useMessages(lang)
   const state = {
+    ui,
+    agent,
+    calling,
+    setCalling,
     lessons,
     saveLessons,
     practices,
@@ -75,7 +86,7 @@ export function App() {
         <div className="wrap barInner">
           <a className="brand" href="#home">
             <img width="40" src="/mark.svg" />
-            Aazmaa
+            {ui('Aazmaa')}
           </a>
           <nav>
             {tabs.map(([k, l, I]) => (
@@ -87,18 +98,18 @@ export function App() {
                 key={k}
               >
                 <I />
-                {l}
+                {ui(l)}
               </a>
             ))}
           </nav>
           <div className="line headActions">
             <button className="lang" onClick={() => dialog('lang')}>
               <Globe2 />
-              {langNames[lang]}
+              {ui(langNames[lang])}
               <ChevronDown size={15} />
             </button>
             <span className="divider" />
-            <button className="avatar" title="Profile" onClick={() => dialog('profile')}>
+            <button className="avatar" title={ui('Profile')} onClick={() => dialog('profile')}>
               {name.slice(0, 1).toUpperCase()}
             </button>
           </div>
@@ -126,22 +137,20 @@ export function App() {
         )}
       </main>
       <footer className="wrap line between">
-        <span>Built with Sarvam AI</span>
+        <span>{ui('Built with Sarvam AI')}</span>
         <button onClick={() => dialog('lang')}>
           <i className={live ? 'status live' : 'status'} />
-          {live ? 'Sarvam configured' : 'Local practice'} <CircleHelp size={14} />
+          {ui(live ? 'Sarvam configured' : 'Local practice')} <CircleHelp size={14} />
         </button>
       </footer>
       {modal && (
         <Modal onClose={() => dialog(null)}>
           {modal === 'lang' ? (
             <>
-              <p className="eyebrow">Conversation settings</p>
-              <h2>Choose a language</h2>
+              <p className="eyebrow">{ui('Conversation settings')}</p>
+              <h2>{ui('Choose a language')}</h2>
               <p>
-                Live translation and audio use your selection. Wedding dialogue has English, Hindi and
-                Kannada scripts. Other languages use the English script with translation and audio on
-                demand. Controls stay in English.
+                {ui('Choose a language for menus, exercises and voice. You can switch at any time.')}
               </p>
               <div className="languageGrid">
                 {Object.entries(langNames).map(([l, text]) => (
@@ -159,9 +168,11 @@ export function App() {
                 ))}
               </div>
               <p className="note">
-                {live
-                  ? 'Live mode sends recorded questions and selected text to Sarvam for transcription, matching, rule testing, translation and speech. Review the transcript before sending.'
-                  : 'Local mode uses scripted customer replies and your device’s available voices. Add SARVAM_API_KEY to .env and restart for Saaras, Bulbul and Sarvam 105B.'}
+                {ui(
+                  live
+                    ? 'Live mode sends recorded questions and selected text to Sarvam for transcription, matching, rule testing, translation and speech. Review the transcript before sending.'
+                    : 'Local mode uses scripted customer replies and your device’s available voices. Add SARVAM_API_KEY to .env and restart for Saaras, Bulbul and Sarvam 105B.',
+                )}
               </p>
             </>
           ) : modal === 'profile' ? (
@@ -172,13 +183,13 @@ export function App() {
                 dialog(null)
               }}
             >
-              <h2>Your profile</h2>
-              <p>Your progress and workshops are saved in this browser.</p>
+              <h2>{ui('Your profile')}</h2>
+              <p>{ui('Your progress and workshops are saved in this browser.')}</p>
               <label>
-                Display name
+                {ui('Display name')}
                 <input name="display" maxLength="32" defaultValue={name} required />
               </label>
-              <button className="btn primary">Save changes</button>
+              <button className="btn primary">{ui('Save changes')}</button>
             </form>
           ) : modal === 'help' ? (
             <Help />
@@ -189,7 +200,7 @@ export function App() {
       )}
       {toast && (
         <div role="status" className="toast" onClick={() => pop('')}>
-          {toast}
+          {ui(toast)}
         </div>
       )}
     </AppCtx.Provider>

@@ -155,3 +155,12 @@ test('a direct reply sends named actions to Prism without a hidden condition or 
     assert.equal(out.choice, expected)
   }
 })
+
+test('a confident miss prompts cross-job practice once and clears after recovery', () => {
+  const miss = { practice: 'radio', fieldTest: true, id: 50, confidence: 'Sure', ok: false }
+  const practice = { practice: 'delivery', id: 51, ok: true }
+  assert.equal(studyPlan([miss])[0].rebuild, true)
+  assert.equal(studyPlan([miss, { ...practice, id: 39 }])[0].rebuild, true)
+  assert.equal(studyPlan([miss, practice])[0].rebuild, false)
+  assert.equal(studyPlan([miss, { ...miss, id: 60, ok: true, independent: true }])[0].rebuild, false)
+})

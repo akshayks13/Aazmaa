@@ -71,3 +71,10 @@ test('old studio cases never show the recommended outcome as a consequence of a 
   assert.equal(wrong.comparison, item.alternatives[0].consequence)
   assert.equal(wrong.outcome, undefined)
 })
+
+test('a subject alone is not a decisive question', () => {
+  const question = catalogue.find((c) => c.id === 'delivery').question
+  for (const bad of ['What colour is the van?', 'van', 'What is the weather?', 'Do you like vans?'])
+    assert.equal(matches(bad, question), false)
+  assert.ok(matches('How many cases fit in the van?', question))
+})

@@ -1,3 +1,4 @@
+import { useUI } from '../../i18n/locale'
 import { useState } from 'react'
 import { ArrowRight, UsersRound, UserRound, Plus, ChevronLeft } from 'lucide-react'
 import { api } from '../../lib/api'
@@ -6,6 +7,8 @@ import { get } from '../../hooks/useLocal'
 import { Back } from '../../components/Replay'
 import { roles } from '../../../shared/rules'
 export function Lobby({ initial }) {
+  const ui = useUI()
+
   const { go, notify } = useApp()
   const [mode, set] = useState(initial ? 'join' : 'choose'),
     [code, change] = useState(initial || ''),
@@ -33,35 +36,35 @@ export function Lobby({ initial }) {
   return (
     <div className="lobby">
       {initial && <Back />}
-      <div className="eyebrow">Featured simulation</div>
-      <h2>The Wedding Rush</h2>
+      <div className="eyebrow">{ui('Featured simulation')}</div>
+      <h2>{ui('The Wedding Rush')}</h2>
       {mode === 'choose' ? (
         <>
-          <p>Bring a wedding to life together, or run all three workshops on your own.</p>
+          <p>{ui('Bring a wedding to life together, or run all three workshops on your own.')}</p>
           <button className="rowBtn" onClick={() => go(get('soloPage', 'work/0/wedding'))}>
             <span className="line">
               <UserRound />
-              {get('soloPage', null) ? 'Resume solo' : 'Play solo'}
+              {ui(get('soloPage', null) ? 'Resume solo' : 'Play solo')}
             </span>
             <ArrowRight />
           </button>
           <button className="rowBtn" onClick={() => set('host')}>
             <span className="line">
               <Plus />
-              Host a room
+              {ui('Host a room')}
             </span>
             <ArrowRight />
           </button>
           <button className="rowBtn" onClick={() => set('join')}>
             <span className="line">
               <UsersRound />
-              Join with a code
+              {ui('Join with a code')}
             </span>
             <ArrowRight />
           </button>
           {old && (
             <button className="rowBtn" onClick={() => go('room/' + old)}>
-              Rejoin {old}
+              {ui('Rejoin')} {ui(old)}
               <ArrowRight />
             </button>
           )}
@@ -75,7 +78,7 @@ export function Lobby({ initial }) {
           }}
         >
           <label>
-            Room code
+            {ui('Room code')}
             <input
               value={code}
               onChange={(e) => change(e.target.value.trim().toUpperCase())}
@@ -85,14 +88,15 @@ export function Lobby({ initial }) {
             />
           </label>
           <button className="btn primary" disabled={busy}>
-            Find room <ArrowRight />
+            {ui('Find room')} <ArrowRight />
           </button>
         </form>
       ) : (
         <>
           <p>
-            Choose your seat. Play on separate devices or browser profiles. The organiser can cover
-            unclaimed jobs.
+            {ui(
+              'Choose your seat. Play on separate devices or browser profiles. The organiser can cover unclaimed jobs.',
+            )}
           </p>
           {roles.map((t, i) => (
             <button
@@ -101,7 +105,7 @@ export function Lobby({ initial }) {
               key={t}
               onClick={() => enter(mode === 'host' ? 'create' : 'join', i)}
             >
-              {t}
+              {ui(t)}
               {seats[i] ? 'Taken' : <ArrowRight />}
             </button>
           ))}
@@ -117,7 +121,7 @@ export function Lobby({ initial }) {
           }}
         >
           <ChevronLeft />
-          Back
+          {ui('Back')}
         </button>
       )}
     </div>

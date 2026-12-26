@@ -1,3 +1,4 @@
+import { useUI } from '../i18n/locale'
 import { sourceLanguage } from '../../shared/languages'
 import { translatedLine } from '../lib/translation'
 import { useRef, useEffect, useState } from 'react'
@@ -5,7 +6,9 @@ import { Mic, LoaderCircle, Square, Volume2, Languages } from 'lucide-react'
 import { api } from '../lib/api'
 import { useApp } from '../app/context'
 export function Record({ onText, disabled = false }) {
-  const { live, notify } = useApp()
+  const ui = useUI()
+
+  const { live, notify, calling } = useApp()
   const [busy, set] = useState(false),
     [listening, listen] = useState(false)
   const recorder = useRef(),
@@ -20,6 +23,23 @@ export function Record({ onText, disabled = false }) {
     },
     [],
   )
+  const mounted = useRef(false)
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
+  useEffect(() => {
+    if (calling && recorder.current?.state === 'recording') {
+      recorder.current.onstop = null
+      clearTimeout(timeout.current)
+      recorder.current.stream.getTracks().forEach((t) => t.stop())
+      listen(false)
+    }
+  }, [calling])
+  const inCall = useRef(calling)
+  inCall.current = calling
   async function start() {
     try {
       if (!live) {
@@ -35,6 +55,10 @@ export function Record({ onText, disabled = false }) {
       if (!navigator.mediaDevices) throw Error('Recording needs HTTPS or localhost.')
       set(true)
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      if (!mounted.current || inCall.current) {
+        stream.getTracks().forEach((t) => t.stop())
+        return
+      }
       const rec = (recorder.current = new MediaRecorder(stream)),
         chunks = []
       rec.ondataavailable = (e) => chunks.push(e.data)
@@ -75,9 +99,9 @@ export function Record({ onText, disabled = false }) {
     <button
       type="button"
       className={'icon ' + (listening ? 'recording' : '')}
-      disabled={busy || disabled}
-      aria-label={listening ? 'Stop recording' : 'Speak'}
-      title={listening ? 'Stop recording' : 'Speak (up to 25 seconds)'}
+      disabled={busy || disabled || calling}
+      aria-label={ui(listening ? 'Stop recording' : 'Speak')}
+      title={ui(listening ? 'Stop recording' : 'Speak (up to 25 seconds)')}
       onClick={start}
     >
       {busy ? <LoaderCircle className="spin" /> : listening ? <Square /> : <Mic />}
@@ -87,7 +111,9 @@ export function Record({ onText, disabled = false }) {
 let activeAudio
 let requestId = 0
 export function Speak({ text, translated = false }) {
-  const { live, lang, notify } = useApp()
+  const ui = useUI()
+
+  const { live, lang, notify, calling } = useApp()
   const [busy, set] = useState(false)
   const player = useRef(null)
   const token = useRef(null)
@@ -97,7 +123,7 @@ export function Speak({ text, translated = false }) {
       player.current?.pause()
       window.speechSynthesis?.cancel()
     },
-    [text, lang],
+    [text, lang, calling],
   )
   async function speak() {
     if (busy) return
@@ -107,7 +133,11 @@ export function Speak({ text, translated = false }) {
         const request = ++requestId
         token.current = request
         activeAudio?.pause()
-        const spoken = translated ? text : await translatedLine(text, lang)
+        const spoken = translated
+          ? text
+          : ui(text) !== text
+            ? ui(text)
+            : await translatedLine(text, lang)
         if (token.current !== request || request !== requestId) return
         const { audio } = await api('ai/speech', { text: spoken, lang })
         if (token.current !== request || request !== requestId) return
@@ -117,8 +147,8 @@ export function Speak({ text, translated = false }) {
         await p.play()
       } else {
         if (!window.speechSynthesis) throw Error('No local voice available. Use the transcript.')
-        const u = new SpeechSynthesisUtterance(text)
-        const source = sourceLanguage(text, lang)
+        const u = new SpeechSynthesisUtterance(ui(text))
+        const source = sourceLanguage(ui(text), lang)
         u.lang = (source === 'od' ? 'or' : source) + '-IN'
         u.rate = 0.92
         u.onerror = (e) => {
@@ -138,8 +168,9 @@ export function Speak({ text, translated = false }) {
     <button
       type="button"
       className="icon"
-      title={live ? 'Listen with Bulbul' : 'Listen with device voice'}
-      aria-label="Read aloud"
+      title={ui(live ? 'Listen with Bulbul' : 'Listen with device voice')}
+      aria-label={ui('Read aloud')}
+      disabled={calling || busy}
       onClick={speak}
     >
       {busy ? <LoaderCircle className="spin" /> : <Volume2 />}
@@ -147,11 +178,15 @@ export function Speak({ text, translated = false }) {
   )
 }
 export function Translated({ text }) {
-  const { live, lang } = useApp()
+  const { live, lang, ui } = useApp()
+  const local = ui(text)
+  if (local !== text) return <>{local} </>
   if (!live || sourceLanguage(text, lang) === lang) return <>{text} </>
   return <Translation key={JSON.stringify([text, lang])} text={text} lang={lang} />
 }
 function Translation({ text, lang }) {
+  const ui = useUI()
+
   const { notify } = useApp()
   const [trans, show] = useState(''),
     [busy, set] = useState(false)
@@ -164,7 +199,7 @@ function Translation({ text, lang }) {
           type="button"
           className="inlineIcon"
           disabled={busy}
-          title="Translate"
+          title={ui('Translate')}
           onClick={async () => {
             set(true)
             try {

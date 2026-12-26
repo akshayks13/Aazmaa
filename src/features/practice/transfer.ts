@@ -67,6 +67,11 @@ export function studyPlan(history: Attempt[], now = Date.now()) {
     const ready = cases.some((c) => c.solved)
     const due = latest?.independent ? latest.id + 86400000 : 0
     const recommendation = cases.find((c) => c.retry) ?? cases.find((c) => !c.solved) ?? cases[0]
+    // After a confident miss, practise the same skill in another setting once.
+    const rebuild =
+      latest?.confidence === 'Sure' &&
+      !latest.ok &&
+      !records.some((r) => r.id > latest.id && path.cases.includes(r.practice!) && r.ok)
     const recall = rounds.some(
       (r, i) =>
         r.independent &&
@@ -86,6 +91,7 @@ export function studyPlan(history: Attempt[], now = Date.now()) {
       due,
       recall,
       recommendation,
+      rebuild,
       dueNow: !!latest && due <= now,
     }
   })

@@ -1,3 +1,4 @@
+import { useUI } from '../../i18n/locale'
 import { fieldCases } from '../practice/fieldCases'
 import { useState, useEffect, useRef } from 'react'
 import { ArrowRight, CheckCircle2, CircleHelp, GitFork, PencilLine, XCircle } from 'lucide-react'
@@ -18,6 +19,8 @@ function Line({ text }) {
 }
 
 export function Teach({ id, attemptId }) {
+  const ui = useUI()
+
   const { practices, live, notify, lessons, saveLessons, history } = useApp()
   const item = [...catalogue, ...fieldCases, ...practices].find((c) => c.id === id)
   const attempt = history.find((h) => h.id === Number(attemptId) && h.fieldTest && h.practice === id)
@@ -37,7 +40,7 @@ export function Teach({ id, attemptId }) {
     return (
       <>
         <Back />
-        <h2>Case unavailable on this device</h2>
+        <h2>{ui('Case unavailable on this device')}</h2>
       </>
     )
   const options = order.map((i) => item.alternatives[i].action)
@@ -95,50 +98,52 @@ export function Teach({ id, attemptId }) {
       <div className="pageHeading">
         <div>
           <div className="eyebrow">
-            <GitFork /> Teach an apprentice · {item.field}
+            <GitFork /> {ui('Teach an apprentice ·')} {ui(item.field)}
           </div>
-          <h1>One rule, two outcomes</h1>
+          <h1>{ui('One rule, two outcomes')}</h1>
         </div>
         <a className="btn light" href={'#practice/' + id}>
-          Play this case <ArrowRight />
+          {ui('Play this case')} <ArrowRight />
         </a>
       </div>
       <div className="teachLayout">
         <div className="panel teachBrief">
-          <div className="eyebrow">The assignment</div>
-          <h3>{item.title}</h3>
+          <div className="eyebrow">{ui('The assignment')}</div>
+          <h3>{ui(item.title)}</h3>
           <Line text={item.opening} />
           {attempt && (
             <aside className="exam">
-              <h4>Your field decision</h4>
+              <h4>{ui('Your field decision')}</h4>
               <Line text={attempt.selected} />
               <p>{attempt.reason}</p>
-              <h4>When would you switch?</h4>
+              <h4>{ui('When would you switch?')}</h4>
               <Line
                 text={attempt.coach?.challenge || 'What change would make you choose the other action?'}
               />
             </aside>
           )}
-          <h4>Your apprentice can</h4>
+          <h4>{ui('Your apprentice can')}</h4>
           {options.map((action, i) => (
             <div key={i} className="teachOption">
-              <b>{i ? 'B' : 'A'}</b>
+              <b>{ui(i ? 'B' : 'A')}</b>
               <Line text={action} />
             </div>
           ))}
         </div>
         <form className="panel ruleEditor" onSubmit={test}>
           <div className="line between">
-            <h3>What would you teach?</h3>
+            <h3>{ui('What would you teach?')}</h3>
             <PencilLine size={22} />
           </div>
           <p>
-            Give one instruction that works even when the facts change. Say when to choose each action.
+            {ui(
+              'Give one instruction that works even when the facts change. Say when to choose each action.',
+            )}
           </p>
-          <label htmlFor="rule">Your rule</label>
+          <label htmlFor="rule">{ui('Your rule')}</label>
           <textarea
             id="rule"
-            placeholder="If … then … otherwise …"
+            placeholder={ui('If … then … otherwise …')}
             maxLength={450}
             rows={3}
             disabled={busy}
@@ -155,7 +160,7 @@ export function Teach({ id, attemptId }) {
                   disabled={busy}
                   onClick={() => revise('Always send the van.')}
                 >
-                  Try a flawed rule
+                  {ui('Try a flawed rule')}
                 </button>
               )}
             </div>
@@ -164,9 +169,9 @@ export function Teach({ id, attemptId }) {
           {manual &&
             item.alternatives.map(({ fact }, i) => (
               <label key={i}>
-                Situation {i + 1} · {fact}
+                {ui('Situation')} {i + 1} · {ui(fact)}
                 <select
-                  aria-label={'Action for situation ' + (i + 1)}
+                  aria-label={ui('Action for situation ' + (i + 1))}
                   disabled={busy}
                   value={answers[i]}
                   onChange={(e) => {
@@ -174,19 +179,19 @@ export function Teach({ id, attemptId }) {
                     show(null)
                   }}
                 >
-                  <option value="">What does your rule say?</option>
+                  <option value="">{ui('What does your rule say?')}</option>
                   {order.map((j) => (
                     <option key={j} value={j}>
-                      {item.alternatives[j].action}
+                      {ui(item.alternatives[j].action)}
                     </option>
                   ))}
-                  <option value="-1">It doesn't say</option>
+                  <option value="-1">{ui("It doesn't say")}</option>
                 </select>
               </label>
             ))}
           <div className="actions">
             <button className="btn primary" disabled={!ready || !!report}>
-              {busy ? 'Testing both situations…' : 'Test my rule'} <GitFork size={18} />
+              {ui(busy ? 'Testing both situations…' : 'Test my rule')} <GitFork size={18} />
             </button>
             {live && (
               <button
@@ -199,15 +204,17 @@ export function Teach({ id, attemptId }) {
                   select(['', ''])
                 }}
               >
-                {manual ? 'Use Sarvam Prism' : 'Map actions myself'}
+                {ui(manual ? 'Use Sarvam Prism' : 'Map actions myself')}
               </button>
             )}
           </div>
           <small>
-            {manual
-              ? 'Self-check · You decide what your instruction means.'
-              : 'Prism reads each situation separately. It sees your rule and the options. The answer key stays on your device.'}{' '}
-            Attempts are saved in My journey.
+            {ui(
+              manual
+                ? 'Self-check · You decide what your instruction means.'
+                : 'Prism reads each situation separately. It sees your rule and the options. The answer key stays on your device.',
+            )}{' '}
+            {ui('Attempts are saved in My journey.')}
           </small>
         </form>
       </div>
@@ -215,16 +222,20 @@ export function Teach({ id, attemptId }) {
         <section className="ruleReport" role="status" ref={resultRef}>
           <div className="line between">
             <div className="eyebrow">
-              {report.manual ? 'Self-check' : 'Sarvam Prism'} ·{' '}
-              {report.unresolved ? 'Clarification needed' : 'Rule tested'}
+              {ui(report.manual ? 'Self-check' : 'Sarvam Prism')} ·{' '}
+              {ui(report.unresolved ? 'Clarification needed' : 'Rule tested')}
             </div>
-            <strong>{report.matched} of 2 matched</strong>
+            <strong>
+              {ui(report.matched)} {ui('of 2 matched')}
+            </strong>
           </div>
-          <h3>{report.guidance}</h3>
+          <h3>{ui(report.guidance)}</h3>
           {report.before && (
             <details>
-              <summary>Previous rule · {report.before.matched} of 2 matched</summary>
-              <p>{report.before.rule}</p>
+              <summary>
+                {ui('Previous rule ·')} {ui(report.before.matched)} {ui('of 2 matched')}
+              </summary>
+              <p>{ui(report.before.rule)}</p>
             </details>
           )}
           <div className="outcomes">
@@ -235,19 +246,20 @@ export function Teach({ id, attemptId }) {
               return (
                 <div key={i} className={'branch ' + (ok ? 'right' : 'review')}>
                   <div className="eyebrow">
-                    <Icon /> Situation {i + 1} · {ok ? 'Matches' : choice === -1 ? 'Unclear' : 'Revise'}
+                    <Icon /> {ui('Situation')} {i + 1} ·{' '}
+                    {ui(ok ? 'Matches' : choice === -1 ? 'Unclear' : 'Revise')}
                   </div>
                   <Line text={fact} />
-                  <h4>{report.manual ? 'Your mapping' : 'Apprentice’s action'}</h4>
+                  <h4>{ui(report.manual ? 'Your mapping' : 'Apprentice’s action')}</h4>
                   {choice === -1 ? (
-                    <p>No clear direction</p>
+                    <p>{ui('No clear direction')}</p>
                   ) : (
                     <Line text={item.alternatives[choice].action} />
                   )}
                   {!ok && (
                     <>
                       {choice !== -1 && ifMissed && <Line text={ifMissed} />}
-                      <h4>Recommended action</h4>
+                      <h4>{ui('Recommended action')}</h4>
                       <Line text={action} />
                     </>
                   )}
@@ -264,16 +276,16 @@ export function Teach({ id, attemptId }) {
                 document.getElementById('rule')?.focus()
               }}
             >
-              Revise my rule
+              {ui('Revise my rule')}
             </button>
             {challenge && report.matched === 2 ? (
               <a className="btn primary" href={'#practice/' + challenge.id}>
-                Field test in {challenge.field.toLowerCase()} <ArrowRight />
+                {ui('Field test in')} {ui(challenge.field.toLowerCase())} <ArrowRight />
               </a>
             ) : (
               next && (
                 <a className="btn primary" href={'#practice/' + next.id}>
-                  Try it in {next.field.toLowerCase()} <ArrowRight />
+                  {ui('Try it in')} {ui(next.field.toLowerCase())} <ArrowRight />
                 </a>
               )
             )}

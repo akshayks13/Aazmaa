@@ -1,0 +1,14 @@
+# Keyless practice by default. Supply live credentials only behind access controls.
+services:
+  - type: web
+    name: aazmaa
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_VERSION
+        value: "22.22.0"
