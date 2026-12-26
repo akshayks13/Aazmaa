@@ -136,13 +136,25 @@
       [hidden] {
         display: none;
       }
+      html:not(:lang(en)) :is(h1, h2, h3) {
+        font-family: system-ui, sans-serif;
+        letter-spacing: normal;
+        line-height: 1.45;
+      }
+      #catalogue {
+        flex: 1 0 100%;
+      }
+      #language {
+        min-width: 110px;
+      }
     </style>
   </head>
   <body>
     <main>
       <header>
         <b><span>✺</span> Aazmaa</b
-        ><select aria-label="Choose a case" id="catalogue"></select>
+        ><select id="language"></select>
+        <select id="catalogue"></select>
       </header>
       <article>
         <h3 id="round"></h3>
@@ -150,22 +162,52 @@
         <p id="opening"></p>
         <section tabindex="-1" id="scene" aria-live="polite"></section>
       </article>
-      <small>Offline practice · Everything runs in this tab. Close it to clear your attempts.</small>
+      <small id="footer"></small>
       <noscript>Enable JavaScript in your browser to play the two situations.</noscript>
     </main>
     <script type="application/json" id="cases">
       __CASES__
     </script>
+    <script type="application/json" id="packs">
+      __PACKS__
+    </script>
     <script>
       'use strict'
       const el = (id) => document.getElementById(id)
-      const cases = JSON.parse(el('cases').textContent)
+      const original = JSON.parse(el('cases').textContent)
+      const { language, packs } = JSON.parse(el('packs').textContent)
       const menu = el('catalogue'),
+        picker = el('language'),
         scene = el('scene')
-      cases.forEach((item, i) => menu.add(new Option(item.title, i)))
-      menu.hidden = cases.length === 1
+      packs.forEach((pack) => picker.add(new Option(pack.name, pack.code)))
+      picker.hidden = packs.length === 1
+      picker.value = language
+      picker.onchange = () => {
+        localize()
+        render()
+      }
       menu.onchange = start
-      let item, side, first, attempts
+      // Only indices are stored for a round. Switching language cannot redraw
+      // the hidden fact, change the order or add an attempt.
+      let item, labels, side, first, attempts, asked, showResult
+      function localize() {
+        const pack = packs[picker.selectedIndex] || packs[0]
+        const cases = pack.cases || original
+        labels = pack.labels
+        document.documentElement.lang = pack.code === 'od' ? 'or' : pack.code
+        picker.setAttribute('aria-label', labels.language)
+        menu.setAttribute('aria-label', labels.choose)
+        el('footer').textContent = labels.footer
+        const index = Math.max(0, menu.selectedIndex)
+        menu.replaceChildren()
+        cases.forEach((c, i) => menu.add(new Option(c.title, i)))
+        menu.hidden = cases.length === 1
+        menu.selectedIndex = index
+        item = cases[index]
+        document.title = 'Aazmaa · ' + item.title
+        el('title').textContent = item.title
+        el('opening').textContent = item.opening
+      }
       function add(parent, tag, text, css = '') {
         const node = document.createElement(tag)
         if (text) node.textContent = text
@@ -177,90 +219,96 @@
         add(scene, 'button', text, css).onclick = fn
       }
       function start() {
-        item = cases[menu.selectedIndex]
+        localize()
         side = Math.random() < 0.5 ? 0 : 1
         first = Math.random() < 0.5 ? 0 : 1
         attempts = []
-        el('title').textContent = item.title
-        el('opening').textContent = item.opening
-        draw(false)
+        asked = showResult = false
+        render()
       }
-      function draw(asked) {
+      function render() {
         scene.replaceChildren()
-        el('round').textContent = item.field + ' · Situation ' + (attempts.length + 1) + ' of 2'
+        const number = attempts.length + (showResult ? 0 : 1)
+        el('round').textContent = item.field + ' · ' + labels.situation + ' ' + number + ' / 2'
+        if (showResult) return result()
         if (asked) {
           const block = add(scene, 'div', '', 'fact')
           add(block, 'strong', item.question)
           add(block, 'p', item.alternatives[side].fact)
         } else {
-          add(
-            scene,
-            'p',
-            attempts.length
-              ? 'The request is the same. One hidden fact has changed.'
-              : 'Before you commit, decide what information you still need.',
+          add(scene, 'p', attempts.length ? labels.changed : labels.before)
+          button(
+            labels.ask,
+            () => {
+              asked = true
+              render()
+              scene.focus({ preventScroll: true })
+            },
+            'primary',
           )
-          button('Ask the key question', () => draw(true), 'primary')
         }
-        add(scene, 'h3', asked ? 'Make your decision' : 'Or decide without asking')
-        for (const i of [first, 1 - first]) button(item.alternatives[i].action, () => decide(i, asked))
-        scene.focus({ preventScroll: true })
+        add(scene, 'h3', asked ? labels.decide : labels.skip)
+        for (const choice of [first, 1 - first]) {
+          button(item.alternatives[choice].action, () => {
+            attempts.push({ side, choice, ok: choice === side && asked })
+            showResult = true
+            render()
+            scene.focus()
+          })
+        }
       }
-      function decide(choice, asked) {
+      function result() {
+        const { choice } = attempts[attempts.length - 1]
         const correct = choice === side
         const active = item.alternatives[side]
-        attempts.push({ active, chosen: item.alternatives[choice].action, ok: correct && asked })
-        scene.replaceChildren()
         add(
           scene,
           'h2',
-          !correct
-            ? 'A missed constraint'
-            : asked
-              ? 'A well-founded decision'
-              : 'Right choice, unverified assumption',
+          !correct ? labels.miss : asked ? labels.correct : labels.guess,
           correct && asked ? 'right' : '',
         )
         add(scene, 'p', active.fact)
-        add(scene, 'strong', 'You chose · ' + item.alternatives[choice].action)
+        add(scene, 'strong', labels.chose + ' · ' + item.alternatives[choice].action)
         add(scene, 'p', correct ? active.consequence : active.ifMissed)
         if (!correct || active.ifMissed) {
           const compare = add(scene, 'details', '', 'summary')
           compare.open = !correct
-          add(compare, 'summary', correct ? 'What if I chose the other action?' : 'Recommended action')
+          add(compare, 'summary', correct ? labels.compare : labels.recommended)
           add(compare, 'strong', item.alternatives[1 - choice].action)
           add(compare, 'p', correct ? active.ifMissed : active.consequence)
         }
         if (attempts.length === 1) {
           button(
-            'Change one fact →',
+            labels.change + ' →',
             () => {
               side = 1 - side
-              draw(false)
+              asked = showResult = false
+              render()
+              scene.focus()
             },
             'gold',
           )
         } else {
-          add(scene, 'h2', 'What changed?')
+          add(scene, 'h2', labels.summary)
           for (const a of attempts) {
             const box = add(scene, 'div', '', 'summary')
-            add(box, 'strong', a.active.fact)
-            add(box, 'p', 'You chose “' + a.chosen + '”')
+            add(box, 'strong', item.alternatives[a.side].fact)
+            add(box, 'p', labels.chose + ' “' + item.alternatives[a.choice].action + '”')
           }
-          add(scene, 'h3', attempts.filter((a) => a.ok).length + ' of 2 checked and solved')
+          add(scene, 'h3', attempts.filter((a) => a.ok).length + ' ' + labels.solved)
           add(scene, 'p', item.lesson)
-          if (cases.length > 1)
+          if (original.length > 1)
             button(
-              'Try another case →',
+              labels.next + ' →',
               () => {
-                menu.selectedIndex = (menu.selectedIndex + 1) % cases.length
+                menu.selectedIndex = (menu.selectedIndex + 1) % original.length
                 start()
+                scene.focus()
               },
               'gold',
             )
-          button('Play again', start)
+          button(labels.again, start)
         }
-        scene.focus()
       }
       start()
     </script>

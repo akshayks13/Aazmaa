@@ -63,3 +63,17 @@ test('a portable case contains only reviewed fields and preserves literal text',
   assert.ok(!result.includes('private recording'))
   assert.equal(JSON.parse(result)[0].title, title)
 })
+
+test('language packs cannot replace authored content or inject markup into offline handoffs', async () => {
+  const { portable } = await import('../shared/portable.ts')
+  const { catalogue } = await import('../src/features/practice/catalogue.ts')
+  const title = '__PACKS__ </script><script>unexpected()</script>'
+  const data = portable('__CASES__\n__PACKS__', [{ ...catalogue[0], title }], {
+    language: 'hi',
+    translations: { hi: () => '</script>' },
+  })
+  assert.ok(!data.includes('<'))
+  const [cases, meta] = data.split('\n').map((s) => JSON.parse(s))
+  assert.equal(cases[0].title, title)
+  assert.equal(meta.packs[1].cases, undefined)
+})

@@ -36,7 +36,7 @@ export function Studio({ tailoring }) {
 function Author() {
   const ui = useUI()
 
-  const { live, notify, go, practices, savePractices } = useApp()
+  const { live, lang, notify, go, practices, savePractices } = useApp()
   const [draft, edit] = useState(empty),
     [story, setStory] = useState(''),
     [busy, wait] = useState(false),
@@ -305,7 +305,11 @@ function Author() {
         <div className="rowBtn" key={item.id}>
           <a href={'#practice/' + item.id}>{ui(item.title)}</a>
           <div className="line">
-            <button type="button" className="btn light" onClick={() => downloadCase(item, true)}>
+            <button
+              type="button"
+              className="btn light"
+              onClick={() => downloadCase(item, true, lang, ui)}
+            >
               {ui('Play offline')}
             </button>
             <button

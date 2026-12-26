@@ -836,5 +836,12 @@
   "“The first day must be in person, but you can start a week later.”": "“ಮೊದಲ ದಿನ ಖುದ್ದಾಗಿ ಹಾಜರಿರಬೇಕು, ಆದರೆ ನೀವು ಒಂದು ವಾರ ತಡವಾಗಿ ಪ್ರಾರಂಭಿಸಬಹುದು.”",
   "“The whole cohort trains online on Monday. You may travel after that.”": "“ಇಡೀ ಗುಂಪು ಸೋಮವಾರ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ತರಬೇತಿ ಪಡೆಯುತ್ತದೆ. ಆ ನಂತರ ನೀವು ಪ್ರಯಾಣಿಸಬಹುದು.”",
   "“What exactly counts as an active participant?”": "“ಸಕ್ರಿಯ ಭಾಗವಹಿಸುವವರು ಎಂದು ನಿಖರವಾಗಿ ಯಾವುದನ್ನು ಪರಿಗಣಿಸಲಾಗುತ್ತದೆ?”",
-  "“You may quote me by name. Please check my spelling.”": "“ನೀವು ನನ್ನನ್ನು ಹೆಸರಿಸಿ ಉಲ್ಲೇಖಿಸಬಹುದು. ದಯವಿಟ್ಟು ನನ್ನ ಕಾಗುಣಿತವನ್ನು ಪರಿಶೀಲಿಸಿ.”"
+  "“You may quote me by name. Please check my spelling.”": "“ನೀವು ನನ್ನನ್ನು ಹೆಸರಿಸಿ ಉಲ್ಲೇಖಿಸಬಹುದು. ದಯವಿಟ್ಟು ನನ್ನ ಕಾಗುಣಿತವನ್ನು ಪರಿಶೀಲಿಸಿ.”",
+  "Choose a case": "ಒಂದು ಸನ್ನಿವೇಶ ಆರಿಸಿ",
+  "Offline practice · Close this tab to clear your attempts.": "ಆಫ್‌ಲೈನ್ ಅಭ್ಯಾಸ · ನಿಮ್ಮ ಪ್ರಯತ್ನಗಳನ್ನು ಅಳಿಸಲು ಈ ಟ್ಯಾಬ್ ಮುಚ್ಚಿ.",
+  "The request is the same. One hidden fact has changed.": "ಬೇಡಿಕೆ ಅದೇ ಇದೆ. ಒಂದು ಗುಪ್ತ ಸಂಗತಿ ಬದಲಾಗಿದೆ.",
+  "Ask the key question": "ಮುಖ್ಯ ಪ್ರಶ್ನೆ ಕೇಳಿ",
+  "Or decide without asking": "ಅಥವಾ ಕೇಳದೆ ನಿರ್ಧರಿಸಿ",
+  "of 2 checked and solved": "/ 2 ಪರಿಶೀಲಿಸಿ ಸರಿಯಾಗಿ ಪರಿಹರಿಸಲಾಗಿದೆ",
+  "Try another case": "ಮತ್ತೊಂದು ಸನ್ನಿವೇಶ ಪ್ರಯತ್ನಿಸಿ"
 }

@@ -347,7 +347,7 @@ test('downloaded case and all eleven sample cases work with the network off', as
   ]) {
     await offline.goto('about:blank')
     await offline.setContent(html)
-    await expect(offline.locator('option')).toHaveCount(count)
+    await expect(offline.locator('#catalogue option')).toHaveCount(count)
     await expect(offline.getByRole('heading', { name: 'The last van' })).toBeVisible()
     for (let i = 0; i < 2; i++) {
       await offline.getByText('Ask the key question').click()
@@ -364,7 +364,7 @@ test('downloaded case and all eleven sample cases work with the network off', as
     await expect(offline.getByText('2 of 2 checked and solved')).toBeVisible()
     if (count > 1) {
       for (let i = 0; i < count; i++) {
-        await offline.locator('select').selectOption(String(i))
+        await offline.locator('#catalogue').selectOption(String(i))
         await expect(offline.getByText('Ask the key question')).toBeVisible()
       }
     }
@@ -693,4 +693,99 @@ test('managed voice SDK signs via the local proxy and can recover from an offlin
   expect(signed.headers()['x-api-key'] || '').toBe('')
   await expect(page.getByRole('button', { name: 'Talk live' })).toBeEnabled()
   await page.getByLabel('Customer voice').selectOption('simran')
+})
+
+test('offline language changes preserve the revealed fact, decision and score', async ({
+  page,
+  context,
+}) => {
+  const d = labels('ml')
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.addInitScript(() => localStorage.setItem('az:lang', '"ml"'))
+  await page.goto('/#practice/delivery')
+  const downloading = page.waitForEvent('download')
+  await page.getByText(d['Download offline case']).click()
+  const html = readFileSync(await (await downloading).path(), 'utf8')
+  const offline = await context.newPage()
+  await offline.setViewportSize({ width: 360, height: 800 })
+  await context.setOffline(true)
+  await offline.setContent(html)
+  await expect(offline.locator('#language')).toHaveValue('ml')
+  await expect(offline.locator('#title')).toHaveText(d['The last van'])
+  await offline.getByText(d['Ask the key question']).click()
+  const before = await offline.locator('.fact p').textContent()
+  await offline.selectOption('#language', 'en')
+  const fact = await offline.locator('.fact p').textContent()
+  expect(d[fact]).toBe(before)
+  const fits = fact.startsWith('All six')
+  await offline.getByText(fits ? 'Send the van' : 'Book the larger truck', { exact: true }).click()
+  await offline.selectOption('#language', 'ml')
+  await offline.getByText(d['Change one fact'], { exact: false }).click()
+  await offline.getByText(d['Ask the key question']).click()
+  await offline.getByText(d[fits ? 'Book the larger truck' : 'Send the van'], { exact: true }).click()
+  await offline.selectOption('#language', 'en')
+  await expect(offline.getByText('2 of 2 checked and solved')).toBeVisible()
+
+  await offline.goto('about:blank')
+  await offline.setContent(readFileSync('docs/Aazmaa.html', 'utf8'))
+  await expect(offline.locator('#language option')).toHaveCount(11)
+  for (const code of ['hi', 'kn', 'ta', 'ml', 'mr', 'te', 'pa', 'od', 'gu', 'bn']) {
+    await offline.selectOption('#language', code)
+    await expect(offline.locator('#title')).toHaveText(labels(code)['The last van'])
+    await expect(offline.locator('#catalogue option')).toHaveCount(11)
+    expect(await offline.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  }
+})
+
+test('managed SDK passes only the approved brief and leaves scoring to the learner', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) =>
+    r.fulfill({ json: { live: true, agent: { org_id: 'demo', workspace_id: 'one', app_id: 'case' } } }),
+  )
+  await page.route('**/api/samvaad/**', (r) =>
+    r.fulfill({ json: { url: 'wss://agent.invalid/call', reference_id: 'demo' } }),
+  )
+  await page.route('**/api/ai/match', (r) => r.fulfill({ json: { matches: true } }))
+  await page.route('**/api/ai/decision', (r) => r.fulfill({ json: { choice: 1 } }))
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+      value: async () => {
+        const ctx = new AudioContext()
+        window.demoStream = ctx.createMediaStreamDestination().stream
+        return window.demoStream
+      },
+    })
+  })
+  let socket, start
+  await page.routeWebSocket('wss://agent.invalid/**', (w) => {
+    socket = w
+    w.onMessage((raw) => {
+      const msg = JSON.parse(raw)
+      if (msg.type === 'client.action.interaction_start') {
+        start = msg
+        w.send(JSON.stringify({ type: 'server.action.interaction_connected', interaction_id: 'demo' }))
+      }
+    })
+  })
+  await page.goto('/#practice/delivery')
+  await page.getByLabel('Customer voice').selectOption('samvaad')
+  await page.getByRole('button', { name: 'Talk live' }).click()
+  await expect(page.getByText('Listening', { exact: true })).toBeVisible()
+  const brief = JSON.parse(start.agent_variables.brief)
+  expect(Object.keys(brief[0]).sort()).toEqual(['answer', 'question'])
+  expect(start.initial_bot_message).toContain('A museum')
+  const speak = (role, content) =>
+    socket.send(JSON.stringify({ type: 'server.event.transcription', role, content }))
+  speak('user', 'Do all the wrapped cases fit?')
+  await expect(page.locator('.bubble.mine')).toHaveText('Do all the wrapped cases fit?')
+  speak('bot', brief[0].answer)
+  await expect(page.locator('.voiceLines')).toContainText(brief[0].answer)
+  speak('user', 'Book a larger truck.')
+  await expect(page.getByText('Confirm response')).toBeVisible()
+  await expect(page.locator('.choiceOutcome')).toHaveCount(0)
+  await page.getByRole('button', { name: 'End call' }).click()
+  await expect
+    .poll(() => page.evaluate(() => window.demoStream.getTracks()[0].readyState))
+    .toBe('ended')
 })

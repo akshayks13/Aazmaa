@@ -238,7 +238,7 @@ export function Practice({ id }) {
             type="button"
             className="btn light"
             title={ui('Download this case and its answer key as a playable HTML file')}
-            onClick={() => downloadCase(item, true)}
+            onClick={() => downloadCase(item, true, lang, ui, catalogue.includes(item))}
           >
             {ui('Download offline case')}
           </button>
