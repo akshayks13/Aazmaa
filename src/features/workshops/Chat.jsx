@@ -43,7 +43,7 @@ export function Chat({ job, scenario, turns, add, independent, hints, onHint }) 
   }
   return (
     <div className="panel chat">
-      <img className="demoArt" alt="" src={'/workshop-' + (job + 1) + '.webp'} />
+      <img className="demoArt" alt="" src={kit[job].art} />
       <div className="panelTitle">
         <MessageCircle /> {ui('Customer brief')}
       </div>

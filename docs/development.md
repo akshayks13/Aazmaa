@@ -1,0 +1,90 @@
+# Developer guide
+
+[Aazmaa](../README.md) · [Practice guide](guide.md) · [Voice setup](#voice-setup-and-verification) · [Project structure](#project-structure)
+
+## Run locally
+
+Use Node.js 22.13+ for development. From the project folder, run
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [Aazmaa on this computer](http://127.0.0.1:5173). For the compiled version, stop the development server and run `npm run build && npm start`. Both servers default to the same port.
+
+The app starts in local practice mode without credentials. To enable Sarvam features, copy [the example environment file](../.env.example) to `.env`, set `SARVAM_API_KEY` and restart. Keep keys on the server. The status indicator checks configuration only. The live verification commands below use fictional examples and consume API credits.
+
+## Tests
+
+Run the standard checks from the project root. The browser suite can start the development server automatically. Use a clean local port for these tests.
+
+```sh
+npm run check
+npx playwright install chromium
+npm run test:browser
+```
+
+Run `npm run build:sampler` after changing the offline template, bundled translations or built-in cases. CI checks the generated file against the source. Run `npm run check` for lint, types, UI coverage, numeric consistency, unit tests and the production build. The GitHub Actions workflow also exercises Chromium without an API key. Use `npm run format` to format source and tests.
+
+## Nine Sarvam integrations
+
+| Service | Working feature | Verification command |
+| --- | --- | --- |
+| [Voice Agents (Samvaad)](https://docs.sarvam.ai/voice-agents/deploy/sdks/web) | Run a managed customer conversation using the current case brief | `npm run check:customer` |
+| Saaras v4 | Stream microphone input, detect interruptions and transcribe speech | `npm run check:voice` |
+| Bulbul v4 Flash | Stream the customer’s voice and read feedback aloud | `npm run check:voice -- --all` |
+| Sarvam Translate v1 | Translate and verify numeric digits before playback | `npm run check:languages` |
+| Sarvam 105B Conversations | Create cases, ask for missing details and interpret questions | `npm run check:sarvam` |
+| Prism | Match free replies to named actions and apply a rule separately to two facts | `npm run check:sarvam` |
+| [Document AI](https://docs.sarvam.ai/doc-ai/parse/response-format) | Read a single page, poll completion and recover ordered text blocks | `npm run check:studio` |
+| [Dictate](https://docs.sarvam.ai/api/api-guides-tutorials/dictate/overview) | Review the cleaned wording beside the raw voice-note transcript | `npm run check:studio` |
+| [Token Factory](https://docs.sarvam.ai/api/token-factory) · Gemma 4 | Critique a learner’s reasoning and pose a follow-up after the decision | `npm run check:studio` |
+
+The optional `npm run check:decisions` runs 12 live checks for paraphrased actions and abstentions plus four checks of a timing rule with both action orders.
+
+### Voice setup and verification
+
+The built-in call needs only a server-side `SARVAM_API_KEY`. Use headphones and HTTPS or localhost. Microphone audio streams at 16 kHz through the Node server to Saaras. Sarvam 105B interprets the question and a short follow-up. The case supplies the answer. Prism can propose a decision, and Bulbul streams the reply. Mute stops sending audio. Leaving the page, hiding the tab or reaching three minutes ends a call. Aazmaa keeps recent lines in the open call and can save the accepted text in local attempt history. Sarvam processes audio and text under its service terms. Use fictional or consented data.
+
+Run `npm run check:voice -- --all` to synthesize both voices in each language and check detection and transcription of one synthetic question per language. It uses API credits. The browser suite separately checks interruption, mic release, recovery and the confirmation step.
+
+**Optional managed Samvaad agent.** The [Voice Agents web SDK](https://docs.sarvam.ai/voice-agents/deploy/sdks/web) appears as a third choice when the three IDs and both server keys in `.env.example` are present. Keep the model key in `SARVAM_API_KEY`. Set `SARVAM_AGENT_API_KEY` from [Voice Agents → Settings → API Key](https://docs.sarvam.ai/voice-agents/settings/api-key) in the same workspace as the committed agent. Only the backend signing request uses this credential. See the [committed agent instructions and sample test](samvaad-customer.md).
+
+Restart the server after setting the IDs. The server signs a call only for the configured agent. Managed audio and the case brief go to Sarvam. Check recording and retention settings in Indus before use. Automated tests exercise the actual SDK with a simulated server, including signing, transcript handling, microphone release and unavailable-agent recovery. To verify a live call in your own workspace, run the browser conversation check below.
+
+**Test a real browser conversation.** Start Aazmaa locally with the server credentials and install the test browser with `npx playwright install chromium`. Run `npm run check:customer` for the managed agent or `npm run check:customer -- --direct` for the built-in customer. Add `--malayalam` after the npm argument separator to run the same exercise in Malayalam, for example `npm run check:customer -- --malayalam`. Set `PORT` to match your local server if it differs from 5173. The managed check fails when the workspace is unconfigured and never silently switches voices. Both checks use a synthetic microphone, consume credits, and verify audio playback, the answer about van capacity, a proposed action, microphone release and explicit confirmation. Neither places a telephone call.
+
+## Languages and data
+
+On-demand translation and spoken playback support English, Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia. The language menu changes navigation, controls, built-in scenarios, assessment and creator screens. Ten bundled regional language packs load on demand. These machine-assisted translations need fluent-speaker review. User-created material, room messages and free-form coaching may retain their original wording. Use the translation button where available. The downloadable pack includes all 11 languages. Individual case downloads include English and the current interface language. Studio exports preserve the exact wording the creator approved.
+
+Input language detection uses script and word cues and can miss code-switching, especially Hindi and Marathi. Review critical quantities and translations. Local practice supports typed questions, suggested questions and available device voices.
+
+The browser stores solo attempts, cases, uploaded explanation clips and room access locally. Clear site data to erase local copies. Use consented, anonymised material.
+
+Live microphone input, selected text, and documents or voice notes submitted for processing go to Sarvam. Use fictional examples or get permission. Aazmaa checks that translations preserve numeric digits, including local digits. On a mismatch it can retry once with marked quantities. A second mismatch blocks playback.
+
+## Project structure
+
+React 19 and Vite serve the browser app. The Node.js server hosts the API and Vite middleware during development and serves the compiled assets in production. TypeScript checks the shared rules, case definitions, review scheduler and backend services for coaching and document intake. The server uses pdf-lib for page counts and Zod for structured response validation. Existing React JSX and server JavaScript modules use ESLint and automated tests.
+
+| Location | Responsibility |
+| --- | --- |
+| `src/app` | Application state, navigation and workshop catalogue |
+| `src/features` | Authoring, practice, workshops, multiplayer rooms and journey |
+| `src/i18n`, `src/features/voice` | Regional language packs, customer calls and transcript controls |
+| `src/components` | Shared controls, speech, translation and replay |
+| `src/hooks`, `src/lib` | Local persistence and browser API requests |
+| `src/styles` | Theme, shell, feature styles and responsive rules |
+| `shared` | Wedding feasibility, decision scoring and the case schema |
+| `server/http`, `server/services` | API routing, request limits, model calls and response checks |
+| `server/rooms.js` | In-memory roles, proposals and approved receipts |
+| `scripts` | Opt-in live service checks |
+| `tests` | Rules, mocked service checks and browser journeys |
+
+The workshop catalogue uses one WebP per illustration in [public/art](../public/art). Built-in practice images use the case ID as their filename. Studio cases use the Aazmaa mark or the tailoring illustration. Use the same artwork for a trade in the catalogue, its workshop and Rule lab.
+
+## Hosting considerations
+
+**Optional Render setup.** [render.yaml](../render.yaml) describes one Node web service with [WebSocket support](https://render.com/docs/websocket). It starts in keyless practice mode. Protect paid endpoints with authentication and per-user quotas before enabling live keys on a public host. [Free services](https://render.com/docs/free) can sleep and lose in-memory rooms. This configuration does not create a deployment.

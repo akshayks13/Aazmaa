@@ -47,4 +47,4 @@ Set `brief` to the following string in the test panel.
 4. Propose a truck. The customer should acknowledge the plan without grading it.
 5. Start a new session with the answer changed to “All six wrapped cases fit in the van.” Check that the new answer replaces the old one.
 
-After committing the version, follow the [server setup and verification instructions](../README.md#voice-setup-and-verification). Keep credentials, workspace IDs and signed session links out of the repository.
+After committing the version, follow the [server setup and verification instructions](development.md#voice-setup-and-verification). Keep credentials, workspace IDs and signed session links out of the repository.

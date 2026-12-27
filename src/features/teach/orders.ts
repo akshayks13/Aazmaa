@@ -1,8 +1,8 @@
 export const jobs = [
-  { name: 'Delivery van', unit: 'Boxes', start: 12 },
-  { name: 'Community radio', unit: 'Seconds', start: 60 },
-  { name: 'Bakery', unit: 'Trays', start: 16 },
-  { name: 'Print shop', unit: 'Sheets', start: 100 },
+  { name: 'Delivery van', art: '/art/delivery.webp', unit: 'Boxes', start: 12 },
+  { name: 'Community radio', art: '/art/radio.webp', unit: 'Seconds', start: 60 },
+  { name: 'Bakery', art: '/art/bakery.webp', unit: 'Trays', start: 16 },
+  { name: 'Print shop', art: '/art/printing.webp', unit: 'Sheets', start: 100 },
 ]
 export const actions = ['Accept the order', 'Request more capacity']
 export type Order = {

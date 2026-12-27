@@ -1,19 +1,8 @@
-import { useUI } from '../../i18n/locale'
 import { Roleplay } from '../voice/Roleplay'
 import { fieldCases } from './fieldCases'
 import { Reasoning, Coach } from './Reasoning'
 import { useState } from 'react'
-import {
-  ArrowRight,
-  BookOpen,
-  Camera,
-  Hotel,
-  Package,
-  Palette,
-  RotateCcw,
-  Send,
-  ShoppingBasket,
-} from 'lucide-react'
+import { ArrowRight, BookOpen, RotateCcw, Send } from 'lucide-react'
 import { api } from '../../lib/api'
 import { Record, Speak, Translated } from '../../components/Speech'
 import { useApp } from '../../app/context'
@@ -23,65 +12,6 @@ import { catalogue } from './catalogue'
 import { downloadCase } from './download'
 import { OwnResponse } from './OwnResponse'
 import { nextPractice, fieldTestFor } from './transfer'
-import { UsersRound, Phone, Mic, Newspaper, Handshake } from 'lucide-react'
-
-const icons = [
-  UsersRound,
-  Phone,
-  Mic,
-  Newspaper,
-  Handshake,
-  Package,
-  BookOpen,
-  Camera,
-  Hotel,
-  ShoppingBasket,
-  Palette,
-]
-export function PracticeGrid({ filter }) {
-  const ui = useUI()
-
-  const { practices } = useApp()
-  return (
-    <>
-      {[...catalogue, ...practices].map((item, i) => {
-        const Icon = icons[i] || BookOpen
-        if (filter !== 'All' && filter !== item.field) return null
-        return (
-          <a
-            key={item.id}
-            className={'card practiceCard theme' + (i % 3)}
-            href={'#practice/' + item.id}
-          >
-            {i < catalogue.length && (
-              <div
-                className="caseArt"
-                aria-hidden="true"
-                style={{
-                  backgroundPosition:
-                    [0.5, 50, 99.5][i % 3] + '% ' + [2.8, 32.8, 62, 92.4][Math.floor(i / 3)] + '%',
-                }}
-              />
-            )}
-            <div className="eyebrow">
-              <Icon />
-              {ui(item.field)}
-            </div>
-            <div className="line between">
-              <h3>{ui(item.title)}</h3>
-              <ArrowRight />
-            </div>
-            <p>{ui(item.opening)}</p>
-            <small>
-              {ui(i >= catalogue.length ? 'From your studio' : 'Practice case')}{' '}
-              {ui('· Two variations')}
-            </small>
-          </a>
-        )
-      })}
-    </>
-  )
-}
 function Line({ text }) {
   return (
     <p>

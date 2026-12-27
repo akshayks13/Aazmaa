@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   color: #fff9ea;
-  background: #30132c url('/wedding.webp') center 55% / cover no-repeat;
+  background: #30132c url('/art/wedding.webp') center 55% / cover no-repeat;
   min-height: clamp(346px, 28vw, 394px);
   padding: 42px clamp(36px, 4.3vw, 66px);
   box-shadow: 0 4px 8px #4c22300a;
@@ -143,6 +143,8 @@
   margin-top: 42px;
 }
 .sectionHeading {
+  flex-wrap: wrap;
+  gap: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -155,9 +157,14 @@
   font-weight: 560;
   font-size: 14px;
   position: relative;
+  width: max-content;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .filter svg {
   width: 17px;
+  flex-shrink: 0;
 }
 .filter select {
   position: absolute;
@@ -195,6 +202,8 @@
   box-shadow: 0 3px 5px #46250206;
 }
 .card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: block;
   overflow: hidden;
   transition:
@@ -219,13 +228,22 @@
   object-fit: cover;
   transition: transform 0.4s;
 }
+.cover .caseArt {
+  object-position: center 6%;
+}
+.cover .studioArt {
+  object-fit: contain;
+  padding: 12%;
+  background: var(--wash);
+}
 .card:hover img {
   transform: scale(1.035);
 }
 .duration {
   position: absolute;
-  top: 15px;
-  right: 15px;
+  bottom: 12px;
+  right: 12px;
+  max-width: calc(100% - 30px);
   background: #fffaf1f2;
   color: #382238;
   box-shadow: 0 2px 5px #35142016;
@@ -238,6 +256,7 @@
   font-weight: 660;
 }
 .duration svg {
+  flex-shrink: 0;
   width: 15px;
   height: 15px;
 }
@@ -255,6 +274,8 @@
   letter-spacing: -1.1px;
 }
 .cardCopy .line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   margin: 6px 0 7px;
 }
 .card p {
@@ -263,6 +284,7 @@
   color: #6b6061;
 }
 .circle {
+  flex-shrink: 0;
   width: 38px;
   height: 38px;
   border-radius: 50%;

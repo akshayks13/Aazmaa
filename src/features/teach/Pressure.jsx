@@ -211,8 +211,7 @@ export default function Pressure() {
           )}
           <div className="labGrid">
             {orders.map((o, i) => {
-              const Icon = icons[o.job],
-                job = jobs[o.job],
+              const job = jobs[o.job],
                 spare = margin(o)
               const fields = [
                 ['Total capacity', o.limit],
@@ -226,7 +225,7 @@ export default function Pressure() {
                 <article className="panel" key={i}>
                   <div className="line between">
                     <h3>
-                      <Icon /> {ui(job.name)}
+                      <img src={job.art} alt="" /> {ui(job.name)}
                     </h3>
                     <Speak text={reading} translated />
                   </div>

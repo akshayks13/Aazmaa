@@ -171,10 +171,6 @@ nav.paths .teachLink svg {
   }
 }
 @media (max-width: 680px) {
-  nav.paths a.teachLink {
-    grid-column: 1/-1;
-    justify-content: center;
-  }
   .languageGrid {
     gap: 0 10px;
   }

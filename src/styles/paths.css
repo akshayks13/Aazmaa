@@ -157,10 +157,6 @@ nav.paths a.pathLink {
   }
 }
 @media (max-width: 680px) {
-  nav.paths a.pathLink {
-    grid-column: 1/-1;
-    justify-content: center;
-  }
   nav.paths {
     height: auto;
   }

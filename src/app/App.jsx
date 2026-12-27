@@ -9,13 +9,14 @@ import { Modal } from '../components/Modal'
 import { jobs } from '../../shared/rules'
 import { Workshop } from '../features/workshops/Workshop'
 import { Progress } from '../features/journey/Progress'
-import { Studio } from '../features/studio/Studio'
 import { Practice } from '../features/practice/Practice'
 import { Lobby } from '../features/rooms/Lobby'
-import { Room } from '../features/rooms/Room'
 import { Teach } from '../features/teach/Teach'
-const Pressure = lazy(() => import('../features/teach/Pressure'))
 import { Home, Help } from './Home'
+
+const Studio = lazy(() => import('../features/studio/Studio'))
+const Room = lazy(() => import('../features/rooms/Room'))
+const Pressure = lazy(() => import('../features/teach/Pressure'))
 export function App() {
   const [lang, setLang] = useLocal('lang', 'en'),
     [lessons, saveLessons] = useLocal('lessons', []),
@@ -86,7 +87,7 @@ export function App() {
       <header className="bar">
         <div className="wrap barInner">
           <a className="brand" href="#home">
-            <img width="40" src="/mark.svg" />
+            <img width="40" height="40" alt="" src="/mark.svg" />
             {ui('Aazmaa')}
           </a>
           <nav>
@@ -117,29 +118,29 @@ export function App() {
         </div>
       </header>
       <main className="wrap" key={page}>
-        {route === 'work' && jobs[id] ? (
-          <Workshop job={Number(id)} variant={variant} />
-        ) : route === 'paths' ? (
-          <StudyPlan />
-        ) : route === 'progress' ? (
-          <Progress />
-        ) : route === 'studio' ? (
-          <Studio tailoring={id === 'tailoring'} />
-        ) : route === 'lab' ? (
-          <Suspense fallback={<p role="status">{ui('Thinking…')}</p>}>
+        <Suspense fallback={<p role="status">{ui('Thinking…')}</p>}>
+          {route === 'work' && jobs[id] ? (
+            <Workshop job={Number(id)} variant={variant} />
+          ) : route === 'paths' ? (
+            <StudyPlan />
+          ) : route === 'progress' ? (
+            <Progress />
+          ) : route === 'studio' ? (
+            <Studio tailoring={id === 'tailoring'} />
+          ) : route === 'lab' ? (
             <Pressure />
-          </Suspense>
-        ) : route === 'teach' ? (
-          <Teach id={id} attemptId={variant} />
-        ) : route === 'practice' ? (
-          <Practice id={id} />
-        ) : route === 'room' ? (
-          <Room code={id} />
-        ) : route === 'join' ? (
-          <Lobby initial={id} />
-        ) : (
-          <Home />
-        )}
+          ) : route === 'teach' ? (
+            <Teach id={id} attemptId={variant} />
+          ) : route === 'practice' ? (
+            <Practice id={id} />
+          ) : route === 'room' ? (
+            <Room code={id} />
+          ) : route === 'join' ? (
+            <Lobby initial={id} />
+          ) : (
+            <Home />
+          )}
+        </Suspense>
       </main>
       <footer className="wrap line between">
         <span>{ui('Built with Sarvam AI')}</span>

@@ -598,6 +598,18 @@ for (const code of ['hi', 'kn', 'ta', 'ml', 'mr', 'te', 'pa', 'od', 'gu', 'bn'])
     await page.addInitScript((l) => localStorage.setItem('az:lang', JSON.stringify(l)), code)
     await page.goto('/')
     await expect(page.getByText(d['Workshops'], { exact: true })).toBeVisible()
+    await expect(page.locator('.grid .card')).toHaveCount(14)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+    const arrowsAligned = await page
+      .locator('.cardCopy h3')
+      .evaluateAll((titles) =>
+        titles.every(
+          (title) =>
+            title.nextElementSibling.getBoundingClientRect().left >=
+            title.getBoundingClientRect().right,
+        ),
+      )
+    expect(arrowsAligned).toBe(true)
     await page.getByRole('link', { name: d['Skill paths'] }).click()
     await expect(page.locator('.pathGrid article')).toHaveCount(4)
     await page.getByText(d['Practise now'], { exact: true }).click()
@@ -946,4 +958,68 @@ test('lab can finish locally when Prism is unavailable, without scoring an appre
   await page.getByRole('button', { name: 'Check my decisions' }).click()
   await expect(page.locator('.labScore b')).toHaveText(['2 / 4'])
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+})
+
+test('every built-in workshop keeps its own illustration after filtering', async ({ page }) => {
+  await page.goto('/')
+  const images = page.locator('.grid .cover img')
+  await expect(images).toHaveCount(14)
+  const artwork = await images.evaluateAll(async (imgs) =>
+    Promise.all(
+      imgs.map(async (img) => {
+        img.loading = 'eager'
+        await img.decode()
+        return img.getAttribute('src')
+      }),
+    ),
+  )
+  expect(new Set(artwork).size).toBe(14)
+  const filter = page.getByLabel('Filter workshops')
+  await filter.selectOption({ label: 'Logistics' })
+  await expect(images).toHaveCount(1)
+  await expect(images).toHaveAttribute('src', '/art/delivery.webp')
+  await filter.selectOption({ label: 'Negotiation' })
+  await expect(images).toHaveCount(2)
+  await expect(images.first()).toHaveAttribute('src', '/art/bakery.webp')
+  await expect(images.last()).toHaveAttribute('src', '/art/negotiation.webp')
+})
+
+test('review filter reflects the last solo result and keeps studio work separate', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'az:history',
+      JSON.stringify([
+        { job: 0, variant: 'wedding', ok: false },
+        { job: 0, ok: true },
+        { practice: 'delivery', ok: false },
+        { practice: 'delivery', ok: true, independent: true },
+        { practice: 'family', ok: true, independent: false },
+        { practice: 'stage', ok: true, independent: true },
+      ]),
+    )
+    localStorage.setItem(
+      'az:practices',
+      JSON.stringify([
+        { id: 'private', field: 'Retail', title: 'Stock check', opening: 'Count the books.' },
+      ]),
+    )
+    localStorage.setItem(
+      'az:cases',
+      JSON.stringify([{ id: '123', title: 'Practice cut', opening: 'Save the trim.' }]),
+    )
+  })
+  await page.goto('/')
+  await expect(page.locator('.card[href="#work/0"]')).toContainText('Completed')
+  await expect(page.locator('.card[href="#practice/family"]')).toContainText('Solved with guidance')
+  await expect(page.locator('.card[href="#practice/stage"]')).toContainText('Solved unaided')
+  const filter = page.getByLabel('Filter workshops')
+  await filter.selectOption({ label: 'Review needed (1)' })
+  await expect(page.locator('.grid .card')).toHaveCount(1)
+  await expect(page.locator('.grid .card')).toHaveAttribute('href', '#practice/delivery')
+  await filter.selectOption({ label: 'From your studio' })
+  await expect(page.locator('.grid .card')).toHaveCount(2)
+  await expect(page.locator('.card[href="#practice/private"] img')).toHaveAttribute('src', '/mark.svg')
+  await expect(page.locator('.card[href="#work/0/123"]')).toContainText('Practice cut')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
 })

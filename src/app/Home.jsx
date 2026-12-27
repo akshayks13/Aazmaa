@@ -1,7 +1,6 @@
 import { useUI } from '../i18n/locale'
-import { useState } from 'react'
+import { WorkshopGrid } from './WorkshopGrid'
 import {
-  BookOpen,
   Headphones,
   History,
   UsersRound,
@@ -10,17 +9,9 @@ import {
   GitFork,
   Route,
   Play,
-  ChevronDown,
   Layers,
-  ArrowUpRight,
-  Check,
-  ChevronRight,
 } from 'lucide-react'
 import { useApp } from './context'
-import { kit } from '../features/workshops/catalogue'
-import { jobs } from '../../shared/rules'
-import { PracticeGrid } from '../features/practice/Practice'
-import { catalogue } from '../features/practice/catalogue'
 export function Help() {
   const ui = useUI()
 
@@ -68,9 +59,7 @@ export function Help() {
 export function Home() {
   const ui = useUI()
 
-  const { history, dialog, go, cases, practices, live } = useApp()
-  const [filter, setFilter] = useState('All')
-  const done = jobs.map((_, i) => history.some((h) => h.job === i && h.ok && !h.custom))
+  const { dialog, live } = useApp()
   return (
     <>
       <section className="welcome">
@@ -103,22 +92,6 @@ export function Home() {
             {ui('Live customer practice')}
           </a>
         )}
-        <a href="#practice/leadership">
-          <UsersRound />
-          {ui('Lead a meeting')}
-        </a>
-        <a href="#practice/family">
-          <Headphones />
-          {ui('Handle a difficult call')}
-        </a>
-        <a href="#practice/retail">
-          <Layers />
-          {ui('Run a shop')}
-        </a>
-        <a href="#work/0">
-          <BookOpen />
-          {ui('Learn a craft')}
-        </a>
       </nav>
       <section className="hero">
         <div className="heroText">
@@ -159,83 +132,7 @@ export function Home() {
           </div>
         </div>
       </section>
-      <section className="workshops">
-        <div className="sectionHeading">
-          <h2>{ui('Choose a workshop')}</h2>
-          <div className="filter">
-            <Layers />
-            {ui(filter === 'All' ? 'All skills' : filter)}
-            <ChevronDown size={15} />
-            <select
-              aria-label={ui('Filter workshops')}
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-            >
-              {[
-                ...new Set([
-                  'All',
-                  ...kit.map((k) => k.label),
-                  ...catalogue.map((c) => c.field),
-                  ...practices.map((c) => c.field),
-                ]),
-              ].map((t) => (
-                <option key={t} value={t}>
-                  {ui(t === 'All' ? 'All skills' : t)}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-        <div className="grid">
-          {kit.map(({ label, icon: I, desc, duration }, i) =>
-            filter === 'All' || filter === label ? (
-              <a key={i} href={'#work/' + i} className={'card theme' + i}>
-                <div className="cover">
-                  <img src={'/workshop-' + (i + 1) + '.webp'} alt="" />
-                  <span className="duration">
-                    {done[i] ? (
-                      <>
-                        <Check />
-                        {ui('Completed')}
-                      </>
-                    ) : (
-                      <>
-                        <Clock3 />
-                        {ui(duration)} {ui('min')}
-                      </>
-                    )}
-                  </span>
-                </div>
-                <div className="cardCopy">
-                  <div className="eyebrow">
-                    <I />
-                    {ui(label)}
-                  </div>
-                  <div className="line between">
-                    <h3>{ui(jobs[i])}</h3>
-                    <span className="circle">
-                      <ArrowUpRight />
-                    </span>
-                  </div>
-                  <p>{ui(desc)}</p>
-                </div>
-              </a>
-            ) : null,
-          )}
-          <PracticeGrid filter={filter} />
-        </div>
-      </section>
-      {cases.length > 0 && filter === 'All' && (
-        <section className="workshops">
-          <h2>{ui('Your studio cases')}</h2>
-          {cases.map((c) => (
-            <button className="rowBtn" key={c.id} onClick={() => go('work/0/' + c.id)}>
-              {ui(c.title)}
-              <ChevronRight />
-            </button>
-          ))}
-        </section>
-      )}
+      <WorkshopGrid />
     </>
   )
 }

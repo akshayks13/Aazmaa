@@ -23,7 +23,7 @@ function summary(i, v) {
     () => v.first + ' by five' + (v.first < 120 ? ' · rest by ' + clock(v.second) : ''),
   ][i]()
 }
-export function Room({ code }) {
+export default function Room({ code }) {
   const ui = useUI()
 
   const { notify, go } = useApp()

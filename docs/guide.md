@@ -1,0 +1,109 @@
+# Practice guide
+
+[Aazmaa](../README.md) · [Local setup](development.md) · [Voice setup](development.md#voice-setup-and-verification)
+
+**Try it without setup.** Download [Aazmaa.html](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html) and open the saved file in a browser. Choose **Ask the key question**, decide, then **Change one fact**. The pack contains 11 text cases in 11 languages. Change languages at any point, even after revealing a fact or making a choice. The same facts, choices and scores stay in place. Everything runs in one file without a network connection or API credits. The complete app adds speech, teaching, case creation and shared workshops.
+
+## One changed fact, a different decision
+
+Can you spot when your usual advice stops working? In **The last van**, a museum needs six cases delivered. One trip is possible. Find out how many cases fit **after wrapping** before paying for a larger truck. Change one fact and play again. In **The quiet classroom**, the same wrong answer calls for a different teaching approach depending on what the learner can do with physical counters.
+
+## What would the other choice have cost?
+
+Each of the 15 built-in cases has two facts and two actions. Aazmaa shows the consequence of the action you actually took. For example, if only four cases fit in the van and you send it anyway, two stay behind. Compare the truck under the same conditions, then choose **Change one fact** to see when the extra ₹900 becomes unnecessary. Opening a comparison leaves your score and history unchanged. The offline pack includes this comparison for its 11 cases. Creators can review or add an optional consequence for the other choice in each situation.
+
+## Pick up where you left off
+
+Workshop cards show your latest result in this browser. Open **All skills → Review needed** to revisit unsuccessful attempts, or **From your studio** to find your own cases. These filters appear when there are matching cases. A guided solve clears a case from review. Skill paths still tracks unaided work separately.
+
+## Talk to the customer
+
+Open **Live customer practice** with a configured server. Choose Simran or Shubh for the built-in customer, or Samvaad for the managed agent. Press **Talk live** and ask “How many will fit after wrapping?” You can interrupt, ask for the order again, or propose a plan aloud. Check the transcript and confirm the proposed action. If the app hears only part of a question, repeat it or edit the text before continuing.
+
+![A live call using synthetic microphone input. Four wrapped cases fit, and the learner checks a proposal to book a larger truck.](talk-live.png)
+
+[See the Hindi interface on a phone](hindi-mobile.png) · [Open the delivery exercise on a local server](http://127.0.0.1:5173/#practice/delivery)
+
+The built-in customer works across the 15 decision cases, reviewed studio cases and three workshops. The case author controls the available facts. The workshops answer questions about orders and use their own interactive tools for committing a quote, a schedule or a cut. After a confident field-test miss, Skill paths offers another setting to practise the same skill before retrying.
+
+## Teach an apprentice
+
+A museum needs six display cases delivered. A larger truck costs ₹900 extra. “Always send the van” sounds economical until two of the wrapped cases have to stay behind.
+
+**Try it with Sarvam.** Start the app with a server key using the [developer guide](development.md). Open **Teach an apprentice** and choose **Try a flawed rule → Test my rule**. Check what fails, choose **Revise my rule** and dictate an instruction in Hindi.
+
+> अगर सभी छह डिब्बे वैन में आ जाएँ तो वैन भेजो, नहीं तो बड़ा ट्रक बुक करो।
+
+The instruction says to send the van if all six fit and book the larger truck otherwise. Each run sends [Sarvam Prism](https://docs.sarvam.ai/api/token-factory/models/sarvam-prism) two separate requests. Each contains the instruction, a single observed fact and the same shuffled actions. Neither includes the correct index or the author’s explanation. The browser compares the interpreted actions with the reviewed outcomes. Ambiguous choices and top probabilities below 0.8 stay unresolved. This threshold is a product choice. The outcome describes the model’s interpretation and can be wrong.
+
+Compare the previous rule and try the same skill in a different setting. Every two-variant case, including a reviewed studio case, offers this exercise after a decision. **My journey** keeps the last 60 rule attempts locally and distinguishes Prism from manual checks. These attempts do not count as independent solves.
+
+<details>
+<summary>See a real Hindi rule tested against both delivery conditions</summary>
+
+![A Hindi rule matches both delivery cases after a one-match first attempt](apprentice.png)
+
+</details>
+
+## Rule lab
+
+Open **Rule lab** in the full app. Choose **Try a flawed rule**, then **Reveal four orders**. Decide whether a delivery van, a radio station, a bakery and a print shop can each take another order. One order fits exactly. Another misses by one unit.
+
+**Compare with my apprentice** sends Sarvam Prism four separate requests. Each contains your instruction, one job's quantities and two possible actions in randomized order. Your choices and the answer key stay on your device. The app scores both sets of decisions using the remaining capacity. A low-confidence reading appears as unclear.
+
+In this recorded run, the learner got all four right. “Always accept the order” got two. **Revise my rule** keeps the same quantities and choices. Try “Accept the order if the new order is less than or equal to available capacity. Otherwise request more capacity.” Then try **New orders** or take the community radio field test.
+
+![After revision, the same four orders show a match in all four jobs, including an exact fit in the van and a one-tray shortfall at the bakery.](rule-lab.jpg)
+
+Rule lab keeps the last 20 score summaries in the current browser. It saves neither the rule text nor the audio in those summaries. Without Prism you can still check your decisions locally. The offline HTML pack is a smaller set of exercises.
+
+## Skill paths and field tests
+
+Open **Skill paths** and select **Check capacity**. In the delivery exercise, check whether the wrapped items fit. After an unaided solve, follow **Field test in community radio**. The broadcast has a different constraint. Find the missing fact and explain your choice before you commit.
+
+| Skill | Starting situations | New setting |
+| --- | --- | --- |
+| Check capacity | Logistics, retail and photography | Fit announcements into a one-minute radio break |
+| Find the cause | Teaching, public speaking and hospitality | Help a choir member who misses an entrance |
+| Ask for permission | Leadership, family and journalism | Credit an artist on a gallery label |
+| Negotiate constraints | Job offers and print deadlines | Meet a theatre costume deadline |
+
+In live mode, the field test hides the options until you respond. You can speak or type, check the matched action, explain why and mark your confidence. Using a hint, showing the actions or falling back to local word matching makes it a guided attempt. **Challenge my reasoning** asks a separate model to critique your explanation and ask a follow-up. It cannot change the result. Try **Change one fact** to test your answer.
+
+Choose **Answer with a rule** under the coach’s question. Your decision, explanation and the question stay in view as you write a rule for both situations. Prism receives the rule, one fact and both actions for each check. You can revisit the linked rule in **My journey**. Your original attempt keeps its score.
+
+An unaided solve schedules a review in the app after 24 hours. Returning to a field test opens the opposite situation from the last attempt. Recall requires independent solves of opposite variants at least 24 hours apart. This measures performance on the included exercises only. **My journey** keeps reasoning and feedback in the current browser. **Print progress** in Skill paths creates a summary without raw stories, typed answers or recordings.
+
+<details>
+<summary>See a live field test and coaching response</summary>
+
+![A learner explains why a 78-second rehearsal will overrun a one-minute slot. The coach asks which timing would reverse their choice.](field-test.png)
+
+</details>
+
+## The Wedding Rush
+
+**Play the wedding.** Select **Enter the wedding → Play solo**. Try the default cuts, accept substitute trim, send the ₹3,400 quote and promise the proposed pickups. The bill reaches ₹3,900. Adjust the quote, ask about envelopes, select the family as supplier and quote ₹3,000. The new bill shows the ₹400 saving and the printer’s changed margin. Alternatively, revisit the cut and start at 0 and 40 cm to keep the original trim.
+
+**Test the learning claim.** Play [Do Taraf](http://127.0.0.1:5173/#work/2) and then choose **Try a new order**. The new customer may need everyone served at once. Ask without hints. Check **My journey** for the question and outcome. The suggested questions and rule-based matching make this a useful pilot, with no claim of measured learning gains.
+
+**Play together.** Host a room as the organiser and open the join link in a different browser profile on the same computer. Players exchange messages, submit offers, approve terms and reopen orders. The organiser can cover empty seats. Rooms live in server memory and expire after eight idle hours or a restart. Phones need a reachable server address. Microphone use requires HTTPS or localhost. The local server limits AI requests per address. It has no production accounts or per-user credit quotas. Keep it on a trusted development setup.
+
+## Turn an order or a voice note into a case
+
+In **Creator studio → Any experience → Start from a document or voice note**, choose **Use sample print order** and **Read with Document AI**. Compare the extracted text with the [fictional PDF](../public/practice-order.pdf). Edit the wording and add it to the story. You can also add a short voice note, compare the cleaned wording with the transcript and correct any changed names or quantities. Choose **Draft with Sarvam**, review both outcomes and save. Drafts can reveal an answer or get a detail wrong. Check that the opening works for both situations.
+
+The server accepts one PDF page, a JPEG or PNG, or a supported audio clip up to 30 seconds. Files are limited to 3 MB. Selecting a file does not upload it. The read or transcribe button sends it to Sarvam. Use redacted material with permission. The app does not save original files or raw transcripts with the case. Text you approve for case fields can be included in exports. Service processing and retention apply.
+
+## Demo from a story
+
+1. In **Creator studio**, describe a colleague who was interrupted in a meeting. Explain the question you asked, what they wanted and how the meeting changed. Use a fictional example or material you have permission to use.
+2. Choose **Draft with Sarvam**. Answer follow-up questions if prompted. Check the alternative situation, action and outcome. Open the preview to hear the case. Confirm the review and save.
+3. In the new case, switch the dialogue language. Use the translation icon beside a field and play the translated version. Ask a question in your language, then give your own response and confirm the matched action.
+4. Open **What the author did**. Change one fact, try again and compare both decisions. The built-in leadership case links to a similar skill in another setting. **My journey** distinguishes unaided attempts from hinted ones.
+
+## Sharing a case
+
+Choose **Play offline** to download a standalone HTML challenge or export the reviewed fields as JSON for another creator. Both formats contain the answer key. Use them for practice. Neither includes raw story input, recordings or attempts. Local matching uses keywords and can misread questions. Live matching checks the learner’s question against the author’s question. Authors set the answers and should review every generated alternative.
+
+*Aazmaa* comes from [आज़माना](https://www.rekhtadictionary.com/meaning-of-aazmaanaa?lang=hi), to try or put something to the test.

@@ -204,27 +204,10 @@
     font-size: 13px;
   }
 }
-.labGrid h3::before {
-  content: '';
-  background: var(--edge) url('/skills.jpg') no-repeat;
-  background-size: 410% auto;
+.labGrid h3 img {
   width: 45px;
   height: 45px;
+  object-fit: cover;
   border-radius: 50%;
   flex-shrink: 0;
-}
-.labGrid h3 svg {
-  display: none;
-}
-.labGrid article:nth-child(1) h3::before {
-  background-position: 94% 33%;
-}
-.labGrid article:nth-child(2) h3::before {
-  background-position: 93% 99%;
-}
-.labGrid article:nth-child(3) h3::before {
-  background: var(--edge) url('/workshop-3.webp') center / cover;
-}
-.labGrid article:nth-child(4) h3::before {
-  background-position: 50% 99%;
 }

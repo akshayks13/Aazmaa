@@ -16,7 +16,7 @@ const empty = {
   alternatives: [0, 1].map(() => ({ fact: '', action: '', consequence: '' })),
   lesson: '',
 }
-export function Studio({ tailoring }) {
+export default function Studio({ tailoring }) {
   const ui = useUI()
 
   return (

@@ -348,7 +348,7 @@
 @media (max-width: 680px) {
   .hero {
     background-image:
-      linear-gradient(0deg, transparent 0, #2a112b 6%, transparent 44%), url('/wedding.webp');
+      linear-gradient(0deg, transparent 0, #2a112b 6%, transparent 44%), url('/art/wedding.webp');
     background-size:
       100% 100%,
       auto 244px;
