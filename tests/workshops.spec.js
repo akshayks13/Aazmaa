@@ -1023,3 +1023,33 @@ test('review filter reflects the last solo result and keeps studio work separate
   await expect(page.locator('.card[href="#work/0/123"]')).toContainText('Practice cut')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
 })
+
+test('keyless learners progress from delivery through radio to another skill without unaided credit', async ({
+  page,
+}) => {
+  await page.goto('/#practice/delivery')
+  await page.getByLabel('Ask a question').fill('How many cases fit in the van?')
+  await page.getByRole('button', { name: 'Ask', exact: true }).click()
+  await expect(page.locator('.panel').first()).toContainText(/All six wrapped|Only four wrapped/)
+  const six = await page.getByText(/All six wrapped/).isVisible()
+  await page.getByLabel(six ? 'Choose Send the van' : 'Choose Book the larger truck').click()
+  await expect(page.locator('.tryField')).toHaveAttribute('href', '#practice/radio')
+  await page.goto('/#paths')
+  await expect(page.locator('.studyBanner a')).toHaveAttribute('href', '#practice/radio')
+  await page.locator('.studyBanner a').click()
+  await page.getByRole('button', { name: 'Reveal a hint' }).click()
+  await page.getByText('Ask this question').click()
+  await page.getByText(/Reveal actions/).click()
+  await page.getByLabel('Why this decision?').fill('I checked the spoken timing including the pauses.')
+  await page.getByText('Sure', { exact: true }).click()
+  const fits = await page.getByText(/take 54 seconds/).isVisible()
+  await page
+    .getByLabel(
+      fits ? 'Choose Broadcast all three now' : 'Choose Hold the last item for the next break',
+    )
+    .click()
+  await page.getByRole('link', { name: 'Review skill paths' }).click()
+  await expect(page.locator('.studyBanner a')).toHaveAttribute('href', '#practice/classroom')
+  await expect(page.locator('.studyBanner')).toContainText('0 of 4 field tests solved unaided')
+  await expect(page.locator('.skillSummary b').first()).toHaveText('0 / 1')
+})

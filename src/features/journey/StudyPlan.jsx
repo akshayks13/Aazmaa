@@ -7,8 +7,8 @@ import { Back } from '../../components/Replay'
 export function StudyPlan() {
   const ui = useUI()
 
-  const { history, lessons } = useApp()
-  const plan = studyPlan(history)
+  const { history, lessons, live } = useApp()
+  const plan = studyPlan(history, Date.now(), { guided: !live })
   const tests = history.filter((h) => h.fieldTest)
   const taught = new Set(lessons.filter((l) => !l.manual && l.matched === 2).map((l) => l.caseId)).size
   const completed = plan.filter((p) => p.latest?.independent).length
@@ -51,7 +51,9 @@ export function StudyPlan() {
           </h3>
           <p>
             {ui(
-              'Practise a decision, then try it in a different job with the options hidden. After an unaided solve, come back in 24 hours to try the other situation.',
+              live
+                ? 'Practise a decision, then try it in a different job with the options hidden. After an unaided solve, come back in 24 hours to try the other situation.'
+                : 'Local mode · Guided attempt. Ask a question, then reveal the actions.',
             )}
           </p>
         </div>
@@ -111,13 +113,15 @@ export function StudyPlan() {
             <h3>{ui(p.name)}</h3>
             <p>{ui(p.tip)}</p>
             <div className="planCases">
-              {p.cases.map(({ item, solved, retry }) => (
+              {p.cases.map(({ item, solved, guidedPass, retry }) => (
                 <a key={item.id} className="rowBtn" href={'#practice/' + item.id}>
                   <span className="line">
-                    {retry ? <Repeat2 /> : solved ? <CheckCircle2 /> : <Circle />}
+                    {retry ? <Repeat2 /> : solved || guidedPass ? <CheckCircle2 /> : <Circle />}
                     {ui(item.title)}
                   </span>
-                  <small>{ui(retry ? 'Review' : item.field)}</small>
+                  <small>
+                    {ui(retry ? 'Review' : guidedPass ? 'Solved with guidance' : item.field)}
+                  </small>
                 </a>
               ))}
             </div>
@@ -149,9 +153,11 @@ export function StudyPlan() {
                       ? p.dueNow
                         ? 'Time to check recall with the opposite fact.'
                         : ui('Next recall check') + ' ' + new Date(p.due).toLocaleString()
-                      : p.latest
-                        ? 'Review the decision, then try again without hints.'
-                        : 'Explain your choice before seeing the outcome.',
+                      : !live && p.latest?.ok
+                        ? 'Return for a changed fact'
+                        : p.latest
+                          ? 'Review the decision, then try again without hints.'
+                          : 'Explain your choice before seeing the outcome.',
                 )}
               </p>
               <a className="btn light" href={'#practice/' + p.test.id}>

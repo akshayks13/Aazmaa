@@ -164,3 +164,24 @@ test('a confident miss prompts cross-job practice once and clears after recovery
   assert.equal(studyPlan([miss, practice])[0].rebuild, false)
   assert.equal(studyPlan([miss, { ...miss, id: 60, ok: true, independent: true }])[0].rebuild, false)
 })
+
+test('local practice advances without granting independent or delayed recall credit', () => {
+  const guided = { guided: true }
+  const van = { id: 1, practice: 'delivery', ok: true, independent: false }
+  const radio = { id: 2, practice: 'radio', ok: true, independent: false, fieldTest: true, side: 0 }
+  const local = studyPlan([van], 2, guided)[0]
+  assert.equal(local.ready, true)
+  assert.equal(local.cases[0].solved, false)
+  assert.equal(local.cases[0].retry, false)
+  assert.equal(studyPlan([van], 2)[0].ready, false)
+  assert.equal(studyPlan([{ ...van, ok: false }], 2, guided)[0].ready, false)
+  const later = { ...radio, id: 90000000, side: 1 }
+  const completed = studyPlan([van, radio, later], later.id, guided)[0]
+  assert.equal(completed.dueNow, false)
+  assert.equal(completed.recall, false)
+  assert.equal(studyPlan([van, radio], 3)[0].dueNow, true)
+  const failed = studyPlan([van, { ...radio, ok: false, confidence: 'Sure' }], 3, guided)[0]
+  assert.equal(failed.dueNow, true)
+  assert.equal(failed.rebuild, true)
+  assert.notEqual(failed.recommendation.item.id, 'delivery')
+})

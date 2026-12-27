@@ -55,7 +55,7 @@ export function Practice({ id }) {
   const challenge = fieldTestFor(id)
   const next = nextPractice(
     id,
-    history.filter((h) => h.independent).map((h) => h.practice),
+    history.filter((h) => h.independent || (!live && h.ok)).map((h) => h.practice),
   )
   async function liveTurn(text, signal, previous) {
     const request = { text, previous, opening: item.opening, reference: item.question }
@@ -374,7 +374,7 @@ export function Practice({ id }) {
                 )}
               </div>
               {fieldTest && <Coach item={item} active={active} result={result} />}
-              {challenge && result.independent && (
+              {challenge && (result.independent || (!live && result.ok)) && (
                 <a className="rowBtn tryField" href={'#practice/' + challenge.id}>
                   {ui('Field test in')} {ui(challenge.field.toLowerCase())} <ArrowRight />
                 </a>

@@ -47,7 +47,7 @@ export function Teach({ id, attemptId }) {
   const challenge = fieldTestFor(id)
   const next = nextPractice(
     id,
-    history.filter((h) => h.independent).map((h) => h.practice),
+    history.filter((h) => h.independent || (!live && h.ok)).map((h) => h.practice),
   )
   const ready = rule.trim() && !busy && (!manual || answers.every(Boolean))
   function revise(text) {

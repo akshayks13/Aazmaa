@@ -6,44 +6,138 @@
 <p align="center">
   <a href="https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html">Download offline practice</a> ·
   <a href="https://youtu.be/ZVH2C4Z4hbI">Watch the original demo</a> ·
-  <a href="#run-locally">Run locally</a>
+  <a href="#run-locally">Run locally</a> ·
+  <a href="docs/guide.md">Practice guide</a>
 </p>
 
-Aazmaa turns someone’s experience into a decision you can practise in your own language. Ask a question, make the call and see what it costs. Then change one fact and try again.
+Aazmaa turns a practitioner’s story into a decision you can rehearse in your own language. Ask for the missing detail, commit to a plan and see what happens. Then change one fact and find out when your advice stops working.
 
-![Aazmaa workshops for interviewing a source, negotiating a start date and planning a museum delivery](docs/workshops.jpg)
+**11 starting cases · 4 field tests · 3 hands-on workshops · 11 languages**
 
-## Would you spend ₹900 on a truck?
+![Workshops for interviewing a source, negotiating a start date and planning a museum delivery](docs/workshops.jpg)
 
-A museum needs six display cases by 4 pm. You have one van, one trip and the option of a larger truck for ₹900 extra. **What would you ask before you book it?**
+## What does an experienced worker notice?
 
-Open **The last van** in the offline pack. Check how many cases fit *after wrapping*. Compare both choices, then change the fact. The same question can save ₹900 or prevent a missed delivery.
+A museum needs six display cases by 4 pm. You have one van, one trip and the option of a larger truck for ₹900 extra. **Would you book it?**
 
-The pack runs in a browser without an account or API key. It includes **11 cases in 11 languages**.
+An experienced dispatcher asks how many cases fit *after wrapping*. A beginner might know how to price the trip and still miss that question. Aazmaa lets you make the decision before you hear the explanation.
 
-## Explore the full app
+| What you discover | Send the van | Book the truck |
+| --- | --- | --- |
+| All six wrapped cases fit | Deliver on time and save ₹900 | Pay for space you never use |
+| Only four fit | Leave two behind and miss the deadline | Pay ₹900 and deliver all six |
 
-- **Talk to a customer.** Ask a follow-up by voice, interrupt a reply and confirm the decision in your own words.
-- **Teach an apprentice.** Explain when your answer should change. Rule lab tests your instruction on four new orders and scores it separately from your decisions.
-- **Try the skill in a different job.** Four skill paths lead to field tests. A radio schedule can test the same reasoning as a delivery van. Return after 24 hours to try the opposite situation.
-- **Run The Wedding Rush.** Cut fabric, price invitations and schedule an oven. Play solo or with up to three friends and share one budget.
-- **Create a case.** Start with a story, document or voice note. Review both outcomes, then share a standalone exercise.
+Guessing the right vehicle without checking capacity earns **Right choice, unverified assumption**. You can compare both outcomes without changing your recorded attempt.
+
+## Try it in three steps
+
+1. **Make the call.** Download the [offline pack](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html) and open the saved file in a browser. In **The last van**, choose **Ask the key question**, decide, then **Change one fact**. Switch languages mid-exercise without losing your place.
+2. **Try another job.** In the [local app](#run-locally), open **Skill paths** and choose **The last van** under **Check capacity**. Solve it and follow the link to community radio. Can three announcements fit a one-minute break? Ask about their running time, explain your choice and mark your confidence.
+3. **Teach the rule.** Open **Rule lab → Try a flawed rule → Reveal four orders**. Decide which orders fit in a van, a radio break, a bakery and a print shop. With Sarvam enabled, compare your decisions with how an apprentice applies your instruction.
+
+The offline file contains the 11 starting cases. The full app adds field tests, workshops, teaching, shared rooms and case creation. All three steps work without a key. Live comparison, coaching and customer calls use Sarvam.
+
+## Can you teach what you know?
+
+After a decision, open **Teach an apprentice**. Tell the apprentice what to do in your own words. “Send the van” works once. “Send the van only if all six wrapped cases fit, otherwise book the truck” works in both situations. Map the actions yourself or let Prism interpret your rule.
+
+**Rule lab** takes the same idea across four jobs. In one run, the learner scored **4/4**. Their instruction, “Always accept the order”, scored **2/4**.
+
+**Revise my rule** keeps the same four orders so you can isolate what the new wording changed. **New orders** tests the rule against fresh quantities. Each order is checked separately. The apprentice sees your instruction and the order details. Your choices and the answer key stay in the browser.
+
+| Talk live | Rule lab |
+| --- | --- |
+| [![Customer transcript and proposed action for the museum delivery](docs/talk-live.png)](docs/talk-live.png) | [![Four orders checked again after revising a rule](docs/rule-lab.jpg)](docs/rule-lab.jpg) |
+| Interrupt, ask a follow-up and confirm what the customer heard. | Compare your decisions with the apprentice’s after a revision. |
+
+[See a Hindi rule tested against both facts](docs/apprentice.png) · [View a field test and coaching response](docs/field-test.png) · [See the Hindi mobile interface](docs/hindi-mobile.png)
+
+## Where the skill travels
+
+In **The silent teammate**, a colleague was interrupted twice. They might want five minutes to finish speaking, or they might prefer an anonymous note. Later, a gallery asks how to credit an artist. Both decisions hinge on whose permission you need.
+
+| Skill path | Practice settings | Field test |
+| --- | --- | --- |
+| Check capacity | Delivery, retail, photography | Fit announcements into a radio break |
+| Find the cause | Teaching, public speaking, hospitality | Help a singer who misses an entrance |
+| Ask for permission | Leadership, family, journalism | Decide how to credit an artist |
+| Negotiate constraints | Job offers, design | Meet a theatre costume deadline |
+
+**My journey** records decisions, explanations and rules on this device. The workshop filter brings back cases that need review. A confident mistake can send you to another job to practise the same skill before you retry.
+
+**Guided and unaided attempts are tracked separately.** Local word matching, hints and revealing field-test actions count as guidance. A guided success can move you forward in local mode. To earn recall credit, solve both versions of a field test unaided at least 24 hours apart. The [practice guide](docs/guide.md#skill-paths-and-field-tests) explains the printable report.
+
+## Build a case or run a shared simulation
+
+**Creator studio** turns a story, a short voice note or a one-page order into a draft. Check the transcript or extracted text, the question a learner should ask and two facts that would lead to different actions. Review both outcomes before saving. Share a playable HTML exercise or editable JSON. Both include the answer key. [Try the sample order](docs/guide.md#turn-an-order-or-a-voice-note-into-a-case).
+
+**The Wedding Rush** connects three businesses to one family budget. A tailor can cut two perfect bag panels and leave the printer with two unusable scraps. The next decision changes the family’s bill.
+
+| Workshop | Your decision |
+| --- | --- |
+| Katra · Tailoring | Position the cuts to preserve one continuous strip of gold trim. |
+| Sauda · Pricing | Choose who supplies the envelopes and quote a price that covers costs. |
+| Do Taraf · Scheduling | Fit 120 cupcakes into one oven schedule and negotiate pickup times. |
+
+[Play solo or with up to three friends](docs/guide.md#the-wedding-rush). Rewind a solo choice, or have the organiser reopen a shared order and approve revised terms.
+
+## How Aazmaa uses Sarvam
+
+| Integration | Role in the experience |
+| --- | --- |
+| Saaras v4 | Transcribes speech and detects when you interrupt the customer. |
+| Bulbul v4 Flash | Streams customer replies and reads feedback aloud in the selected language. |
+| Voice Agents · Samvaad | Runs an optional managed web call with the current case brief. |
+| Sarvam 105B Conversations | Asks creators for missing details, drafts cases and interprets learner questions. |
+| Sarvam Translate | Translates selected lines. Aazmaa checks that numeric values survive before playback. |
+| Document AI | Extracts text from a one-page PDF or image for the creator to verify. |
+| Dictate | Shows cleaned voice-note text beside the raw transcript for correction. |
+| Prism | Matches a reply to a supported action and applies a learner’s rule to each situation. |
+| Token Factory · Gemma 4 | Challenges the learner’s explanation with a follow-up question after the decision. |
+
+The built-in customer uses **Simran** or **Shubh**. Samvaad is an optional third choice. See [voice setup](docs/development.md#voice-setup-and-verification) and [verification commands for all nine integrations](docs/development.md#nine-sarvam-integrations).
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["React 19 + Vite"] -->|HTTP and WebSocket| B["Node.js server"]
+  A --> C["Local attempts and cases"]
+  A --> D["Shared decision rules"]
+  B --> D
+  B --> E["In-memory multiplayer rooms"]
+  B -->|Server credentials| F["Sarvam services"]
+  A -->|Managed web call| F
+```
+
+The browser and server share the [decision rules](shared). TypeScript and Zod define case data and validate drafts. In a decision case, the creator sets the outcomes. In a workshop, code checks material, cost or time constraints. A coach can question the reasoning without changing the score.
 
 ## Run locally
 
-Use Node.js 22.13 or later from the project directory.
+Use Node.js 22.13 or later. From the project directory, run
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [localhost on port 5173](http://127.0.0.1:5173). Local practice works without keys. For live voice, drafting and coaching, follow the [Sarvam setup guide](docs/development.md#run-locally). Live requests can use API credits.
+Open [Aazmaa on port 5173](http://127.0.0.1:5173). For live features, copy [.env.example](.env.example) to `.env`, set `SARVAM_API_KEY` on the server and restart. Use localhost or HTTPS for microphone access. Live requests can consume API credits.
 
-## How Aazmaa uses Sarvam
+<details>
+<summary>Run the automated checks</summary>
 
-Saaras, Bulbul and Samvaad power voice practice. Translate supports multilingual playback. Document AI, Dictate and Sarvam 105B help turn stories into cases. Prism interprets decisions and rules, and Gemma 4 on Token Factory challenges the learner’s reasoning. **The case and its rules determine the score.**
+```sh
+npm run check
+npx playwright install chromium
+npm run test:browser
+```
 
-[Practice guide](docs/guide.md) · [Architecture and tests](docs/development.md) · [Nine Sarvam integrations](docs/development.md#nine-sarvam-integrations) · [Design brief](docs/design.md)
+The checks cover lint, TypeScript, translations, the offline pack, scoring, the production build and browser journeys. Tests simulate Sarvam responses. Live service checks are opt-in.
 
-[Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon#tracks) · Track 04 · Learn a New Skill
+</details>
+
+## Current scope
+
+The built-in scenarios are fictional. The interface supports English, Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia. The translations still need fluent-speaker review. Learner history stays in the browser. Rooms expire after eight idle hours or a server restart. The scores describe performance on these exercises.
+
+[Practice guide](docs/guide.md) · [Developer guide](docs/development.md) · [Original design brief](docs/design.md) · [Sarvam Year-End Hackathon · Track 04](https://www.sarvam.ai/year-end-hackathon#tracks)

@@ -49,7 +49,7 @@ type Attempt = {
   confidence?: string
   hints?: boolean
 }
-export function studyPlan(history: Attempt[], now = Date.now()) {
+export function studyPlan(history: Attempt[], now = Date.now(), { guided = false } = {}) {
   const records = history.filter((a) => a.practice).sort((a, b) => b.id - a.id)
   return paths.map((path) => {
     const rounds = records.filter((r) => r.practice === path.test && r.fieldTest)
@@ -58,15 +58,19 @@ export function studyPlan(history: Attempt[], now = Date.now()) {
     const cases = path.cases.map((id) => {
       const runs = records.filter((a) => a.practice === id)
       const solved = runs.some((r) => r.independent)
+      // Local matching can advance a learner without certifying independent work.
+      const guidedPass = guided && !!runs[0]?.ok && !runs[0].independent
       return {
         item: catalogue.find((c) => c.id === id)!,
         solved,
-        retry: !!runs.length && !runs[0].independent,
+        guidedPass,
+        retry: !!runs.length && !runs[0].independent && !guidedPass,
       }
     })
-    const ready = cases.some((c) => c.solved)
+    const ready = cases.some((c) => c.solved || c.guidedPass)
     const due = latest?.independent ? latest.id + 86400000 : 0
-    const recommendation = cases.find((c) => c.retry) ?? cases.find((c) => !c.solved) ?? cases[0]
+    const recommendation =
+      cases.find((c) => c.retry) ?? cases.find((c) => !c.solved && !c.guidedPass) ?? cases[0]
     // After a confident miss, practise the same skill in another setting once.
     const rebuild =
       latest?.confidence === 'Sure' &&
@@ -92,7 +96,7 @@ export function studyPlan(history: Attempt[], now = Date.now()) {
       recall,
       recommendation,
       rebuild,
-      dueNow: !!latest && due <= now,
+      dueNow: !!latest && (latest.independent ? due <= now : !guided || !latest.ok),
     }
   })
 }

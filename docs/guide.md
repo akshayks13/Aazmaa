@@ -59,7 +59,9 @@ Rule lab keeps the last 20 score summaries in the current browser. It saves neit
 
 ## Skill paths and field tests
 
-Open **Skill paths** and select **Check capacity**. In the delivery exercise, check whether the wrapped items fit. After an unaided solve, follow **Field test in community radio**. The broadcast has a different constraint. Find the missing fact and explain your choice before you commit.
+Open **Skill paths** and choose **The last van** under **Check capacity**. Ask whether all six wrapped cases fit. After a successful local attempt or an unaided live solve, follow **Field test in community radio**. The broadcast has a different constraint. Find the missing fact and explain your choice before you commit.
+
+In local mode, select **Reveal actions · Guided** and choose a plan. A successful guided field test moves the recommendation to another path. Guided attempts stay in your history and do not earn unaided or recall credit. You can also open any field test directly from its path.
 
 | Skill | Starting situations | New setting |
 | --- | --- | --- |
