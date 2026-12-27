@@ -31,6 +31,9 @@ export function Progress() {
       <a className="btn light" href="#paths">
         {ui('Skill paths and reviews')} <ArrowRight />
       </a>
+      <a className="btn light" href="#lab">
+        {ui('Rule lab')} · {ui('Practice history')} <ArrowRight />
+      </a>
       {lessons.length > 0 && (
         <div className="panel teachingLog">
           <h3>{ui('Rules you taught')}</h3>

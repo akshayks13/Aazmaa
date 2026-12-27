@@ -1,0 +1,230 @@
+.pressure {
+  max-width: 1080px;
+  margin: auto;
+  overflow-wrap: anywhere;
+  scroll-margin: 85px;
+}
+.labIntro,
+.labGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.labIntro .panel,
+.labGrid .panel {
+  margin: 0;
+  min-width: 0;
+}
+.labBrief,
+.labScore {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 28px;
+  border-radius: 22px;
+}
+.labBrief h2 {
+  margin: 20px 0 10px;
+}
+.labBrief p,
+.labScore p {
+  color: #fae7dc;
+}
+.labBrief .line span,
+.labOptions b {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--gold);
+  background: #ffffff12;
+}
+.labOptions div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+.labOptions b {
+  height: 28px;
+  width: 28px;
+  font-size: 13px;
+}
+.pressure .ruleEditor .actions {
+  margin-top: 20px;
+}
+.labScore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 17px;
+  padding: 20px 26px;
+}
+.labScore > div:first-child {
+  flex: 1 1 285px;
+}
+.labScore .eyebrow,
+.labScore small {
+  color: var(--gold);
+}
+.labScore p {
+  font-size: 18px;
+  margin-top: 6px;
+}
+.labScore b {
+  display: block;
+  font: 500 34px/1.25 var(--serif);
+}
+.labGrid .panel {
+  padding: 18px 22px;
+}
+.labGrid h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 25px;
+}
+.labGrid h3 svg {
+  color: var(--accent);
+}
+.labMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 14px 0;
+  gap: 8px;
+}
+.labMetrics div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.labMetrics b {
+  display: block;
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.labMetrics span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.labPick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.labPick button {
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  padding: 11px 6px;
+  font-size: 14px;
+}
+.labPick button[aria-pressed='true'] {
+  background: #205842;
+  color: white;
+  border-color: #205842;
+}
+.labPick button:hover {
+  border-color: #205842;
+}
+.labBar {
+  display: flex;
+  height: 8px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #f0e7dc;
+  margin-bottom: 10px;
+}
+.labBar i:first-child {
+  background: #b77b34;
+  border-right: 2px solid var(--paper);
+}
+.labBar i:last-child {
+  background: #387d69;
+}
+.labResult > div:not(.labBar) {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 5px;
+  font-size: 14px;
+}
+.labResult span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 640;
+}
+.labResult .fit {
+  color: #205842;
+}
+.labResult .miss {
+  color: #a23c1b;
+}
+.labTip,
+.pressure [role='alert'] {
+  color: #513224;
+  background: #f5ead9;
+  border-radius: 14px;
+  margin: 12px 0;
+  padding: 14px 20px;
+}
+.labActions,
+.labHistory {
+  margin-top: 18px;
+}
+.labHistory p {
+  margin: 12px 0;
+}
+.pressure .btn {
+  white-space: normal;
+}
+@media (max-width: 740px) {
+  .labIntro,
+  .labGrid {
+    grid-template-columns: 1fr;
+  }
+  .labScore {
+    gap: 10px 20px;
+  }
+  .labGrid .panel {
+    padding: 14px;
+  }
+  .labMetrics span {
+    display: block;
+  }
+  .labMetrics small {
+    font-size: 12px;
+  }
+  .labGrid h3 {
+    font-size: 22px;
+  }
+  .labPick button {
+    font-size: 13px;
+  }
+}
+.labGrid h3::before {
+  content: '';
+  background: var(--edge) url('/skills.jpg') no-repeat;
+  background-size: 410% auto;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.labGrid h3 svg {
+  display: none;
+}
+.labGrid article:nth-child(1) h3::before {
+  background-position: 94% 33%;
+}
+.labGrid article:nth-child(2) h3::before {
+  background-position: 93% 99%;
+}
+.labGrid article:nth-child(3) h3::before {
+  background: var(--edge) url('/workshop-3.webp') center / cover;
+}
+.labGrid article:nth-child(4) h3::before {
+  background-position: 50% 99%;
+}

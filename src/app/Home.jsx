@@ -89,6 +89,10 @@ export function Home() {
           <GitFork />
           {ui('Teach an apprentice')}
         </a>
+        <a href="#lab">
+          <Layers />
+          {ui('Rule lab')}
+        </a>
         <a href="#paths" className="pathLink">
           <Route />
           {ui('Skill paths')}

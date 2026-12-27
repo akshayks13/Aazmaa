@@ -278,6 +278,11 @@ export function Teach({ id, attemptId }) {
             >
               {ui('Revise my rule')}
             </button>
+            {challenge?.id === 'radio' && (
+              <a className="btn light" href="#lab">
+                {ui('One rule, four jobs')} <ArrowRight />
+              </a>
+            )}
             {challenge && report.matched === 2 ? (
               <a className="btn primary" href={'#practice/' + challenge.id}>
                 {ui('Field test in')} {ui(challenge.field.toLowerCase())} <ArrowRight />

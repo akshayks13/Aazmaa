@@ -4,7 +4,7 @@
 
 [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon#tracks) · Track 04 · Learn a New Skill
 
-[Download the offline practice pack](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html) · [Watch the original demo](https://youtu.be/ZVH2C4Z4hbI) · 26 December 2026
+[Download the offline practice pack](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html) · [Watch the original demo](https://youtu.be/ZVH2C4Z4hbI) · 27 December 2026
 
 Aazmaa turns a practitioner’s story into a challenge you can play in your own language. You get the information they had, make the call yourself, then hear what they noticed. Rewind one decision and see what changes.
 
@@ -17,6 +17,18 @@ Aazmaa turns a practitioner’s story into a challenge you can play in your own 
 The creator studio supports workplace and everyday experiences. A contributor can speak in Kannada, check the learner’s choices and explain what happened. A learner can ask in Hindi and hear the answer in Hindi. General cases use two author-approved outcomes. The three hands-on workshops also calculate material, pricing and scheduling constraints.
 
 *Aazmaa* comes from [आज़माना](https://www.rekhtadictionary.com/meaning-of-aazmaanaa?lang=hi), to try or put something to the test.
+
+## Can you get four decisions right and teach two wrong?
+
+Open **Rule lab** in the full app. Choose **Try a flawed rule**, then **Reveal four orders**. Decide whether a delivery van, a radio station, a bakery and a print shop can each take another order. One order fits exactly. Another misses by one unit.
+
+**Compare with my apprentice** sends Sarvam Prism four separate requests. Each contains your instruction, one job's quantities and two possible actions in randomized order. Your choices and the answer key stay on your device. The app scores both sets of decisions using the remaining capacity. A low-confidence reading appears as unclear.
+
+In this recorded run, the learner got all four right. “Always accept the order” got two. **Revise my rule** keeps the same quantities and choices. Try “Accept the order if the new order is less than or equal to available capacity. Otherwise request more capacity.” Then try **New orders** or take the community radio field test.
+
+![After revision, the same four orders show a match in all four jobs, including an exact fit in the van and a one-tray shortfall at the bakery.](docs/rule-lab.jpg)
+
+Rule lab keeps the last 20 score summaries in the current browser. It saves neither the rule text nor the audio in those summaries. Without Prism you can still check your decisions locally. The offline HTML pack is a smaller set of exercises.
 
 ## Talk to the customer
 

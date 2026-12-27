@@ -1,6 +1,6 @@
 import { useMessages } from '../i18n/locale'
 import { StudyPlan } from '../features/journey/StudyPlan'
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { lazy, Suspense, useState, useEffect, useRef, useCallback } from 'react'
 import { Compass, BookOpen, Layers, Globe2, ChevronDown, Check, CircleHelp } from 'lucide-react'
 import { AppCtx, langNames } from './context'
 import { api } from '../lib/api'
@@ -14,6 +14,7 @@ import { Practice } from '../features/practice/Practice'
 import { Lobby } from '../features/rooms/Lobby'
 import { Room } from '../features/rooms/Room'
 import { Teach } from '../features/teach/Teach'
+const Pressure = lazy(() => import('../features/teach/Pressure'))
 import { Home, Help } from './Home'
 export function App() {
   const [lang, setLang] = useLocal('lang', 'en'),
@@ -124,6 +125,10 @@ export function App() {
           <Progress />
         ) : route === 'studio' ? (
           <Studio tailoring={id === 'tailoring'} />
+        ) : route === 'lab' ? (
+          <Suspense fallback={<p role="status">{ui('Thinking…')}</p>}>
+            <Pressure />
+          </Suspense>
         ) : route === 'teach' ? (
           <Teach id={id} attemptId={variant} />
         ) : route === 'practice' ? (

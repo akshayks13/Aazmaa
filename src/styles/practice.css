@@ -206,3 +206,9 @@ nav.paths a svg {
   font-size: 15px;
   margin: 9px 0;
 }
+.caseArt {
+  margin: -24px -24px 7px;
+  background: var(--wash) url('/skills.jpg') no-repeat;
+  background-size: 304% auto;
+  aspect-ratio: 2;
+}

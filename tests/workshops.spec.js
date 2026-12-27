@@ -876,3 +876,74 @@ test('managed SDK passes only the approved brief and leaves scoring to the learn
     .poll(() => page.evaluate(() => window.demoStream.getTracks()[0].readyState))
     .toBe('ended')
 })
+
+test('lab keeps the orders for revisions, separates the two scores and preserves privacy', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  const seen = []
+  await page.route('**/api/ai/apprentice', (r) => {
+    const data = r.request().postDataJSON()
+    seen.push(data)
+    const nums = data.fact.match(/\d+/g).map(Number)
+    const action =
+      data.rule.startsWith('Always') || nums[2] >= nums[3]
+        ? 'Accept the order'
+        : 'Request more capacity'
+    return r.fulfill({ json: { choice: data.actions.indexOf(action) } })
+  })
+  await page.goto('/#lab')
+  const click = (name) => page.getByRole('button', { name, exact: true }).click()
+  await click('Try a flawed rule')
+  await click('Reveal four orders')
+  await expect(page.locator('.labResult')).toHaveCount(0)
+  const cards = page.locator('.labGrid article')
+  for (let i = 0; i < 4; i++) {
+    const d = (await cards.nth(i).locator('.labMetrics b').allTextContents()).map((n) => parseInt(n))
+    await cards
+      .nth(i)
+      .locator('.labPick button')
+      .nth(Number(d[1] + d[2] > d[0]))
+      .click()
+  }
+  await click('Compare with my apprentice')
+  await expect(page.locator('.labScore b')).toHaveText(['4 / 4', '2 / 4'])
+  await expect(page.getByText(/Exact fit/)).toHaveCount(1)
+  await click('Revise my rule')
+  await page.getByLabel('Your rule').fill('private revision')
+  await click('Retry these jobs')
+  await click('Compare with my apprentice')
+  await expect(page.locator('.labScore b')).toHaveText(['4 / 4', '4 / 4'])
+  expect(
+    seen
+      .slice(4)
+      .map((s) => s.fact)
+      .sort(),
+  ).toEqual(
+    seen
+      .slice(0, 4)
+      .map((s) => s.fact)
+      .sort(),
+  )
+  expect(await page.evaluate(() => localStorage.getItem('az:pressure'))).not.toContain(
+    'private revision',
+  )
+  await click('New orders')
+  await click('Reveal four orders')
+  await expect(page.getByRole('button', { name: 'Compare with my apprentice' })).toBeDisabled()
+})
+test('lab can finish locally when Prism is unavailable, without scoring an apprentice', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#lab')
+  await page.getByRole('button', { name: 'Try a flawed rule' }).click()
+  await page.getByRole('button', { name: 'Reveal four orders' }).click()
+  for (const b of await page.getByRole('button', { name: 'Accept the order' }).all()) await b.click()
+  await page.getByRole('button', { name: 'Compare with my apprentice' }).click()
+  await expect(page.getByRole('alert')).toBeVisible()
+  await page.getByRole('button', { name: 'Check my decisions' }).click()
+  await expect(page.locator('.labScore b')).toHaveText(['2 / 4'])
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+})

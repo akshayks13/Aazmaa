@@ -53,6 +53,16 @@ export function PracticeGrid({ filter }) {
             className={'card practiceCard theme' + (i % 3)}
             href={'#practice/' + item.id}
           >
+            {i < catalogue.length && (
+              <div
+                className="caseArt"
+                aria-hidden="true"
+                style={{
+                  backgroundPosition:
+                    [0.5, 50, 99.5][i % 3] + '% ' + [2.8, 32.8, 62, 92.4][Math.floor(i / 3)] + '%',
+                }}
+              />
+            )}
             <div className="eyebrow">
               <Icon />
               {ui(item.field)}
