@@ -5,7 +5,11 @@ export function agentSettings(env = process.env) {
     SARVAM_WORKSPACE_ID: workspace_id = '',
     SARVAM_AGENT_ID: app_id = '',
   } = env
-  if (!env.SARVAM_API_KEY || ![org_id, workspace_id, app_id].every((v) => idPattern.test(v)))
+  if (
+    !env.SARVAM_API_KEY?.trim() ||
+    !env.SARVAM_AGENT_API_KEY?.trim() ||
+    ![org_id, workspace_id, app_id].every((v) => idPattern.test(v))
+  )
     return null
   return { org_id, workspace_id, app_id }
 }
@@ -21,7 +25,7 @@ export async function signAgent(path: string) {
   const reply = await fetch(
     'https://apps.sarvam.ai/api/app-runtime/' + resource + '?interaction_type=call',
     {
-      headers: { 'X-API-Key': process.env.SARVAM_API_KEY! },
+      headers: { 'X-API-Key': process.env.SARVAM_AGENT_API_KEY!.trim() },
       redirect: 'error',
       signal: AbortSignal.timeout(9000),
     },

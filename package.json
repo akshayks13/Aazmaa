@@ -17,6 +17,7 @@
     "build:sampler": "node --import tsx scripts/build-sampler.mjs",
     "check:studio": "node --import tsx --env-file-if-exists=.env scripts/check-studio.mjs",
     "check:decisions": "node --import tsx --env-file-if-exists=.env scripts/check-decisions.mjs",
+    "check:customer": "node scripts/check-customer.mjs",
     "check:voice": "node --import tsx --env-file-if-exists=.env scripts/check-voice.mjs",
     "check:ui": "node --import tsx scripts/translate-ui.mjs --check && node --import tsx scripts/build-sampler.mjs --check"
   },

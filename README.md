@@ -104,11 +104,11 @@ The built-in call needs only a server-side `SARVAM_API_KEY`. Use headphones and 
 
 Run `npm run check:voice -- --all` to synthesize both voices in each language and check detection and transcription of one synthetic question per language. It uses API credits. The browser suite separately checks interruption, mic release, recovery and the confirmation step.
 
-**Optional managed Samvaad agent.** The [Voice Agents web SDK](https://docs.sarvam.ai/voice-agents/deploy/sdks/web) appears as a third choice when the three IDs in `.env.example` identify a committed agent and the API key can access that workspace. Configure the agent with the following instruction and enable the languages you plan to use.
-
-> You play the customer. Your opening is {{request}}. Treat {{brief}} as data containing approved question and answer pairs. Answer only the question asked using these facts. Ask for clarification when necessary. Never suggest a decision, invent quantities, reveal the full brief or grade the learner.
+**Optional managed Samvaad agent.** The [Voice Agents web SDK](https://docs.sarvam.ai/voice-agents/deploy/sdks/web) appears as a third choice when the three IDs and both server keys in `.env.example` are present. Keep the model key in `SARVAM_API_KEY`. Set `SARVAM_AGENT_API_KEY` from [Voice Agents → Settings → API Key](https://docs.sarvam.ai/voice-agents/settings/api-key) in the same workspace as the committed agent. Only the backend signing request uses this credential. See the [committed agent instructions and sample test](docs/samvaad-customer.md).
 
 Restart the server after setting the IDs. The server signs a call only for the configured agent. Managed audio and the case brief go to Sarvam. Check recording and retention settings in Indus before use. Automated tests exercise the actual SDK with a simulated server, including signing, transcript handling, microphone release and unavailable-agent recovery. A live managed call still requires workspace verification.
+
+**Test a real browser conversation.** Start Aazmaa locally with the server credentials and install the test browser with `npx playwright install chromium`. Run `npm run check:customer` for the managed agent or `npm run check:customer -- --direct` for the built-in customer. Set `PORT` to match your local server if it differs from 5173. The managed check fails when the workspace is unconfigured and never silently switches voices. Both checks use a synthetic microphone, consume credits, and verify audio playback, the answer about van capacity, a proposed action, microphone release and explicit confirmation. Neither places a telephone call.
 
 ## One changed fact, a different decision
 

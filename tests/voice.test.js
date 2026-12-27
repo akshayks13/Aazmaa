@@ -5,6 +5,7 @@ import { handleApi } from '../server/http/api.ts'
 import { speechFrame } from '../server/services/voice.ts'
 const env = {
   SARVAM_API_KEY: 'fake-test',
+  SARVAM_AGENT_API_KEY: 'test-agent-key',
   SARVAM_ORG_ID: 'demo',
   SARVAM_WORKSPACE_ID: 'one',
   SARVAM_AGENT_ID: 'case',
@@ -13,6 +14,8 @@ const path = '/api/samvaad/orgs/demo/workspaces/one/apps/case/url'
 
 test('SDK settings require all identifiers and never include the subscription key', () => {
   assert.equal(agentSettings({ ...env, SARVAM_AGENT_ID: '' }), null)
+  assert.equal(agentSettings({ ...env, SARVAM_AGENT_API_KEY: ' ' }), null)
+  assert.equal(agentSettings({ ...env, SARVAM_API_KEY: '' }), null)
   assert.equal(agentSettings({ ...env, SARVAM_ORG_ID: '../demo' }), null)
   assert.deepEqual(agentSettings(env), { org_id: 'demo', workspace_id: 'one', app_id: 'case' })
 })
@@ -29,7 +32,7 @@ test('managed calls sign only the configured agent, require the app header and f
       url,
       'https://apps.sarvam.ai/api/app-runtime/orgs/demo/workspaces/one/apps/case/url?interaction_type=call',
     )
-    assert.equal(options.headers['X-API-Key'], env.SARVAM_API_KEY)
+    assert.equal(options.headers['X-API-Key'], env.SARVAM_AGENT_API_KEY)
     return Response.json({ ...session, other: 'private' })
   })
   const res = {
@@ -59,4 +62,16 @@ test('Saaras receives the original PCM bytes in the required envelope', () => {
   const { audio } = JSON.parse(speechFrame(bytes))
   assert.equal(audio.sample_rate, '16000')
   assert.deepEqual(Buffer.from(audio.data, 'base64'), bytes)
+})
+
+test('a rejected agent key never echoes provider details or credentials', async (t) => {
+  const old = process.env
+  process.env = { ...old, ...env }
+  t.after(() => {
+    process.env = old
+  })
+  t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ message: env.SARVAM_AGENT_API_KEY }, { status: 401 }),
+  )
+  await assert.rejects(signAgent(path), { message: 'Voice unavailable.' })
 })
