@@ -20,7 +20,7 @@ The creator studio supports workplace and everyday experiences. A contributor ca
 
 ## Talk to the customer
 
-Open **Live customer practice** with a configured server and press **Talk live**. Choose Simran or Shubh. Ask “How many will fit after wrapping?” You can interrupt, ask for the order again, or propose a plan aloud. Check the transcript and confirm the proposed action. The learner decides when to commit. An uncertain match stays open for revision.
+Open **Live customer practice** with a configured server. Choose Simran or Shubh for the built-in customer, or Samvaad for the managed agent. Press **Talk live** and ask “How many will fit after wrapping?” You can interrupt, ask for the order again, or propose a plan aloud. Check the transcript and confirm the proposed action. If the app hears only part of a question, repeat it or edit the text before continuing.
 
 ![A live call using synthetic microphone input. Four wrapped cases fit, and the learner checks a proposal to book a larger truck.](docs/talk-live.png)
 
@@ -83,10 +83,11 @@ In **Creator studio → Any experience → Start from a document or voice note**
 
 The server accepts one PDF page, a JPEG or PNG, or a supported audio clip up to 30 seconds. Files are limited to 3 MB. Selecting a file does not upload it. The read or transcribe button sends it to Sarvam. Use redacted material with permission. The app does not save original files or raw transcripts with the case. Text you approve for case fields can be included in exports. Service processing and retention apply.
 
-## Eight Sarvam integrations
+## Nine Sarvam integrations
 
 | Service | Working feature | Verification command |
 | --- | --- | --- |
+| [Voice Agents (Samvaad)](https://docs.sarvam.ai/voice-agents/deploy/sdks/web) | Run a managed customer conversation using the current case brief | `npm run check:customer` |
 | Saaras v4 | Stream microphone input, detect interruptions and transcribe speech | `npm run check:voice` |
 | Bulbul v4 Flash | Stream the customer’s voice and read feedback aloud | `npm run check:voice -- --all` |
 | Sarvam Translate v1 | Translate and verify numeric digits before playback | `npm run check:languages` |
@@ -106,9 +107,9 @@ Run `npm run check:voice -- --all` to synthesize both voices in each language an
 
 **Optional managed Samvaad agent.** The [Voice Agents web SDK](https://docs.sarvam.ai/voice-agents/deploy/sdks/web) appears as a third choice when the three IDs and both server keys in `.env.example` are present. Keep the model key in `SARVAM_API_KEY`. Set `SARVAM_AGENT_API_KEY` from [Voice Agents → Settings → API Key](https://docs.sarvam.ai/voice-agents/settings/api-key) in the same workspace as the committed agent. Only the backend signing request uses this credential. See the [committed agent instructions and sample test](docs/samvaad-customer.md).
 
-Restart the server after setting the IDs. The server signs a call only for the configured agent. Managed audio and the case brief go to Sarvam. Check recording and retention settings in Indus before use. Automated tests exercise the actual SDK with a simulated server, including signing, transcript handling, microphone release and unavailable-agent recovery. A live managed call still requires workspace verification.
+Restart the server after setting the IDs. The server signs a call only for the configured agent. Managed audio and the case brief go to Sarvam. Check recording and retention settings in Indus before use. Automated tests exercise the actual SDK with a simulated server, including signing, transcript handling, microphone release and unavailable-agent recovery. To verify a live call in your own workspace, run the browser conversation check below.
 
-**Test a real browser conversation.** Start Aazmaa locally with the server credentials and install the test browser with `npx playwright install chromium`. Run `npm run check:customer` for the managed agent or `npm run check:customer -- --direct` for the built-in customer. Set `PORT` to match your local server if it differs from 5173. The managed check fails when the workspace is unconfigured and never silently switches voices. Both checks use a synthetic microphone, consume credits, and verify audio playback, the answer about van capacity, a proposed action, microphone release and explicit confirmation. Neither places a telephone call.
+**Test a real browser conversation.** Start Aazmaa locally with the server credentials and install the test browser with `npx playwright install chromium`. Run `npm run check:customer` for the managed agent or `npm run check:customer -- --direct` for the built-in customer. Add `--malayalam` after the npm argument separator to run the same exercise in Malayalam, for example `npm run check:customer -- --malayalam`. Set `PORT` to match your local server if it differs from 5173. The managed check fails when the workspace is unconfigured and never silently switches voices. Both checks use a synthetic microphone, consume credits, and verify audio playback, the answer about van capacity, a proposed action, microphone release and explicit confirmation. Neither places a telephone call.
 
 ## One changed fact, a different decision
 

@@ -746,7 +746,12 @@ test('managed SDK passes only the approved brief and leaves scoring to the learn
   await page.route('**/api/samvaad/**', (r) =>
     r.fulfill({ json: { url: 'wss://agent.invalid/call', reference_id: 'demo' } }),
   )
-  await page.route('**/api/ai/match', (r) => r.fulfill({ json: { matches: true } }))
+  const questions = []
+  await page.route('**/api/ai/match', (r) => {
+    const { text } = r.request().postDataJSON()
+    questions.push(text)
+    return r.fulfill({ json: { matches: text.endsWith('fit?') } })
+  })
   await page.route('**/api/ai/decision', (r) => r.fulfill({ json: { choice: 1 } }))
   await page.addInitScript(() => {
     Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
@@ -764,23 +769,46 @@ test('managed SDK passes only the approved brief and leaves scoring to the learn
       const msg = JSON.parse(raw)
       if (msg.type === 'client.action.interaction_start') {
         start = msg
-        w.send(JSON.stringify({ type: 'server.action.interaction_connected', interaction_id: 'demo' }))
       }
     })
   })
   await page.goto('/#practice/delivery')
   await page.getByLabel('Customer voice').selectOption('samvaad')
   await page.getByRole('button', { name: 'Talk live' }).click()
+  await expect.poll(() => !!start).toBe(true)
+  await expect(page.getByText('Connecting…', { exact: true })).toBeVisible()
+  socket.send(JSON.stringify({ type: 'server.action.interaction_connected', interaction_id: 'demo' }))
   await expect(page.getByText('Listening', { exact: true })).toBeVisible()
+  // Real greetings can end in silence without a completed frame.
+  socket.send(
+    JSON.stringify({
+      type: 'server.media.audio_chunk',
+      status: 'pending',
+      sample_rate: 16000,
+      audio_base64: Buffer.alloc(38400, 25).toString('base64'),
+    }),
+  )
+  await expect(page.getByText('Speaking', { exact: true })).toBeVisible()
+  const playing = Date.now()
+  await expect(page.getByText('Listening', { exact: true })).toBeVisible()
+  expect(Date.now() - playing).toBeGreaterThan(1200)
   const brief = JSON.parse(start.agent_variables.brief)
   expect(Object.keys(brief[0]).sort()).toEqual(['answer', 'question'])
   expect(start.initial_bot_message).toContain('A museum')
   const speak = (role, content) =>
     socket.send(JSON.stringify({ type: 'server.event.transcription', role, content }))
+  speak('user', 'After wrapping.')
+  await expect(
+    page.getByText('I need a more specific question. Could you ask that another way?'),
+  ).toBeVisible()
+  await expect(page.getByLabel('Ask a question')).toHaveValue('After wrapping.')
+  speak('user', 'Do all the wrapped')
   speak('user', 'Do all the wrapped cases fit?')
-  await expect(page.locator('.bubble.mine')).toHaveText('Do all the wrapped cases fit?')
   speak('bot', brief[0].answer)
-  await expect(page.locator('.voiceLines')).toContainText(brief[0].answer)
+  await expect(page.locator('.bubble.mine')).toHaveText('Do all the wrapped cases fit?')
+  expect(questions).toEqual(['After wrapping.', 'Do all the wrapped cases fit?'])
+  await expect(page.locator('.voiceLines p').filter({ hasText: 'You ·' })).toHaveCount(2)
+  await expect(page.locator('.voiceLines p').last()).toContainText(brief[0].answer)
   speak('user', 'Book a larger truck.')
   await expect(page.getByText('Confirm response')).toBeVisible()
   await expect(page.locator('.choiceOutcome')).toHaveCount(0)

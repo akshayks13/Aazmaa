@@ -17,13 +17,35 @@ const languages = {
 export function managedConversation({ ids, lang, opening, brief, onText, onTurn, onState, onError }) {
   let agent,
     timer,
+    connectedTimeout,
+    quiet,
+    pendingSpeech,
+    latestText,
+    ready = false,
+    speaking = false,
     closed = false,
     muted = false,
     turn = Promise.resolve()
   const controller = new AbortController()
+  function settleSpeech() {
+    if (pendingSpeech === undefined) return
+    clearTimeout(pendingSpeech)
+    pendingSpeech = undefined
+    const text = latestText
+    turn = turn
+      .then(async () => {
+        if (closed || muted) return
+        const reply = await onTurn(text, controller.signal)
+        if (!closed && !muted) reply.apply?.()
+      })
+      .catch(fail)
+  }
   function stop() {
     closed = true
     clearTimeout(timer)
+    clearTimeout(pendingSpeech)
+    clearTimeout(connectedTimeout)
+    clearTimeout(quiet)
     controller.abort()
     agent?.stop().catch(() => {})
   }
@@ -37,11 +59,40 @@ export function managedConversation({ ids, lang, opening, brief, onText, onTurn,
       const { ConversationAgent, InteractionType, BrowserAudioInterface } =
         await import('@sarvam/voice-agents-sdk/browser')
       if (closed) return
+      // The SDK reports levels when it queues audio. A burst of chunks may
+      // play for seconds after arrival, even without a "completed" event.
+      function listen() {
+        speaking = false
+        clearTimeout(quiet)
+        if (!closed && !muted && ready) onState('Listening')
+      }
+      class CustomerAudio extends BrowserAudioInterface {
+        queuedUntil = 0
+        output(bytes, sampleRate = 16000) {
+          // Mono PCM16 contains two bytes per sample.
+          this.queuedUntil =
+            Math.max(performance.now(), this.queuedUntil) + (bytes.byteLength * 1000) / (2 * sampleRate)
+          return super.output(bytes, sampleRate)
+        }
+        interrupt() {
+          super.interrupt()
+          this.queuedUntil = 0
+          listen()
+        }
+      }
+      const audio = new CustomerAudio()
+      audio.setOutputLevelCallback(({ peak }) => {
+        if (closed || peak < 0.01) return
+        if (!speaking && ready && !muted) onState('Speaking')
+        speaking = true
+        clearTimeout(quiet)
+        quiet = setTimeout(listen, Math.max(0, audio.queuedUntil - performance.now()) + 1000)
+      })
       agent = new ConversationAgent({
         apiKey: '',
         baseUrl: '/api/samvaad/',
         customHeaders: { 'X-Aazmaa-Call': 'start' },
-        audioInterface: new BrowserAudioInterface(),
+        audioInterface: audio,
         config: {
           ...ids,
           interaction_type: InteractionType.CALL,
@@ -57,28 +108,37 @@ export function managedConversation({ ids, lang, opening, brief, onText, onTurn,
         stateCallback: (state) => {
           if (closed) return
           if (state === 'error') return fail()
-          if (!muted && ['listening', 'speaking'].includes(state))
-            onState(state === 'listening' ? 'Listening' : 'Speaking')
+          if (state === 'connected' && !ready) {
+            clearTimeout(connectedTimeout)
+            ready = true
+            onText('customer', opening)
+            onState(speaking ? 'Speaking' : 'Listening')
+          }
+          if (state === 'listening' && !speaking) listen()
         },
         transcriptCallback: async ({ role, content }) => {
           if (closed || !content?.trim()) return
-          onText(role === 'user' ? 'you' : 'customer', content)
-          if (role !== 'user' || muted) return
-          turn = turn
-            .then(async () => {
-              if (closed) return
-              const reply = await onTurn(content.trim().slice(0, 450), controller.signal)
-              if (!closed) reply.apply?.()
-            })
-            .catch(fail)
+          if (role !== 'user') {
+            settleSpeech()
+            if (content.trim() !== opening.trim()) onText('customer', content)
+            return
+          }
+          if (muted) return
+          // The service can revise a partial phrase several times during
+          // one utterance. Match once the customer answers, with a quiet
+          // timeout for turns that have no customer transcript.
+          latestText = content.trim().slice(0, 450)
+          onText('you', latestText, pendingSpeech !== undefined)
+          clearTimeout(pendingSpeech)
+          pendingSpeech = setTimeout(settleSpeech, 1500)
         },
       })
       timer = setTimeout(fail, 180000)
+      // A connecting socket can satisfy SDK waitForConnect before the server
+      // acknowledges the session. Only the connected event enables the mic UI.
+      connectedTimeout = setTimeout(fail, 20000)
       await agent.start()
-      if (closed) return stop()
-      if (!(await agent.waitForConnect(12))) return fail()
-      if (closed) return stop()
-      onState('Listening')
+      if (closed) stop()
     } catch {
       fail()
     }
@@ -89,9 +149,12 @@ export function managedConversation({ ids, lang, opening, brief, onText, onTurn,
     mute(value) {
       if (!agent || closed) return
       muted = value
-      if (value) agent.mute()
-      else agent.unmute()
-      onState(value ? 'Muted' : 'Listening')
+      if (value) {
+        clearTimeout(pendingSpeech)
+        pendingSpeech = undefined
+        agent.mute()
+      } else agent.unmute()
+      onState(value ? 'Muted' : speaking ? 'Speaking' : 'Listening')
     },
   }
 }

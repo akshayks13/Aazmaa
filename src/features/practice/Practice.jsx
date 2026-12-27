@@ -133,7 +133,10 @@ export function Practice({ id }) {
         }
       return {
         line: 'I need a more specific question. Could you ask that another way?',
-        apply: () => type(text),
+        apply: () => {
+          type(text)
+          respond('I need a more specific question. Could you ask that another way?')
+        },
       }
     }
     const { choice } = await api(

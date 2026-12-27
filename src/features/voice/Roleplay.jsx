@@ -54,7 +54,11 @@ export function Roleplay({ opening, onTurn, disabled, brief }) {
         ids: agent,
         brief,
         onState: setStatus,
-        onText: (who, text) => setLines((old) => [...old.slice(-9), { who, text }]),
+        onText: (who, text, revised = false) =>
+          setLines((old) => [
+            ...(revised && old.at(-1)?.who === who ? old.slice(0, -1) : old.slice(-9)),
+            { who, text },
+          ]),
         onTurn: (text, signal) => {
           const last = previous
           previous = text
