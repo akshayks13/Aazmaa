@@ -7,8 +7,9 @@ import { conversation } from './conversation'
 import { useLocal } from '../../hooks/useLocal'
 
 export function Roleplay({ opening, onTurn, disabled, brief }) {
-  const { live, lang, notify, ui, agent, setCalling } = useApp()
+  const { live, lang, ui, agent, setCalling } = useApp()
   const [status, setStatus] = useState('')
+  const [problem, setProblem] = useState('')
   const [lines, setLines] = useState([])
   const [persona, select] = useLocal('voice', 'simran')
   const call = useRef(null)
@@ -41,6 +42,11 @@ export function Roleplay({ opening, onTurn, disabled, brief }) {
   function start() {
     if (call.current) return
     try {
+      if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext) {
+        setProblem('Microphone unavailable. Use HTTPS or localhost, or continue by typing.')
+        return
+      }
+      setProblem('')
       setStatus('Connecting…')
       setLines([])
       setCalling(true)
@@ -66,14 +72,14 @@ export function Roleplay({ opening, onTurn, disabled, brief }) {
         },
         onError: (message) => {
           end()
-          notify(message)
+          setProblem(message)
         },
         localize: async (text) => (ui(text) !== text ? ui(text) : translatedLine(text, lang)),
       })
       call.current.start()
     } catch {
       end()
-      notify('Microphone unavailable. Use HTTPS or localhost, or continue by typing.')
+      setProblem('Microphone unavailable. Use HTTPS or localhost, or continue by typing.')
     }
   }
   const muted = status === 'Muted'
@@ -109,7 +115,10 @@ export function Roleplay({ opening, onTurn, disabled, brief }) {
             <select
               aria-label={ui('Customer voice')}
               value={persona === 'samvaad' && !agent ? 'simran' : persona}
-              onChange={(e) => select(e.target.value)}
+              onChange={(e) => {
+                setProblem('')
+                select(e.target.value)
+              }}
             >
               {agent && <option value="samvaad">Samvaad</option>}
               <option value="simran">{ui('Simran')}</option>
@@ -118,6 +127,7 @@ export function Roleplay({ opening, onTurn, disabled, brief }) {
           </>
         )}
       </div>
+      {problem && <p role="alert">{ui(problem)}</p>}
       {status && (
         <div className="voiceLines" ref={transcript} aria-live="polite">
           {lines.map(({ who, text }, i) => (
@@ -129,9 +139,11 @@ export function Roleplay({ opening, onTurn, disabled, brief }) {
       )}
       <small>
         {ui(
-          status
-            ? 'Speak naturally. Interrupt any time. Confirm decisions on screen.'
-            : 'Live mic and case text go to Sarvam for up to 3 minutes. Use headphones.',
+          status === 'Connecting…'
+            ? 'Allow microphone access to start the conversation.'
+            : status
+              ? 'Speak naturally. Interrupt any time. Confirm decisions on screen.'
+              : 'Live mic and case text go to Sarvam for up to 3 minutes. Use headphones.',
         )}
       </small>
     </aside>

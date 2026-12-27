@@ -164,6 +164,11 @@ nav.paths a svg {
 .voiceCall.connected {
   background: #eaf2ed;
 }
+.voiceCall [role='alert'] {
+  color: #872d18;
+  font-size: 15px;
+  margin: 12px 0 0;
+}
 .voiceCall .line {
   flex-wrap: wrap;
   gap: 8px;

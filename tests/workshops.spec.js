@@ -673,6 +673,64 @@ test('live customer accepts an interruption, waits for confirmation and releases
   await expect(page.locator('.choiceOutcome')).toContainText('Book the larger truck')
 })
 
+test('a stalled microphone prompt times out and releases a late permission grant', async ({ page }) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  await page.clock.install()
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+      value: () =>
+        new Promise((resolve) => {
+          const stream = new AudioContext().createMediaStreamDestination().stream
+          window.demoStream = stream
+          window.grantMic = () => resolve(stream)
+        }),
+    })
+  })
+  await page.goto('/#practice/delivery')
+  const talk = page.getByRole('button', { name: 'Talk live' })
+  await talk.click()
+  await expect(page.locator('.voiceCall')).toContainText('Allow microphone access')
+  await expect.poll(() => page.evaluate(() => !!window.grantMic)).toBe(true)
+  await page.clock.fastForward(21000)
+  await expect(page.locator('.voiceCall [role=alert]')).toContainText('Voice connection timed out.')
+  await expect(talk).toBeEnabled()
+  await page.evaluate(() => window.grantMic())
+  await expect
+    .poll(() => page.evaluate(() => window.demoStream.getTracks()[0].readyState))
+    .toBe('ended')
+})
+
+for (const voice of ['simran', 'samvaad']) {
+  test('blocked microphone leaves a visible retry message for ' + voice, async ({ page }) => {
+    await page.route('**/api/status', (r) =>
+      r.fulfill({
+        json: { live: true, agent: { org_id: 'demo', workspace_id: 'one', app_id: 'case' } },
+      }),
+    )
+    await page.route('**/api/samvaad/**', (r) =>
+      r.fulfill({ json: { url: 'wss://agent.invalid/call', reference_id: 'demo' } }),
+    )
+    await page.routeWebSocket('wss://agent.invalid/**', () => {})
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: async () => {
+          throw new DOMException('Blocked', 'NotAllowedError')
+        },
+      })
+    })
+    await page.goto('/#practice/delivery')
+    await page.getByLabel('Customer voice').selectOption(voice)
+    const talk = page.getByRole('button', { name: 'Talk live' })
+    await talk.click()
+    const error = page.locator('.voiceCall [role=alert]')
+    await expect(error).toContainText('Allow microphone access')
+    await expect(talk).toBeEnabled()
+    await expect(page.getByLabel('Ask a question')).toBeEnabled()
+    await page.getByLabel('Customer voice').selectOption('shubh')
+    await expect(error).toHaveCount(0)
+  })
+}
+
 test('managed voice SDK signs via the local proxy and can recover from an offline agent', async ({
   page,
 }) => {
@@ -691,6 +749,7 @@ test('managed voice SDK signs via the local proxy and can recover from an offlin
   expect(signed.url()).toContain('/api/samvaad/orgs/demo/workspaces/one/apps/case/url')
   expect(signed.headers()['x-aazmaa-call']).toBe('start')
   expect(signed.headers()['x-api-key'] || '').toBe('')
+  await expect(page.locator('.voiceCall [role=alert]')).toContainText('You can reconnect')
   await expect(page.getByRole('button', { name: 'Talk live' })).toBeEnabled()
   await page.getByLabel('Customer voice').selectOption('simran')
 })

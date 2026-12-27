@@ -38,7 +38,7 @@ export function managedConversation({ ids, lang, opening, brief, onText, onTurn,
         const reply = await onTurn(text, controller.signal)
         if (!closed && !muted) reply.apply?.()
       })
-      .catch(fail)
+      .catch(() => fail())
   }
   function stop() {
     closed = true
@@ -49,10 +49,10 @@ export function managedConversation({ ids, lang, opening, brief, onText, onTurn,
     controller.abort()
     agent?.stop().catch(() => {})
   }
-  function fail() {
+  function fail(message = 'The voice session ended. You can reconnect.') {
     if (closed) return
     stop()
-    onError('The voice session ended. You can reconnect.')
+    onError(message)
   }
   async function start() {
     try {
@@ -68,6 +68,20 @@ export function managedConversation({ ids, lang, opening, brief, onText, onTurn,
       }
       class CustomerAudio extends BrowserAudioInterface {
         queuedUntil = 0
+        async start(callback) {
+          if (closed) return
+          try {
+            await super.start(callback)
+          } catch (error) {
+            fail(
+              error.name === 'NotAllowedError'
+                ? 'Allow microphone access to start the conversation.'
+                : 'Microphone unavailable. Use HTTPS or localhost, or continue by typing.',
+            )
+          } finally {
+            if (closed) await super.stop()
+          }
+        }
         output(bytes, sampleRate = 16000) {
           // Mono PCM16 contains two bytes per sample.
           this.queuedUntil =
@@ -133,10 +147,10 @@ export function managedConversation({ ids, lang, opening, brief, onText, onTurn,
           pendingSpeech = setTimeout(settleSpeech, 1500)
         },
       })
-      timer = setTimeout(fail, 180000)
+      timer = setTimeout(() => fail('Three minutes complete. Start another call to continue.'), 180000)
       // A connecting socket can satisfy SDK waitForConnect before the server
       // acknowledges the session. Only the connected event enables the mic UI.
-      connectedTimeout = setTimeout(fail, 20000)
+      connectedTimeout = setTimeout(() => fail('Voice connection timed out.'), 20000)
       await agent.start()
       if (closed) stop()
     } catch {

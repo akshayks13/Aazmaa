@@ -113,7 +113,11 @@ export function conversation({ lang, persona, onState, onText, onTurn, onError, 
   }
   async function start() {
     try {
+      // Permission requests can stay pending indefinitely. A late grant
+      // must release its tracks even if the learner already left the call.
+      timeout = setTimeout(() => fail('Voice connection timed out.'), 20000)
       await context.resume()
+      if (stopped) return
       await context.audioWorklet.addModule('/microphone.js')
       if (stopped) return
       stream = await navigator.mediaDevices.getUserMedia({
@@ -126,6 +130,7 @@ export function conversation({ lang, persona, onState, onText, onTurn, onError, 
       stream.getTracks()[0].onended = () => fail('Microphone disconnected.')
       source = context.createMediaStreamSource(stream)
       mic = new AudioWorkletNode(context, 'microphone')
+      clearTimeout(timeout)
       ws = new WebSocket(
         (location.protocol === 'https:' ? 'wss://' : 'ws://') +
           location.host +
