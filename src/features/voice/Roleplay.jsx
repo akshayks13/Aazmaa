@@ -7,7 +7,7 @@ import { conversation } from './conversation'
 import { useLocal } from '../../hooks/useLocal'
 
 export function Roleplay({ opening, onTurn, disabled, brief }) {
-  const { live, lang, ui, agent, setCalling } = useApp()
+  const { live, lang, ui, agent, setCalling, voiceAvailable } = useApp()
   const [status, setStatus] = useState('')
   const [problem, setProblem] = useState('')
   const [lines, setLines] = useState([])
@@ -39,6 +39,12 @@ export function Roleplay({ opening, onTurn, disabled, brief }) {
     if (transcript.current) transcript.current.scrollTop = transcript.current.scrollHeight
   }, [lines])
   if (!live) return null
+  if (voiceAvailable === false)
+    return (
+      <p role="status">
+        {ui('Live request limit reached. Continue in local practice or try again later.')}
+      </p>
+    )
   function start() {
     if (call.current) return
     try {

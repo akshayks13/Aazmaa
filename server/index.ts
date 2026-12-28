@@ -14,7 +14,16 @@ const vite = prod
       await import('vite')
     ).createServer({ server: { middlewareMode: true, hmr: { server } }, appType: 'spa' })
 async function handler(req: http.IncomingMessage, res: http.ServerResponse) {
-  const path = new URL(req.url ?? '/', 'http://localhost').pathname
+  const requestUrl = URL.parse(req.url ?? '/', 'http://localhost')
+  if (!requestUrl) {
+    res.writeHead(400)
+    return res.end()
+  }
+  const path = requestUrl.pathname
+  if (path === '/healthz') {
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
+    return res.end(JSON.stringify({ ok: true, version: process.env.RENDER_GIT_COMMIT?.slice(0, 12) }))
+  }
   if (path === '/shift-pack.html') {
     try {
       const html = await readFile('docs/Shift.html')
@@ -41,6 +50,8 @@ async function handler(req: http.IncomingMessage, res: http.ServerResponse) {
           '.woff2': 'font/woff2',
           '.webp': 'image/webp',
           '.jpg': 'image/jpeg',
+          '.png': 'image/png',
+          '.ico': 'image/x-icon',
           '.pdf': 'application/pdf',
         }[extname(file)] || 'application/octet-stream',
       )

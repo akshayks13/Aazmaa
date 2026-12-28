@@ -1,3 +1,4 @@
+import { apiOrigin } from '../../lib/api'
 const languages = {
   en: 'English',
   kn: 'Kannada',
@@ -104,7 +105,7 @@ export function managedConversation({ ids, lang, opening, brief, onText, onTurn,
       })
       agent = new ConversationAgent({
         apiKey: '',
-        baseUrl: '/api/samvaad/',
+        baseUrl: apiOrigin + '/api/samvaad/',
         customHeaders: { 'X-Aazmaa-Call': 'start' },
         audioInterface: audio,
         config: {

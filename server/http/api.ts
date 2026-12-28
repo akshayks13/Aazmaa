@@ -1,3 +1,4 @@
+import { prepareOrigin, DemoLimit, visitor } from './demo.ts'
 import { access } from './access.ts'
 import { agentSettings, signAgent } from '../services/samvaad.ts'
 import type { IncomingMessage, ServerResponse } from 'node:http'
@@ -19,20 +20,20 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse, path:
   res.setHeader('Content-Type', 'application/json')
   res.setHeader('Cache-Control', 'no-store')
   try {
+    if (!prepareOrigin(req, res)) {
+      res.statusCode = 403
+      return res.end(JSON.stringify({ error: 'Invalid request' }))
+    }
+    if (req.method === 'OPTIONS') {
+      res.statusCode = 204
+      return res.end()
+    }
     if (req.method === 'GET' && path.startsWith('/api/samvaad/')) {
-      if (
-        req.headers['x-aazmaa-call'] !== 'start' ||
-        (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host)
-      )
-        throw Error('Invalid request')
-      limitCalls(access.authorize(req))
+      if (req.headers['x-aazmaa-call'] !== 'start') throw Error('Invalid request')
+      limitCalls(access.authorize(req, true))
       return res.end(JSON.stringify(await signAgent(path)))
     }
-    if (
-      req.method !== 'POST' ||
-      !req.headers['content-type']?.startsWith('application/json') ||
-      (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host)
-    )
+    if (req.method !== 'POST' || !req.headers['content-type']?.startsWith('application/json'))
       throw Error('Invalid request')
     let raw = ''
     req.setEncoding('utf8')
@@ -49,6 +50,7 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse, path:
       return res.end('{}')
     }
     if (!['room', 'ai', 'status'].includes(group)) throw Error('Unknown endpoint')
+    if (group === 'room' && action !== 'state') limitCalls('room-' + visitor(req))
     if (group === 'ai') limitCalls(access.authorize(req))
     if (group === 'ai' && action === 'stream') {
       const controller = new AbortController()
@@ -61,14 +63,14 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse, path:
     const status = access.status(req)
     const body =
       group === 'status'
-        ? { ...status, agent: status.live ? agentSettings() : null }
+        ? { ...status, agent: status.live && status.voice !== false ? agentSettings() : null }
         : group === 'room'
           ? room(action, data)
           : await sarvam(action, data)
     res.end(JSON.stringify(body))
   } catch (e) {
     if (res.headersSent) return res.destroy()
-    res.statusCode = 400
+    res.statusCode = e instanceof DemoLimit ? 429 : 400
     res.end(JSON.stringify({ error: e instanceof Error ? e.message.slice(0, 130) : 'Invalid request' }))
   }
 }

@@ -1,3 +1,4 @@
+import { demoQuota, DemoLimit, publicOrigin, visitor } from './demo.ts'
 import { randomBytes } from 'node:crypto'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 
@@ -7,6 +8,8 @@ const cookie = 'az_visit'
 // One service instance. Each invite owns its quota across browsers and sign-ins.
 // Sessions and counters disappear on restart. Keep provider spending limits enabled.
 export function createAccess(env: NodeJS.ProcessEnv) {
+  const origin = publicOrigin(env)
+  const available = demoQuota()
   const codes = [
     ...new Set(
       (env.AAZMAA_INVITES || '')
@@ -37,6 +40,16 @@ export function createAccess(env: NodeJS.ProcessEnv) {
   }
   function status(req: IncomingMessage) {
     const enabled = !!env.SARVAM_API_KEY?.trim()
+    if (origin) {
+      const network = visitor(req, env)
+      const live = enabled && req.headers.origin === origin && available(network)
+      return {
+        live,
+        invited: false,
+        voice: live && available(network, true),
+        limited: enabled && !live,
+      }
+    }
     const invited = protectedMode && enabled && codes.length > 0
     const live = enabled && (!protectedMode || current(req) !== -1)
     return { live, invited }
@@ -61,7 +74,14 @@ export function createAccess(env: NodeJS.ProcessEnv) {
     sessions.set(id, { index, until: now + hour })
     res.setHeader('Set-Cookie', cookie + '=' + id + '; Max-Age=3600' + attrs)
   }
-  function authorize(req: IncomingMessage) {
+  function authorize(req: IncomingMessage, voice = false) {
+    if (origin) {
+      if (req.headers.origin !== origin || !env.SARVAM_API_KEY?.trim())
+        throw new Error('Live access unavailable.')
+      const network = visitor(req, env)
+      if (!available(network, voice, true)) throw new DemoLimit()
+      return network
+    }
     if (!protectedMode) return req.socket.remoteAddress || 'local'
     const index = current(req)
     if (index === -1 || !status(req).live) throw new Error('Enter a valid invite code for live access.')

@@ -1,3 +1,4 @@
+import { publicOrigin } from '../http/demo.ts'
 import { access } from '../http/access.ts'
 import { WebSocket, WebSocketServer } from 'ws'
 import type { Server } from 'node:http'
@@ -63,15 +64,18 @@ export function attachVoice(server: Server, limit: (address: string) => void) {
       const url = new URL(req.url, 'http://localhost')
       const lang = url.searchParams.get('lang') || 'en'
       languageCode(lang)
+      const origin = publicOrigin(process.env)
       if (
         !req.headers.origin ||
-        new URL(req.headers.origin).host !== req.headers.host ||
+        (origin
+          ? req.headers.origin !== origin
+          : new URL(req.headers.origin).host !== req.headers.host) ||
         !process.env.SARVAM_API_KEY ||
         url.pathname !== '/api/voice/listen' ||
         wss.clients.size >= 4
       )
         throw Error()
-      limit(access.authorize(req))
+      limit(access.authorize(req, true))
       wss.handleUpgrade(req, socket, head, (client) => {
         const upstream = recognition(lang)
         const end = () => {

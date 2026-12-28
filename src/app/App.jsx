@@ -3,7 +3,7 @@ import { StudyPlan } from '../features/journey/StudyPlan'
 import { lazy, Suspense, useState, useEffect, useRef, useCallback } from 'react'
 import { Compass, BookOpen, Layers, Globe2, ChevronDown, Check, CircleHelp } from 'lucide-react'
 import { AppCtx, langNames, useApp } from './context'
-import { api } from '../lib/api'
+import { api, apiOrigin } from '../lib/api'
 import { useLocal } from '../hooks/useLocal'
 import { Modal } from '../components/Modal'
 import { jobs } from '../../shared/rules'
@@ -26,6 +26,9 @@ export function App() {
     [cases, saveCases] = useLocal('cases', []),
     [name, setName] = useLocal('name', 'Apprentice')
   const [invited, setInvited] = useState(false)
+  const [voiceAvailable, setVoiceAvailable] = useState(true)
+  const [connection, changeConnection] = useState('')
+  const [attempt, reconnect] = useState(0)
   const [agent, setAgent] = useState(null)
   const [calling, setCalling] = useState(false)
   const [live, setLive] = useState(false),
@@ -44,13 +47,50 @@ export function App() {
     location.hash = target
   }, [])
   useEffect(() => {
-    api('status')
-      .then((v) => {
+    const controller = new AbortController()
+    let next, slow
+    const delays = apiOrigin ? [2500, 5000, 10000, 15000, 20000, 25000] : []
+    function limited() {
+      setLive(false)
+      setVoiceAvailable(false)
+      setAgent(null)
+      changeConnection('limited')
+    }
+    async function connect() {
+      try {
+        const v = await api(
+          'status',
+          {},
+          AbortSignal.any([controller.signal, AbortSignal.timeout(18000)]),
+        )
+        if (controller.signal.aborted) return
+        clearTimeout(slow)
+        if (v.limited) return limited()
         setInvited(v.invited)
         setLive(v.live)
+        setVoiceAvailable(v.voice !== false)
         setAgent(v.agent)
-      })
-      .catch(() => notify('Server unreachable. Using local practice.'))
+        changeConnection('')
+      } catch {
+        if (controller.signal.aborted) return
+        if (delays.length) next = setTimeout(connect, delays.shift())
+        else {
+          clearTimeout(slow)
+          changeConnection('offline')
+        }
+      }
+    }
+    if (apiOrigin) slow = setTimeout(() => changeConnection('pending'), 1200)
+    connect()
+    window.addEventListener('demo-limit', limited)
+    return () => {
+      window.removeEventListener('demo-limit', limited)
+      controller.abort()
+      clearTimeout(next)
+      clearTimeout(slow)
+    }
+  }, [attempt])
+  useEffect(() => {
     function change() {
       pageSet(location.hash.slice(1) || 'home')
       dialog(null)
@@ -64,6 +104,7 @@ export function App() {
     ui,
     agent,
     invited,
+    voiceAvailable,
     calling,
     setCalling,
     lessons,
@@ -122,6 +163,30 @@ export function App() {
         </div>
       </header>
       <main className="wrap" key={page}>
+        {connection && (
+          <div role="status" className="line between connectionNote">
+            <span>
+              {connection === 'pending'
+                ? ui('Local practice') + ' · ' + ui('Connecting…')
+                : ui(
+                    connection === 'limited'
+                      ? 'Live request limit reached. Continue in local practice or try again later.'
+                      : 'Server unreachable. Using local practice.',
+                  )}
+            </span>
+            {connection !== 'pending' && (
+              <button
+                className="btn light"
+                onClick={() => {
+                  changeConnection('pending')
+                  reconnect((n) => n + 1)
+                }}
+              >
+                {ui('Try again')}
+              </button>
+            )}
+          </div>
+        )}
         <Suspense fallback={<p role="status">{ui('Thinking…')}</p>}>
           {route === 'work' && jobs[id] ? (
             <Workshop job={Number(id)} variant={variant} />

@@ -1,12 +1,15 @@
-# Keyless practice by default. Supply live credentials only behind access controls.
+# Keyless defaults. Configure public demo access on the server only.
 services:
   - type: web
-    name: aazmaa
+    name: aazmaa-api
+    region: singapore
+    branch: main
+    autoDeployTrigger: commit
     runtime: node
     plan: free
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
-    healthCheckPath: /
+    healthCheckPath: /healthz
     envVars:
       - key: HOST
         value: 0.0.0.0

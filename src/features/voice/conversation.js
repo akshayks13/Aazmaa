@@ -1,3 +1,4 @@
+import { apiOrigin } from '../../lib/api'
 /* One call owns both capture and playback. A new utterance invalidates pending
    requests, queued sound and uncommitted replies from the previous turn. */
 export function conversation({ lang, persona, onState, onText, onTurn, onError, opening, localize }) {
@@ -75,12 +76,13 @@ export function conversation({ lang, persona, onState, onText, onTurn, onError, 
       const line = await localize(reply.line)
       if (!valid()) return
       onText('customer', line)
-      const r = await fetch('/api/ai/stream', {
+      const r = await fetch(apiOrigin + '/api/ai/stream', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ text: line, lang, persona }),
         signal,
       })
+      if (r.status === 429) window.dispatchEvent(new Event('demo-limit'))
       if (!r.ok || !r.body) throw Error()
       const reader = r.body.getReader()
       let start = 0,
@@ -132,8 +134,7 @@ export function conversation({ lang, persona, onState, onText, onTurn, onError, 
       mic = new AudioWorkletNode(context, 'microphone')
       clearTimeout(timeout)
       ws = new WebSocket(
-        (location.protocol === 'https:' ? 'wss://' : 'ws://') +
-          location.host +
+        (apiOrigin || location.origin).replace(/^http/, 'ws') +
           '/api/voice/listen?lang=' +
           encodeURIComponent(lang),
       )

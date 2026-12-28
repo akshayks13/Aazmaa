@@ -9,6 +9,7 @@ setInterval(() => {
 export function room(action, { code, key, role, revision, trade, value, message }) {
   let r = rooms.get(code)
   if (action === 'create') {
+    if (rooms.size >= 400) throw Error('Live access unavailable.')
     do {
       code = randomBytes(3).toString('hex').toUpperCase()
     } while (rooms.has(code))
