@@ -1,6 +1,7 @@
 import { useUI } from '../i18n/locale'
 import { WorkshopGrid } from './WorkshopGrid'
 import {
+  CalendarClock,
   Headphones,
   History,
   UsersRound,
@@ -74,7 +75,11 @@ export function Home() {
         </a>
       </section>
       <nav className="paths" aria-label={ui('Start practising')}>
-        <a href="#teach/delivery" className="teachLink">
+        <a href="#shift" className="teachLink">
+          <CalendarClock />
+          {ui('Run a shift')}
+        </a>
+        <a href="#teach/delivery">
           <GitFork />
           {ui('Teach an apprentice')}
         </a>

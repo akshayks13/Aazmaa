@@ -1,0 +1,88 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import {
+  shiftSchema,
+  reviewSlip,
+  batches,
+  feasible,
+  inspect,
+  alternatives,
+  trades,
+} from '../shared/shift.ts'
+import { templates } from '../src/features/shift/catalogue.js'
+import { extractShift } from '../server/services/shift.ts'
+const preset = (trade) => shiftSchema.parse({ trade, ...templates[trade] })
+test('every shift starts solvable, conserves whole batches and permits a legal recovery', () => {
+  for (const trade of trades) {
+    const job = preset(trade)
+    assert.ok(feasible(job).length > 0)
+    const choices = alternatives(job)
+    assert.ok(choices.length > 0)
+    for (const plan of choices) {
+      assert.equal(plan.own + plan.partner + plan.late, Math.ceil(job.quantity / job.size))
+      assert.ok(plan.own <= job.slots - job.reserved - 1)
+      assert.ok(plan.partner >= plan.prepaid)
+      assert.equal(plan.cost, job.fee * (plan.prepaid + (plan.partner - plan.prepaid) * 2))
+      assert.ok(plan.cost <= job.budget && plan.late <= job.later)
+    }
+  }
+  assert.equal(batches(preset('printing')), 8)
+  assert.ok(feasible(preset('delivery'), 0).length >= 2)
+})
+test('a cheap opening can close every recovery, while a second prepaid run fits exactly', () => {
+  const job = preset('printing')
+  assert.ok(inspect(job, { partner: 1, late: 0 }).ok)
+  assert.equal(feasible(job, 1).length, 0)
+  assert.equal(inspect(job, { partner: 2, late: 0 }, 1).excess, 200)
+  assert.equal(feasible(job, 2)[0].cost, 400)
+  assert.equal(alternatives(job)[0].prepaid, 2)
+  assert.throws(() => inspect(job, { partner: 0, late: 0 }, 1))
+  assert.throws(() => inspect(job, { partner: 0, late: 0.2 }))
+  assert.throws(() => inspect(job, { partner: 5, late: 4 }))
+  assert.deepEqual(feasible(job, 1, 0).length, 1)
+})
+test('invalid shifts and unreviewed values cannot enter a simulation', () => {
+  const j = preset('bakery')
+  for (const patch of [
+    { quantity: 0 },
+    { quantity: 961 },
+    { quantity: 1.2 },
+    { size: 0 },
+    { trade: '../path' },
+    { reserved: 6 },
+    { slots: 25 },
+    { fee: -1 },
+    { title: '  ' },
+    { story: 'private' },
+  ])
+    assert.equal(shiftSchema.safeParse({ ...j, ...patch }).success, false)
+  const story = 'We need २०० buns, 40 per tray. ₹1,500 budget. 2.5 hours.'
+  const facts = extractShift(
+    JSON.stringify({
+      quantity: { value: 200, quote: '200 buns' },
+      size: { value: 40, quote: '40 per tray' },
+      fee: { value: 20, quote: '20' },
+      slots: { value: 2, quote: '2' },
+      later: { value: 1, quote: '1 batch later' },
+      budget: { value: 1500, quote: '₹1,500 budget' },
+    }),
+    story,
+  )
+  assert.deepEqual(Object.keys(facts.evidence), ['quantity', 'size', 'budget'])
+  assert.throws(() => extractShift('Not JSON', story))
+})
+test('teacher checks the original numbers and choices, never a claimed score', () => {
+  const job = preset('printing')
+  const first = { partner: 1, late: 0 }
+  const slip = { job, id: crypto.randomUUID(), checked: true, first, plan: first, decline: true }
+  assert.equal(reviewSlip(job, slip).correctRefusal, true)
+  assert.equal(reviewSlip(job, { ...slip, decline: false }).kept, false)
+  for (const changed of [
+    { kept: true },
+    { job: { ...job, budget: 900 } },
+    { first: { partner: 0, late: 0 } },
+    { plan: { partner: 0, late: 1 } },
+    { id: 'bad' },
+  ])
+    assert.throws(() => reviewSlip(job, { ...slip, ...changed }))
+})

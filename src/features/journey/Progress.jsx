@@ -1,3 +1,5 @@
+import { get } from '../../hooks/useLocal'
+import { ShiftHistory } from '../shift/Receipt'
 import { useUI } from '../../i18n/locale'
 import { fieldCases } from '../practice/fieldCases'
 import { useState } from 'react'
@@ -20,6 +22,7 @@ export function Progress() {
   const ui = useUI()
 
   const { history, go, lessons, practices } = useApp()
+  const [runs] = useState(() => get('shiftRuns', []))
   const [detail, show] = useState()
   return (
     <section className="narrow">
@@ -34,6 +37,7 @@ export function Progress() {
       <a className="btn light" href="#lab">
         {ui('Rule lab')} · {ui('Practice history')} <ArrowRight />
       </a>
+      <ShiftHistory runs={runs} />
       {lessons.length > 0 && (
         <div className="panel teachingLog">
           <h3>{ui('Rules you taught')}</h3>
@@ -57,7 +61,7 @@ export function Progress() {
         </div>
       )}
       {!history.length ? (
-        lessons.length ? null : (
+        lessons.length || runs.length ? null : (
           <div className="panel empty">
             <BookOpen />
             <h3>{ui('Your first decision awaits')}</h3>

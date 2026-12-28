@@ -14,6 +14,7 @@ import { Lobby } from '../features/rooms/Lobby'
 import { Teach } from '../features/teach/Teach'
 import { Home, Help } from './Home'
 
+const Shift = lazy(() => import('../features/shift/Shift'))
 const Studio = lazy(() => import('../features/studio/Studio'))
 const Room = lazy(() => import('../features/rooms/Room'))
 const Pressure = lazy(() => import('../features/teach/Pressure'))
@@ -127,6 +128,8 @@ export function App() {
             <Progress />
           ) : route === 'studio' ? (
             <Studio tailoring={id === 'tailoring'} />
+          ) : route === 'shift' ? (
+            <Shift id={id} variant={variant} />
           ) : route === 'lab' ? (
             <Pressure />
           ) : route === 'teach' ? (

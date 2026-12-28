@@ -27,6 +27,13 @@ npm run test:browser
 
 Run `npm run build:sampler` after changing the offline template, bundled translations or built-in cases. CI checks the generated file against the source. Run `npm run check` for lint, types, UI coverage, numeric consistency, unit tests and the production build. The GitHub Actions workflow also exercises Chromium without an API key. Use `npm run format` to format source and tests.
 
+## Shift simulator
+
+- [Shared shift rules](../shared/shift.ts) validate orders, round up partial batches, lock prepaid work and enumerate feasible allocations. The browser rechecks submitted actions against the original order. A receipt is an editable practice file, with no identity or exam guarantees.
+- [Sarvam extraction](../server/services/shift.ts) checks each proposed integer against a quoted passage from the source. This catches missing evidence and clipped digits. An author must still check the meaning and units. Enter numbers as digits. Typed, spoken and document inputs need permission and redaction.
+- Run `npm run build:shift` after changes to the shift UI, rules, translations or artwork. Commit the generated [standalone page](Shift.html) with the source. The server reads that file for classroom downloads. Keep `docs/Shift.html` in the application directory when packaging. The file uses the same React exercise and scorer, with embedded assets and a policy blocking network connections.
+- Run `npm run check:shift` to send fictional English and Hindi stories and one reasoning prompt to Sarvam. It consumes credits. The browser tests cover the exported exercise without a network, language changes, anonymous returns and duplicate handling.
+
 ## Nine Sarvam integrations
 
 | Service | Working feature | Verification command |

@@ -4,6 +4,36 @@
 
 **Try it without setup.** Download [Aazmaa.html](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html) and open the saved file in a browser. Choose **Ask the key question**, decide, then **Change one fact**. The pack contains 11 text cases in 11 languages. Change languages at any point, even after revealing a fact or making a choice. The same facts, choices and scores stay in place. Everything runs in one file without a network connection or API credits. The complete app adds speech, teaching, case creation and shared workshops.
 
+## Run a shift
+
+Open **Run a shift → Print shop**, or download the [standalone exercise](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Shift.html) and open the saved file. No account or key is needed. One batch or trip uses one slot, including a partial batch.
+
+1. Check earlier bookings. The 750 posters need eight runs. Only seven of the nine slots are free.
+2. Book one partner batch. The quote is ₹200. Commit the plan.
+3. A paper jam removes one slot. Move the partner slider to two. A second batch now costs ₹400 at the rush rate, making ₹600 in total. The budget is ₹400 and no late pickup is allowed.
+4. Choose **Request new terms**. The receipt checks every allowed allocation. With the first booking locked, none can keep the original promise.
+5. Choose **Replay**, check bookings and reserve two partner batches in advance. The same paper jam now leaves a viable plan. Submit it. Six in-house runs and two partner runs cost ₹400 in partner fees.
+
+Move **Slots lost** to explore different disruptions without altering your saved result. Try **Delivery van** to compare several valid recovery plans. The full app saves a work in progress per shift and keeps the last 30 receipts under **My journey** in this browser.
+
+## Build a shift
+
+In **Creator studio → Build a shift**, select a sample or choose **Any experience** in the workshop menu. This simulator models jobs that can be divided into batches or trips with one deadline and a limited later pickup. It supports up to 24 batches. A disruption always costs one slot, and extra partner bookings cost double. It cannot model arbitrary physical processes.
+
+With a server key, type a story, record a reply or start from a redacted document. Try **Use sample story → Extract with Sarvam**. The seven fields describe quantity, batch size, total slots, existing bookings, permitted later batches, partner fee and budget. Use digits. If a value is missing, listen to the next question, append an answer and extract again. Check the source excerpts and correct the fields. You can also enter everything manually.
+
+Approve the order and choose **Save and play**. Only the title, workshop type and approved quantities go into the exercise. Keep names and confidential material out of those fields. **Export shift** creates an editable JSON order for another creator to import and review.
+
+## Classroom review
+
+1. Open **Classroom review** below a shift. Choose **Download offline case**. Share the HTML file with learners. It includes the exercise, rules, artwork and 11 interface languages.
+2. Each learner opens the saved file in a browser, finishes a shift and chooses **Download decisions** on the receipt. Save this file before closing the page. A learner can return it through a channel agreed with the instructor.
+3. On the same order in the full app, open **Classroom review → Open returned decisions**. Select up to 100 JSON files per import. Aazmaa recomputes outcomes from the plans, filters duplicate attempt IDs and skips unrelated or invalid files.
+
+![Two attempts at the same print order, one renegotiated and one delivered within budget](classroom.jpg)
+
+The example shows two attempts in a scripted walkthrough. Counts represent attempts, not distinct people. The files contain the approved order, a random attempt ID and decisions. They omit learner names, recordings, written explanations and scores. Files can be edited, so use them for discussion. Imported results disappear when you leave the shift.
+
 ## One changed fact, a different decision
 
 Can you spot when your usual advice stops working? In **The last van**, a museum needs six cases delivered. One trip is possible. Find out how many cases fit **after wrapping** before paying for a larger truck. Change one fact and play again. In **The quiet classroom**, the same wrong answer calls for a different teaching approach depending on what the learner can do with physical counters.

@@ -1,0 +1,139 @@
+import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+const click = (page, name) => page.getByRole('button', { name, exact: true }).click()
+const slide = (page, name) => page.getByRole('slider', { name }).press('ArrowRight')
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: false } }))
+  await page.route('**/api/ai/**', (r) => r.abort())
+})
+test('a print shop survives a reload and can replay an impossible rush order', async ({ page }) => {
+  await page.goto('/#shift/printing')
+  await click(page, 'Check earlier bookings')
+  await expect(page.getByRole('button', { name: 'Commit plan' })).toBeDisabled()
+  await slide(page, 'Partner batches')
+  await click(page, 'Commit plan')
+  await page.reload()
+  await expect(page.getByText('Save the order')).toBeVisible()
+  await slide(page, 'Partner batches')
+  await expect(page.locator('.shiftChecks')).toContainText('₹200')
+  await click(page, 'Request new terms')
+  await expect(page.getByText('Right to renegotiate')).toBeVisible()
+  await expect(page.locator('.shiftWarning')).toContainText('advance · 2')
+  await slide(page, 'Slots lost')
+  await expect(page.getByText('Right to renegotiate')).toBeVisible()
+  await click(page, 'Replay')
+  await click(page, 'Check earlier bookings')
+  await slide(page, 'Partner batches')
+  await slide(page, 'Partner batches')
+  await click(page, 'Commit plan')
+  await click(page, 'Submit recovery')
+  await expect(page.getByText('Promise kept', { exact: true })).toBeVisible()
+  await expect(page.getByText('Previous attempt', { exact: false })).toBeVisible()
+  await page.goto('/#progress')
+  await page.getByText(/Shift receipts/).click()
+  await expect(page.locator('a[href^="#shift/report/"]')).toHaveCount(2)
+  await page.locator('a[href^="#shift/report/"]').last().click()
+  await expect(page.getByText('Right to renegotiate')).toBeVisible()
+})
+test('creator corrects an incomplete interview and only approved data can leave the studio', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  await page.route('**/api/ai/shift', (r) =>
+    r.fulfill({ json: { evidence: { quantity: { value: 200, quote: '200 buns' } } } }),
+  )
+  await page.goto('/#shift/create')
+  await click(page, 'Use sample story')
+  await click(page, 'Extract with Sarvam')
+  await expect(page.getByText('How many items fit in one batch or trip?')).toBeVisible()
+  await expect(page.getByLabel('Units per batch')).toHaveValue('')
+  await expect(page.getByRole('checkbox')).toBeDisabled()
+  const fields = page.locator('input[type="number"]')
+  for (const [i, n] of [200, 40, 6, 1, 1, 300, 500].entries()) await fields.nth(i).fill(String(n))
+  await page.getByRole('checkbox').check()
+  await fields.last().fill('600')
+  await expect(page.getByRole('button', { name: 'Save and play' })).toBeDisabled()
+  await page.getByRole('checkbox').check()
+  await click(page, 'Save and play')
+  await expect(page.locator('.shiftDesk')).toBeVisible()
+  const saved = await page.evaluate(() => localStorage.getItem('az:shifts'))
+  expect(saved).toContain('"budget":600')
+  expect(saved).not.toContain('200 buns')
+})
+test('a custom shift runs without network, changes language and returns reviewable decisions', async ({
+  page,
+  browser,
+}, info) => {
+  await page.goto('/#shift/create')
+  await click(page, 'Bakery')
+  const title = 'अभ्यास </script> & 42'
+  await page.getByLabel('Case title').fill(title)
+  await page.getByRole('checkbox').check()
+  await click(page, 'Save and play')
+  await page.getByText('Classroom review').click()
+  const download = page.waitForEvent('download')
+  await click(page, 'Download offline case')
+  const file = info.outputPath('exercise.html')
+  await (await download).saveAs(file)
+  const offline = await browser.newPage({ viewport: { width: 360, height: 800 } })
+  const errors = []
+  offline.on('pageerror', (e) => errors.push(e.message))
+  offline.on('request', (r) => {
+    if (/^https?:/.test(r.url())) errors.push(r.url())
+  })
+  await offline.context().setOffline(true)
+  await offline.goto(pathToFileURL(file).href)
+  await expect(offline.locator('h1')).toHaveText(title)
+  await click(offline, 'Check earlier bookings')
+  await click(offline, 'Commit plan')
+  await offline.locator('select').selectOption('hi')
+  await expect(offline.locator('h2')).not.toHaveText('Save the order')
+  await offline.locator('select').selectOption('en')
+  await slide(offline, 'Later batches')
+  await click(offline, 'Submit recovery')
+  await expect(offline.getByText('Promise kept', { exact: true })).toBeVisible()
+  expect(await offline.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  const result = offline.waitForEvent('download')
+  await click(offline, 'Download decisions')
+  const path = info.outputPath('decisions.json')
+  await (await result).saveAs(path)
+  const data = JSON.parse(readFileSync(path))
+  expect(Object.keys(data).sort()).toEqual(['checked', 'decline', 'first', 'id', 'job', 'plan'])
+  await offline.close()
+  expect(errors).toEqual([])
+  const files = [data, data, { ...data, grade: 1 }].map((x, i) => ({
+    name: i + '.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(x)),
+  }))
+  await page.getByLabel('Open returned decisions').setInputFiles(files)
+  await expect(page.locator('.shiftClass tbody tr')).toHaveCount(1)
+  await expect(page.locator('.shiftClass tbody')).toContainText('Promise kept')
+  await expect(page.locator('.shiftClass [role=status]')).toContainText('· 2')
+})
+
+test('the README exercise opens in all eleven languages and preserves the first promise offline', async ({
+  page,
+}) => {
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('request', (r) => {
+    if (/^https?:/.test(r.url())) errors.push(r.url())
+  })
+  await page.context().setOffline(true)
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto(pathToFileURL('docs/Shift.html').href)
+  await expect(page.locator('h1')).toHaveText('The concert posters')
+  await click(page, 'Check earlier bookings')
+  await slide(page, 'Partner batches')
+  await click(page, 'Commit plan')
+  for (const lang of ['hi', 'kn', 'ta', 'te', 'ml', 'mr', 'bn', 'gu', 'pa', 'od', 'en']) {
+    await page.locator('select').selectOption(lang)
+    const dict = lang === 'en' ? {} : JSON.parse(readFileSync('src/i18n/messages/' + lang + '.json'))
+    await expect(page.locator('h2')).toHaveText(dict['Save the order'] || 'Save the order')
+    await expect(page.locator('input[type=range]').first()).toHaveValue('1')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toEqual(360)
+  }
+  expect(errors).toEqual([])
+})

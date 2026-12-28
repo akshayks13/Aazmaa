@@ -4,17 +4,27 @@
 <h1 align="center">Aazmaa · आज़मा</h1>
 <p align="center"><strong>Make the mistake here first.</strong></p>
 <p align="center">
-  <a href="https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html">Download offline practice</a> ·
-  <a href="https://youtu.be/ZVH2C4Z4hbI">Watch the original demo</a> ·
+  <a href="https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Shift.html">Play the print shop offline</a> ·
+  <a href="https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa-Shift.mp4">Download the 91-second demo</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="docs/guide.md">Practice guide</a>
 </p>
 
 Aazmaa turns a practitioner’s story into a decision you can rehearse in your own language. Ask for the missing detail, commit to a plan and see what happens. Then change one fact and find out when your advice stops working.
 
-**11 starting cases · 4 field tests · 3 hands-on workshops · 11 languages**
+**11 languages · 11 starting cases · 4 field tests · 3 linked workshops · Custom shift simulator**
 
 ![Workshops for interviewing a source, negotiating a start date and planning a museum delivery](docs/workshops.jpg)
+
+## Can one booking save the whole order?
+
+A print shop owes a concert organiser **750 posters**. Each run prints 100. Nine slots remain before pickup, but two already belong to another customer. A partner charges ₹200 a run. You have ₹400. How many runs will you book?
+
+[Download the shift](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Shift.html) and open the saved HTML file. Check earlier bookings, make your promise and see what a paper jam does to it. Replay with a different booking. The receipt shows every recovery that still fits.
+
+**Make your own.** In the full app, open **Creator studio → Build a shift**. Tell a story, upload a redacted order or edit a sample. Sarvam extracts seven quantities with supporting quotes. You check the numbers before they become a playable shift. A teacher can share one offline file and [review returned decisions](docs/guide.md#classroom-review) in the browser.
+
+[Demo captions](docs/Aazmaa-Shift.srt) · [Original workshop video](https://youtu.be/ZVH2C4Z4hbI) · [Print shop walkthrough](docs/guide.md#run-a-shift)
 
 ## What does an experienced worker notice?
 
@@ -29,13 +39,13 @@ An experienced dispatcher asks how many cases fit *after wrapping*. A beginner m
 
 Guessing the right vehicle without checking capacity earns **Right choice, unverified assumption**. You can compare both outcomes without changing your recorded attempt.
 
-## Try it in three steps
+## Try the other exercises
 
 1. **Make the call.** Download the [offline pack](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html) and open the saved file in a browser. In **The last van**, choose **Ask the key question**, decide, then **Change one fact**. Switch languages mid-exercise without losing your place.
 2. **Try another job.** In the [local app](#run-locally), open **Skill paths** and choose **The last van** under **Check capacity**. Solve it and follow the link to community radio. Can three announcements fit a one-minute break? Ask about their running time, explain your choice and mark your confidence.
 3. **Teach the rule.** Open **Rule lab → Try a flawed rule → Reveal four orders**. Decide which orders fit in a van, a radio break, a bakery and a print shop. With Sarvam enabled, compare your decisions with how an apprentice applies your instruction.
 
-The offline file contains the 11 starting cases. The full app adds field tests, workshops, teaching, shared rooms and case creation. All three steps work without a key. Live comparison, coaching and customer calls use Sarvam.
+The practice pack contains the 11 starting cases. The full app adds field tests, workshops, teaching, shared rooms and case creation. All three steps work without a key. Live comparison, coaching and customer calls use Sarvam.
 
 ## Can you teach what you know?
 
@@ -88,7 +98,7 @@ In **The silent teammate**, a colleague was interrupted twice. They might want f
 | Saaras v4 | Transcribes speech and detects when you interrupt the customer. |
 | Bulbul v4 Flash | Streams customer replies and reads feedback aloud in the selected language. |
 | Voice Agents · Samvaad | Runs an optional managed web call with the current case brief. |
-| Sarvam 105B Conversations | Asks creators for missing details, drafts cases and interprets learner questions. |
+| Sarvam 105B Conversations | Extracts order quantities with source quotes, drafts cases and interprets questions. |
 | Sarvam Translate | Translates selected lines. Aazmaa checks that numeric values survive before playback. |
 | Document AI | Extracts text from a one-page PDF or image for the creator to verify. |
 | Dictate | Shows cleaned voice-note text beside the raw transcript for correction. |
@@ -110,7 +120,7 @@ flowchart LR
   A -->|Managed web call| F
 ```
 
-The browser and server share the [decision rules](shared). TypeScript and Zod define case data and validate drafts. In a decision case, the creator sets the outcomes. In a workshop, code checks material, cost or time constraints. A coach can question the reasoning without changing the score.
+The browser and server share the [decision rules](shared). TypeScript and Zod define case data and validate drafts. In a decision case, the creator sets the outcomes. In a workshop, code checks material, cost or time constraints. The [shift planner](shared/shift.ts) accepts every valid allocation and checks whether renegotiation was necessary. A coach can question the reasoning without changing the score.
 
 ## Run locally
 

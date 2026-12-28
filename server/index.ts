@@ -15,6 +15,16 @@ const vite = prod
     ).createServer({ server: { middlewareMode: true, hmr: { server } }, appType: 'spa' })
 async function handler(req: http.IncomingMessage, res: http.ServerResponse) {
   const path = new URL(req.url ?? '/', 'http://localhost').pathname
+  if (path === '/shift-pack.html') {
+    try {
+      const html = await readFile('docs/Shift.html')
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' })
+      return res.end(html)
+    } catch {
+      res.writeHead(404)
+      return res.end()
+    }
+  }
   if (!path.startsWith('/api/')) {
     if (vite) return vite.middlewares(req, res)
     const file = resolve('dist', '.' + (path === '/' ? '/index.html' : path))

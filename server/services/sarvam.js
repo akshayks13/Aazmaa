@@ -1,3 +1,4 @@
+import { extractShift, shiftPrompt } from './shift.ts'
 import { scan, dictate } from './sources.ts'
 import { coachRequest, parseCoach } from './coach.ts'
 import { verifiedStrip } from '../../shared/strip.ts'
@@ -36,6 +37,11 @@ async function generate(instruction, data) {
 export async function sarvam(action, b) {
   if (!process.env.SARVAM_API_KEY) throw Error('Live voice needs a server API key.')
   const lang = languageCode(b.lang || 'en')
+  if (action === 'shift') {
+    const story = str(b.text, 2800).trim()
+    if (!story) throw Error('Tell a story first.')
+    return extractShift(await generate(shiftPrompt, { story }), story)
+  }
   if (action === 'scan') return scan(b, lang, call)
   if (action === 'dictate') return dictate(b, call)
   if (action === 'coach') {

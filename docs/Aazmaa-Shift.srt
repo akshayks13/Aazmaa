@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:05,399
+Can you teach someone to spot a bad promise before it costs a customer their order?
+
+2
+00:00:05,400 --> 00:00:13,759
+Here is a fictional print shop. Seven hundred and fifty posters. One deadline. Four hundred rupees for outside help.
+
+3
+00:00:13,760 --> 00:00:19,919
+Sarvam extracts the quantities. I can check each one against the words in the story before I approve it.
+
+4
+00:00:19,920 --> 00:00:26,959
+That creates a playable shift. I download it and open it with the network switched off.
+
+5
+00:00:26,960 --> 00:00:35,439
+The order needs eight runs. We have nine slots, but two are already booked. That leaves seven.
+
+6
+00:00:35,440 --> 00:00:41,759
+I book one partner run for two hundred rupees. Everything fits. I commit.
+
+7
+00:00:41,760 --> 00:00:50,279
+A paper jam costs us a slot. A rush booking costs double. My total rises to six hundred rupees.
+
+8
+00:00:50,280 --> 00:00:58,039
+I ask to renegotiate. The simulator checks every allocation. None can keep the promise within budget.
+
+9
+00:00:58,040 --> 00:01:04,199
+What if I book two partner runs in advance? Same order, same paper jam.
+
+10
+00:01:04,200 --> 00:01:08,559
+I can now work in Hindi. My decision stays the same.
+
+11
+00:01:08,560 --> 00:01:15,799
+This time all eight runs fit, exactly on budget. I send both decisions back for review.
+
+12
+00:01:15,800 --> 00:01:24,679
+The teacher’s screen recalculates both attempts from the decisions. No learner names or recordings are required.
+
+13
+00:01:24,680 --> 00:01:30,919
+The lesson is knowing when to pay early for a promise you cannot afford to break.

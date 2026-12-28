@@ -28,6 +28,7 @@ export default function Studio({ tailoring }) {
         <a aria-current={tailoring ? 'page' : undefined} href="#studio/tailoring">
           {ui('Tailoring simulator')}
         </a>
+        <a href="#shift/create">{ui('Build a shift')}</a>
       </div>
       {tailoring ? <TailoringStudio /> : <Author />}
     </>
