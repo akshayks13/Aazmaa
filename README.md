@@ -4,7 +4,8 @@
 <h1 align="center">Aazmaa · आज़मा</h1>
 <p align="center"><strong>Make the mistake here first.</strong></p>
 <p align="center">
-  <a href="https://youtu.be/ZVH2C4Z4hbI">Watch the workshop demo</a> ·
+  <a href="https://aazmaa.vercel.app">Open Aazmaa</a> ·
+  <a href="https://youtu.be/AmdFEg4CVzg">Watch the 91-second demo</a> ·
   <a href="docs/guide.md#run-a-shift">Explore the shift simulator</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="docs/guide.md">Practice guide</a>
@@ -20,7 +21,7 @@ Aazmaa turns a practitioner’s story into a decision you can rehearse in your o
 
 A print shop owes a concert organiser **750 posters**. Each run prints 100. Nine slots remain before pickup, but two already belong to another customer. A partner charges ₹200 a run. You have ₹400. How many runs will you book?
 
-Open **Run a shift → Print shop**. Check earlier bookings and make your promise. A paper jam costs one slot. A rush booking now costs twice as much. Can you keep the order within budget, or should you ask for new terms?
+Open [Run a shift → Print shop](https://aazmaa.vercel.app/#shift/printing). Check earlier bookings and make your promise. A paper jam costs one slot. A rush booking now costs twice as much. Can you keep the order within budget, or should you ask for new terms?
 
 The receipt shows every recovery that fits. Replay with a different advance booking, then choose **Try two new orders**. In a different trade, two customers have the same order but different capacity available. Decide what to prepay for each before seeing either answer. Your receipt keeps the follow-up score separate from the original result.
 
@@ -83,6 +84,8 @@ In **The silent teammate**, a colleague was interrupted twice. They might want f
 
 **Creator studio** turns a story, a short voice note or a one-page order into a draft. Check the transcript or extracted text, the question a learner should ask and two facts that would lead to different actions. Review both outcomes before saving. Share a playable HTML exercise or editable JSON. Both include the answer key. [Try the sample order](docs/guide.md#turn-an-order-or-a-voice-note-into-a-case).
 
+[Watch the original workshop walkthrough](https://youtu.be/ZVH2C4Z4hbI)
+
 **The Wedding Rush** connects three businesses to one family budget. A tailor can cut two perfect bag panels and leave the printer with two unusable scraps. The next decision changes the family’s bill.
 
 | Workshop | Your decision |
@@ -123,6 +126,10 @@ flowchart LR
 ```
 
 The browser and server share the [decision rules](shared). TypeScript and Zod define case data and validate drafts. In a decision case, the creator sets the outcomes. In a workshop, code checks material, cost or time constraints. The [shift planner](shared/shift.ts) accepts every valid allocation and checks whether renegotiation was necessary. A coach can question the reasoning without changing the score.
+
+## Try the public demo
+
+[Start practising](https://aazmaa.vercel.app) without a sign-in. The exercises load from Vercel. Live voice, authoring and shared rooms connect to a free Render service that can take about a minute to wake up. Solo practice remains available while it starts. Live AI has shared usage limits. Use fictional or anonymised material.
 
 ## Run locally
 

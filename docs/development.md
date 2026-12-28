@@ -94,6 +94,17 @@ The workshop catalogue uses one WebP per illustration in [public/art](../public/
 
 ## Hosting considerations
 
+### Public demo
+
+Both hosts track the GitHub repository’s `main` branch. A push starts independent Vercel and Render builds, so one host may finish first. Check the short commit IDs in the [frontend version](https://aazmaa.vercel.app/version.json) and [backend health check](https://aazmaa-api.onrender.com/healthz) before sharing a release. CI checks run separately.
+
+- Vercel builds the React app with `npm ci --include=dev` and `npm run build`, serving `dist`. Only the production project sets `VITE_API_ORIGIN` to the backend origin. Vite embeds this public URL into the build. App icons and the classroom template are served from the frontend.
+- Render runs the Node service in Aazmaa → Production. Set `AAZMAA_PUBLIC_ORIGIN` on the backend to the exact HTTPS origin of the production frontend. This opts into anonymous, limited live access and takes precedence over private invites. All Sarvam credentials belong in the backend environment only. Never use a Vite prefix for credentials.
+- Anonymous usage is limited to 60 AI requests including up to four voice starts per network per hour. All visitors combined have 300 requests including up to 20 starts per 24-hour window. Both direct and managed calls count. Network identification is best effort behind a proxy. An origin check restricts browser access but cannot authenticate a user. Counters reset on restart or redeployment and cannot enforce a monetary cap.
+- The frontend retries startup for a sleeping server. Shared rooms need the backend. Classroom downloads, local decisions and replay work while it wakes.
+
+### Single-server setup
+
 [render.yaml](../render.yaml) runs the React build, Node API and [WebSockets](https://render.com/docs/websocket) on one service. Keep a single instance while rooms, invite sessions and quotas use memory. Free instances can sleep. A restart clears rooms, sessions and quotas. Browser progress stays on that device and origin.
 
 **Public practice** works without credentials. On Render or when listening on a non-loopback host, live calls are disabled unless both the server key and valid invites are configured. Use the production build and HTTPS. Never expose a local development server through a public tunnel.
