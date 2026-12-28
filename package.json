@@ -21,7 +21,8 @@
     "check:voice": "node --import tsx --env-file-if-exists=.env scripts/check-voice.mjs",
     "check:ui": "node --import tsx scripts/translate-ui.mjs --check && node --import tsx scripts/build-sampler.mjs --check",
     "build:shift": "node --import tsx scripts/build-shift.mjs",
-    "check:shift": "node --import tsx --env-file-if-exists=.env scripts/check-shift.mjs"
+    "check:shift": "node --import tsx --env-file-if-exists=.env scripts/check-shift.mjs",
+    "check:mentor": "node --import tsx --env-file-if-exists=.env scripts/check-mentor.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",

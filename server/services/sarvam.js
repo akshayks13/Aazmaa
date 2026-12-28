@@ -1,5 +1,6 @@
 import { extractShift, shiftPrompt } from './shift.ts'
 import { scan, dictate } from './sources.ts'
+import { mentor } from './mentor.ts'
 import { coachRequest, parseCoach } from './coach.ts'
 import { verifiedStrip } from '../../shared/strip.ts'
 import { draftInstructions, parseDraft, checkNumbers } from './practice.ts'
@@ -37,6 +38,16 @@ async function generate(instruction, data) {
 export async function sarvam(action, b) {
   if (!process.env.SARVAM_API_KEY) throw Error('Live voice needs a server API key.')
   const lang = languageCode(b.lang || 'en')
+  if (action === 'mentor')
+    return mentor(b, async (input, target) => {
+      const result = await call('translate', {
+        model: 'sarvam-translate:v1',
+        input,
+        source_language_code: 'en-IN',
+        target_language_code: target,
+      })
+      return result.translated_text
+    })
   if (action === 'shift') {
     const story = str(b.text, 2800).trim()
     if (!story) throw Error('Tell a story first.')

@@ -1017,6 +1017,15 @@
   "What to practise next": "അടുത്തതായി എന്ത് പരിശീലിക്കണം",
   "Mistakes across all completed pairs, counted per order": "പൂർത്തിയാക്കിയ എല്ലാ ജോഡികളിലെയും തെറ്റുകൾ, ഓരോ ക്രമത്തിലും എണ്ണിയത്",
   "Download teaching brief": "പഠനരേഖ ഡൗൺലോഡ് ചെയ്യുക",
-  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "തെറ്റുകളുടെ എണ്ണം, ഒരു മാതൃക, അതിന്റെ ഉത്തരസൂചിക എന്നിവ ഉൾപ്പെടുന്നു. നിങ്ങൾ തന്നെ ഉപയോഗിക്കുക അല്ലെങ്കിൽ Indus Cowork-ൽ പേസ്റ്റ് ചെയ്യുക. ഒന്നും സ്വയമേവ അയക്കില്ല.",
-  "Successful first attempts that missed at least one new order": "കുറഞ്ഞത് ഒരു പുതിയ ഓർഡറെങ്കിലും നഷ്ടപ്പെട്ട വിജയകരമായ ആദ്യ ശ്രമങ്ങൾ"
+  "Successful first attempts that missed at least one new order": "കുറഞ്ഞത് ഒരു പുതിയ ഓർഡറെങ്കിലും നഷ്ടപ്പെട്ട വിജയകരമായ ആദ്യ ശ്രമങ്ങൾ",
+  "The download contains a sample, its answer key and mistake counts. It stays on this device.": "ഡൗൺലോഡിൽ ഒരു സാമ്പിളും അതിന്റെ ഉത്തരസൂചികയും തെറ്റുകൾ എണ്ണുന്നതും അടങ്ങിയിരിക്കുന്നു. ഇത് ഈ ഉപകരണത്തിൽ തന്നെ സൂക്ഷിക്കും.",
+  "Try a sample lesson": "ഒരു സാമ്പിൾ പാഠം പരീക്ഷിക്കുക",
+  "Example class only. Try the discussion without importing any results.": "ഉദാഹരണ ക്ലാസ് മാത്രം. ഫലങ്ങളൊന്നും ഇമ്പോർട്ട് ചെയ്യാതെ ചർച്ച പരീക്ഷിക്കുക.",
+  "Class discussion with Sarvam Cowork": "സർവ്വം കോവർക്കുമൊത്തുള്ള ക്ലാസ് ചർച്ച",
+  "Apprentice · spot the mistake": "അപ്രന്റീസ് · തെറ്റ് കണ്ടെത്തുക",
+  "Teacher": "അധ്യാപകൻ",
+  "Only the trade, skill focus and language go to Sarvam. Your files and answers stay here.": "ട്രേഡ്, സ്കിൽ ഫോക്കസ്, ഭാഷ എന്നിവ മാത്രമേ സർവ്വത്തിലേക്ക് പോകൂ. നിങ്ങളുടെ ഫയലുകളും ഉത്തരങ്ങളും ഇവിടെത്തന്നെ തുടരും.",
+  "Preparing discussion…": "ചർച്ച തയ്യാറാക്കുന്നു…",
+  "Start class discussion": "ക്ലാസ് ചർച്ച ആരംഭിക്കുക",
+  "Discussion unavailable. Try again or use the teaching brief below.": "ചർച്ച ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ താഴെയുള്ള ടീച്ചിംഗ് ബ്രീഫ് ഉപയോഗിക്കുക."
 }

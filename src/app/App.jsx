@@ -30,6 +30,7 @@ export function App() {
   const [connection, changeConnection] = useState('')
   const [attempt, reconnect] = useState(0)
   const [agent, setAgent] = useState(null)
+  const [mentor, setMentor] = useState(false)
   const [calling, setCalling] = useState(false)
   const [live, setLive] = useState(false),
     [toast, pop] = useState(''),
@@ -70,6 +71,7 @@ export function App() {
         setLive(v.live)
         setVoiceAvailable(v.voice !== false)
         setAgent(v.agent)
+        setMentor(!!v.mentor)
         changeConnection('')
       } catch {
         if (controller.signal.aborted) return
@@ -103,6 +105,7 @@ export function App() {
   const state = {
     ui,
     agent,
+    mentor: live && mentor,
     invited,
     voiceAvailable,
     calling,
@@ -262,6 +265,7 @@ export function App() {
               live={live}
               onChange={(v) => {
                 setAgent(v.agent)
+                setMentor(!!v.mentor)
                 setLive(v.live)
                 dialog(null)
               }}

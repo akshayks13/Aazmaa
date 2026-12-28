@@ -7,6 +7,42 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/status', (r) => r.fulfill({ json: { live: false } }))
   await page.route('**/api/ai/**', (r) => r.abort())
 })
+test('Cowork sample requires a click, keeps the brief available on failure and sends only the topic', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true, mentor: true } }))
+  const requests = []
+  await page.route('**/api/ai/mentor', (r) => {
+    requests.push(r.request().postDataJSON())
+    return requests.length === 1
+      ? r.abort()
+      : r.fulfill({
+          json: {
+            ask: 'Can I collect the order?',
+            mistake: 'A rush booking will fit.',
+            probe: 'How much budget remains?',
+          },
+        })
+  })
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/#shift/printing')
+  await page.getByText('Classroom review').click()
+  await click(page, 'Try a sample lesson')
+  await expect(page.getByText('Class discussion with Sarvam Cowork')).toBeVisible()
+  expect(requests).toHaveLength(0)
+  await click(page, 'Start class discussion')
+  await expect(page.locator('.shiftClass [role=alert]')).toContainText('Discussion unavailable')
+  await expect(page.getByText('Download teaching brief')).toBeVisible()
+  await click(page, 'Start class discussion')
+  await expect(page.locator('.shiftClass')).toContainText('How much budget remains?')
+  expect(requests).toHaveLength(2)
+  expect(requests[1]).toEqual({
+    focus: 'budget',
+    trade: expect.stringMatching(/^(bakery|delivery|tailoring)$/),
+    lang: 'en',
+  })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+})
 test('a print shop survives a reload and can replay an impossible rush order', async ({ page }) => {
   await page.goto('/#shift/printing')
   await click(page, 'Check earlier bookings')

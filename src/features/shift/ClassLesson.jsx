@@ -4,10 +4,11 @@ import { useApp } from '../../app/context'
 import { labels, names, units } from './catalogue'
 import { classExample } from './lesson'
 import { Transfer } from './Transfer'
+import { Mentor } from './Mentor'
 import { saveBlob } from './files'
 
 export function ClassLesson({ job, stats }) {
-  const { ui } = useApp()
+  const { ui, mentor, lang } = useApp()
   const [round, change] = useState(0)
   const [transfer, submit] = useState()
   const { focus, matched, missed, budget, capacity } = stats
@@ -76,6 +77,9 @@ export function ClassLesson({ job, stats }) {
         </>
       )}
       <p>{question}</p>
+      {mentor && (
+        <Mentor key={lang + orders[0].job.trade + focus} trade={orders[0].job.trade} focus={focus} />
+      )}
       <Transfer key={round} record={{ ...record, transfer }} submit={submit} />
       <div className="actions">
         {transfer && (
@@ -97,7 +101,7 @@ export function ClassLesson({ job, stats }) {
       </div>
       <small>
         {ui(
-          'Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.',
+          'The download contains a sample, its answer key and mistake counts. It stays on this device.',
         )}
       </small>
     </div>

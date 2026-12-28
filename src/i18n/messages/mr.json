@@ -1012,11 +1012,20 @@
   "What to practise next": "पुढे कशाचा सराव करायचा",
   "Mistakes across all completed pairs, counted per order": "सर्व पूर्ण झालेल्या जोड्यांमधील चुका, क्रमानुसार मोजलेल्या",
   "Download teaching brief": "शिक्षण संक्षिप्त माहिती डाउनलोड करा",
-  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "यामध्ये चुकांची संख्या, एक नमुना आणि त्याची उत्तर सूची समाविष्ट आहे. स्वतः वापरा किंवा इंडस कोवर्कमध्ये पेस्ट करा. काहीही आपोआप पाठवले जात नाही.",
   "When should you ask for new terms? Compare the cheapest plan with the budget for each order.": "नवीन अटींसाठी तुम्ही कधी विचारणा करावी? प्रत्येक ऑर्डरच्या बजेटसोबत सर्वात स्वस्त प्लॅनची तुलना करा.",
   "Both orders fit the budget. How does one more booking change the number of batches to prepay?": "दोन्ही ऑर्डर्स बजेटमध्ये बसतात. आणखी एका बुकिंगमुळे प्रीपे करण्यासाठी बॅचेसच्या संख्येत कसा बदल होतो?",
   "Explain the decision to an apprentice. Which booking changes the answer, and why?": "एका शिकाऊ उमेदवाराला हा निर्णय समजावून सांगा. कोणते बुकिंग उत्तर बदलते, आणि का?",
   "Successful first attempts that missed at least one new order": "यशस्वी पहिल्या प्रयत्नांमध्ये किमान एक नवीन ऑर्डर सुटली",
   "Wrong choice between booking and renegotiating": "बुकिंग आणि पुनर्वाटाघाटी यापैकी चुकीची निवड",
-  "Wrong number of prepaid batches": "प्रीपेड बॅचेसची चुकीची संख्या"
+  "Wrong number of prepaid batches": "प्रीपेड बॅचेसची चुकीची संख्या",
+  "The download contains a sample, its answer key and mistake counts. It stays on this device.": "डाउनलोडमध्ये एक नमुना, त्याची उत्तर सूची आणि चुकांची संख्या आहे. ते या डिव्हाइसवरच राहील.",
+  "Try a sample lesson": "नमुना धडा वापरून पहा",
+  "Example class only. Try the discussion without importing any results.": "फक्त उदाहरणात्मक वर्ग. कोणतेही निकाल आयात न करता चर्चा करून पहा.",
+  "Class discussion with Sarvam Cowork": "सर्वम कोवर्कसोबत वर्ग चर्चा",
+  "Apprentice · spot the mistake": "प्रशिक्षु · चूक ओळखा",
+  "Teacher": "शिक्षक",
+  "Only the trade, skill focus and language go to Sarvam. Your files and answers stay here.": "फक्त ट्रेड, स्किल फोकस आणि भाषा सरवमकडे जाते. तुमच्या फाइल्स आणि उत्तरे इथेच राहतील.",
+  "Preparing discussion…": "चर्चा तयार करत आहे…",
+  "Start class discussion": "वर्गातील चर्चा सुरू करा",
+  "Discussion unavailable. Try again or use the teaching brief below.": "चर्चा उपलब्ध नाही. पुन्हा प्रयत्न करा किंवा खालील टीचिंग ब्रीफ वापरा."
 }

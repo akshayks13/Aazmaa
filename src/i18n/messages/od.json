@@ -1012,11 +1012,20 @@
   "What to practise next": "ଆଗକୁ କ'ଣ ଅଭ୍ୟାସ କରିବେ",
   "Mistakes across all completed pairs, counted per order": "ସମସ୍ତ ସମ୍ପୂର୍ଣ୍ଣ ଯୋଡ଼ିର ଭୁଲ୍, କ୍ରମ ଅନୁଯାୟୀ ଗଣାଯାଇଛି",
   "Download teaching brief": "ଶିକ୍ଷାଦାନ ସଂକ୍ଷିପ୍ତ ବିବରଣୀ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
-  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "ଏଥିରେ ଭୁଲ୍ ଗଣନା, ଏକ ନମୁନା ଏବଂ ଏହାର ଉତ୍ତର ସୂଚୀ ଅନ୍ତର୍ଭୁକ୍ତ। ଏହାକୁ ନିଜେ ବ୍ୟବହାର କରନ୍ତୁ କିମ୍ବା ଇଣ୍ଡସ୍ କୋୱାର୍କରେ ପେଷ୍ଟ କରନ୍ତୁ। କିଛି ସ୍ୱୟଂଚାଳିତ ଭାବରେ ପଠାଯାଏ ନାହିଁ।",
   "When should you ask for new terms? Compare the cheapest plan with the budget for each order.": "ନୂଆ ସର୍ତ୍ତ ପାଇଁ ଆପଣ କେବେ ପଚାରିବେ? ପ୍ରତ୍ୟେକ ଅର୍ଡର ପାଇଁ ବଜେଟ୍ ସହିତ ସବୁଠାରୁ ଶସ୍ତା ପ୍ଲାନ୍ ତୁଳନା କରନ୍ତୁ।",
   "Both orders fit the budget. How does one more booking change the number of batches to prepay?": "ଉଭୟ ଅର୍ଡର ବଜେଟ୍ ଭିତରେ ଅଛି। ଆଉ ଗୋଟିଏ ବୁକିଂ କିପରି ପ୍ରିପେ କରିବାକୁ ଥିବା ବ୍ୟାଚ୍ ସଂଖ୍ୟାକୁ ବଦଳାଇବ?",
   "Explain the decision to an apprentice. Which booking changes the answer, and why?": "ଜଣେ ଆପ୍ରେଣ୍ଟିସ୍‌ଙ୍କୁ ନିଷ୍ପତ୍ତି ବୁଝାନ୍ତୁ। କେଉଁ ବୁକିଂ ଉତ୍ତରକୁ ବଦଳାଏ, ଏବଂ କାହିଁକି?",
   "Successful first attempts that missed at least one new order": "ଅତିକମରେ ଗୋଟିଏ ନୂଆ ଅର୍ଡର ମିସ୍ କରିଥିବା ସଫଳ ପ୍ରଥମ ପ୍ରୟାସ",
   "Wrong choice between booking and renegotiating": "ବୁକିଂ ଏବଂ ପୁନଃ ବୁଝାମଣା ମଧ୍ୟରେ ଭୁଲ୍ ପସନ୍ଦ",
-  "Wrong number of prepaid batches": "ଭୁଲ୍ ସଂଖ୍ୟକ ପ୍ରିପେଡ୍ ବ୍ୟାଚ୍"
+  "Wrong number of prepaid batches": "ଭୁଲ୍ ସଂଖ୍ୟକ ପ୍ରିପେଡ୍ ବ୍ୟାଚ୍",
+  "The download contains a sample, its answer key and mistake counts. It stays on this device.": "ଡାଉନଲୋଡରେ ଗୋଟିଏ ନମୁନା, ଏହାର ଉତ୍ତର ସୂଚୀ ଏବଂ ଭୁଲ ସଂଖ୍ୟା ରହିଛି। ଏହା ଏହି ଡିଭାଇସରେ ରହିବ।",
+  "Try a sample lesson": "ଗୋଟିଏ ନମୁନା ପାଠ ଚେଷ୍ଟା କରନ୍ତୁ",
+  "Example class only. Try the discussion without importing any results.": "କେବଳ ଉଦାହରଣ କ୍ଲାସ୍। କୌଣସି ଫଳାଫଳ ଇମ୍ପୋର୍ଟ ନକରି ଆଲୋଚନା ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "Class discussion with Sarvam Cowork": "ସର୍ବମ୍ କୋୱର୍କ ସହିତ କ୍ଲାସ୍ ଆଲୋଚନା",
+  "Apprentice · spot the mistake": "ଆପ୍ରେଣ୍ଟିସ୍ · ଭୁଲଟି ଚିହ୍ନଟ କରନ୍ତୁ",
+  "Teacher": "ଶିକ୍ଷକ",
+  "Only the trade, skill focus and language go to Sarvam. Your files and answers stay here.": "କେବଳ ଟ୍ରେଡ୍, ସ୍କିଲ୍ ଫୋକସ୍ ଏବଂ ଭାଷା ସର୍ଭମ୍‌କୁ ଯାଏ। ଆପଣଙ୍କର ଫାଇଲ୍ ଏବଂ ଉତ୍ତର ଏଠାରେ ରହେ।",
+  "Preparing discussion…": "ଆଲୋଚନା ପ୍ରସ୍ତୁତ କରାଯାଉଛି…",
+  "Start class discussion": "ଶ୍ରେଣୀ ଆଲୋଚନା ଆରମ୍ଭ କରନ୍ତୁ",
+  "Discussion unavailable. Try again or use the teaching brief below.": "ଆଲୋଚନା ଉପଲବ୍ଧ ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ କିମ୍ବା ତଳେ ଥିବା ଟିଚିଂ ବ୍ରିଫ୍ ବ୍ୟବହାର କରନ୍ତୁ।"
 }

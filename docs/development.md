@@ -34,7 +34,7 @@ Run `npm run build:sampler` after changing the offline template, bundled transla
 - Run `npm run build:shift` after changes to the shift UI, rules, translations or artwork. Commit the generated [standalone page](Shift.html) with the source. The server reads that file for classroom downloads. Keep `docs/Shift.html` in the application directory when packaging. The file uses the same React exercise and scorer, with embedded assets and a policy blocking network connections.
 - Run `npm run check:shift` to send fictional English and Hindi stories and one reasoning prompt to Sarvam. It consumes credits. The browser tests cover the exported exercise without a network, language changes, anonymous returns and duplicate handling.
 
-## Nine Sarvam integrations
+## Ten Sarvam integrations
 
 | Service | Working feature | Verification command |
 | --- | --- | --- |
@@ -47,8 +47,15 @@ Run `npm run build:sampler` after changing the offline template, bundled transla
 | [Document AI](https://docs.sarvam.ai/doc-ai/parse/response-format) | Read a single page, poll completion and recover ordered text blocks | `npm run check:studio` |
 | [Dictate](https://docs.sarvam.ai/api/api-guides-tutorials/dictate/overview) | Review the cleaned wording beside the raw voice-note transcript | `npm run check:studio` |
 | [Token Factory](https://docs.sarvam.ai/api/token-factory) · Gemma 4 | Critique a learner’s reasoning and pose a follow-up after the decision | `npm run check:studio` |
+| Cowork via [Managed Agents](https://docs.sarvam.ai/managed-agents/quickstart) | Generate a three-role classroom discussion from a verified topic | `npm run check:mentor` |
 
 The optional `npm run check:decisions` runs 12 live checks for paraphrased actions and abstentions plus four checks of a timing rule with both action orders.
+
+### Classroom Mentor
+
+Create a private agent with the [classroom definition](../server/agents/classroom.json) using Sarvam’s [agent setup](https://docs.sarvam.ai/managed-agents/features/agents-and-models). Save a version, deploy it and set `SARVAM_CLASSROOM_AGENT_ID` alongside the server’s existing `SARVAM_API_KEY`. Restart the backend. The classroom ID is separate from the Samvaad voice ID. The agent uses Sarvam 105B with external tools disabled.
+
+The [mentor service](../server/services/mentor.ts) accepts only a supported trade, skill focus and language. For each of twelve topics it starts a fresh conversation on first use, parses the completed reply and caches the dialogue in memory. Sarvam Translate localises the fixed dialogue on demand. The brief and answer key work even if generation fails. Run `npm run check:mentor -- --all` to test the four trades and all interface languages. Live calls consume credits.
 
 ### Voice setup and verification
 

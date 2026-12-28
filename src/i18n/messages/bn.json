@@ -1017,6 +1017,15 @@
   "What to practise next": "এরপর কী অনুশীলন করবেন",
   "Mistakes across all completed pairs, counted per order": "সম্পন্ন সমস্ত জোড়ার ভুল, ক্রমানুসারে গণনা করা হয়েছে",
   "Download teaching brief": "শিক্ষণীয় সংক্ষিপ্ত বিবরণ ডাউনলোড করুন",
-  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "এতে ভুলের গণনা, একটি নমুনা এবং তার উত্তরমালা রয়েছে। আপনি নিজেই এটি ব্যবহার করতে পারেন বা Indus Cowork-এ পেস্ট করতে পারেন। স্বয়ংক্রিয়ভাবে কিছুই পাঠানো হয় না।",
-  "Successful first attempts that missed at least one new order": "প্রথম চেষ্টায় সফল হলেও অন্তত একটি নতুন অর্ডার মিস হয়েছে"
+  "Successful first attempts that missed at least one new order": "প্রথম চেষ্টায় সফল হলেও অন্তত একটি নতুন অর্ডার মিস হয়েছে",
+  "The download contains a sample, its answer key and mistake counts. It stays on this device.": "ডাউনলোডে একটি নমুনা, এর উত্তরপত্র এবং ভুলের সংখ্যা রয়েছে। এটি এই ডিভাইসেই থাকবে।",
+  "Try a sample lesson": "একটি নমুনা পাঠ চেষ্টা করুন",
+  "Example class only. Try the discussion without importing any results.": "শুধুমাত্র উদাহরণ ক্লাস। কোনো ফলাফল ইমপোর্ট না করেই আলোচনাটি চেষ্টা করুন।",
+  "Class discussion with Sarvam Cowork": "সারভাম কোওয়ার্কের সাথে ক্লাস আলোচনা",
+  "Apprentice · spot the mistake": "প্রশিক্ষার্থী · ভুলটি খুঁজে বের করুন",
+  "Teacher": "শিক্ষক",
+  "Only the trade, skill focus and language go to Sarvam. Your files and answers stay here.": "শুধুমাত্র ট্রেড, স্কিল ফোকাস এবং ভাষা সারভামে যাবে। আপনার ফাইল এবং উত্তর এখানেই থাকবে।",
+  "Preparing discussion…": "আলোচনার প্রস্তুতি চলছে…",
+  "Start class discussion": "ক্লাস আলোচনা শুরু করুন",
+  "Discussion unavailable. Try again or use the teaching brief below.": "আলোচনা উপলব্ধ নয়। আবার চেষ্টা করুন অথবা নিচের টিচিং ব্রিফটি ব্যবহার করুন।"
 }

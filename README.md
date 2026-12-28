@@ -29,6 +29,8 @@ The receipt shows every recovery that fits. Replay with a different advance book
 
 **Teach from the mistakes.** Classroom review shows how often a successful first attempt led to a miss in a different trade. It picks a fresh pair of orders to practise either how much to book or when to renegotiate. Teachers can download the example and answer key without sharing individual responses.
 
+**Try a live class discussion.** Open [Print shop](https://aazmaa.vercel.app/#shift/printing) → **Classroom review** → **Try a sample lesson** → **Start class discussion**. Listen to a customer, spot the apprentice’s mistake and use the teacher’s question to test your reasoning. No class files needed.
+
 [Follow the print shop walkthrough](docs/guide.md#run-a-shift) · [Review a class](docs/guide.md#classroom-review)
 
 ## What does an experienced worker notice?
@@ -111,8 +113,9 @@ In **The silent teammate**, a colleague was interrupted twice. They might want f
 | Dictate | Shows cleaned voice-note text beside the raw transcript for correction. |
 | Prism | Matches a reply to a supported action and applies a learner’s rule to each situation. |
 | Token Factory · Gemma 4 | Challenges the learner’s explanation with a follow-up question after the decision. |
+| Cowork · Classroom Mentor | A deployed Sarvam agent drafts a discussion for the selected trade and learning goal. The simulator keeps control of scoring. |
 
-The built-in customer uses **Simran** or **Shubh**. Samvaad is an optional third choice. See [voice setup](docs/development.md#voice-setup-and-verification) and [verification commands for all nine integrations](docs/development.md#nine-sarvam-integrations).
+The built-in customer uses **Simran** or **Shubh**. Samvaad is an optional third choice. See [voice setup](docs/development.md#voice-setup-and-verification) and [verification commands for all ten integrations](docs/development.md#ten-sarvam-integrations).
 
 ## How it works
 

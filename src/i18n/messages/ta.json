@@ -1017,6 +1017,15 @@
   "What to practise next": "அடுத்து எதை பயிற்சி செய்வது",
   "Mistakes across all completed pairs, counted per order": "முடிக்கப்பட்ட அனைத்து ஜோடிகளிலும் உள்ள தவறுகள், வரிசைப்படி எண்ணப்பட்டவை",
   "Download teaching brief": "பயிற்றுவிப்பு சுருக்கத்தை பதிவிறக்கம் செய்க",
-  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "தவறுகளின் எண்ணிக்கைகள், ஒரு மாதிரி மற்றும் அதன் விடைக்குறிப்பு ஆகியவை இதில் உள்ளன. இதை நீங்களே பயன்படுத்திக் கொள்ளுங்கள் அல்லது Indus Cowork-இல் ஒட்டவும். எதுவும் தானாக அனுப்பப்படாது.",
-  "Successful first attempts that missed at least one new order": "குறைந்தபட்சம் ஒரு புதிய ஆர்டரையாவது தவறவிட்ட வெற்றிகரமான முதல் முயற்சிகள்"
+  "Successful first attempts that missed at least one new order": "குறைந்தபட்சம் ஒரு புதிய ஆர்டரையாவது தவறவிட்ட வெற்றிகரமான முதல் முயற்சிகள்",
+  "The download contains a sample, its answer key and mistake counts. It stays on this device.": "பதிவிறக்கத்தில் ஒரு மாதிரி, அதன் விடைக்குறிப்பு மற்றும் பிழை எண்ணிக்கைகள் உள்ளன. இது இந்த சாதனத்திலேயே இருக்கும்.",
+  "Try a sample lesson": "ஒரு மாதிரி பாடத்தை முயற்சிக்கவும்",
+  "Example class only. Try the discussion without importing any results.": "உதாரண வகுப்பு மட்டும். எந்த முடிவுகளையும் இறக்குமதி செய்யாமல் விவாதத்தை முயற்சிக்கவும்.",
+  "Class discussion with Sarvam Cowork": "சர்வாம் கோவொர்க்குடன் வகுப்பு விவாதம்",
+  "Apprentice · spot the mistake": "பயிற்சியாளர் · பிழையைக் கண்டறியவும்",
+  "Teacher": "ஆசிரியர்",
+  "Only the trade, skill focus and language go to Sarvam. Your files and answers stay here.": "தொழில், திறன் கவனம் மற்றும் மொழி மட்டுமே சர்வம்-க்கு செல்லும். உங்கள் கோப்புகளும் பதில்களும் இங்கேயே இருக்கும்.",
+  "Preparing discussion…": "விவாதத்தை தயார் செய்கிறோம்…",
+  "Start class discussion": "வகுப்பு விவாதத்தை தொடங்கு",
+  "Discussion unavailable. Try again or use the teaching brief below.": "விவாதம் கிடைக்கவில்லை. மீண்டும் முயற்சிக்கவும் அல்லது கீழே உள்ள கற்பித்தல் சுருக்கத்தைப் பயன்படுத்தவும்."
 }

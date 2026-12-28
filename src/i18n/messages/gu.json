@@ -1016,7 +1016,16 @@
   "What to practise next": "આગળ શું પ્રેક્ટિસ કરવી",
   "Mistakes across all completed pairs, counted per order": "બધા પૂર્ણ થયેલા જોડીઓમાં થયેલી ભૂલો, ક્રમ પ્રમાણે ગણાયેલી",
   "Download teaching brief": "શિક્ષણ સંક્ષિપ્ત નોંધ ડાઉનલોડ કરો",
-  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "તેમાં ભૂલ ગણતરીઓ, એક નમૂનો અને તેની ઉત્તર કુંડી સામેલ છે. તેનો જાતે ઉપયોગ કરો અથવા ઇન્ડસ કોવર્કમાં પેસ્ટ કરો. કંઈ પણ આપમેળે મોકલવામાં આવતું નથી.",
   "Both orders fit the budget. How does one more booking change the number of batches to prepay?": "બંને ઓર્ડર બજેટમાં છે. એક વધારાનું બુકિંગ થાય તો કેટલા બેચ માટે અગાઉથી ચૂકવણી કરવી પડશે?",
-  "Successful first attempts that missed at least one new order": "પહેલો પ્રયાસ સફળ રહ્યો પણ ઓછામાં ઓછા એક નવા ઓર્ડરમાં ભૂલ થઈ હોય તેવા પ્રયાસો"
+  "Successful first attempts that missed at least one new order": "પહેલો પ્રયાસ સફળ રહ્યો પણ ઓછામાં ઓછા એક નવા ઓર્ડરમાં ભૂલ થઈ હોય તેવા પ્રયાસો",
+  "The download contains a sample, its answer key and mistake counts. It stays on this device.": "ડાઉનલોડમાં એક નમૂનો, તેની ઉત્તરવહી અને ભૂલોની સંખ્યા છે. તે આ ઉપકરણ પર જ રહેશે.",
+  "Try a sample lesson": "નમૂનાનો પાઠ અજમાવો",
+  "Example class only. Try the discussion without importing any results.": "માત્ર ઉદાહરણ વર્ગ. કોઈ પરિણામો આયાત કર્યા વિના ચર્ચા અજમાવો.",
+  "Class discussion with Sarvam Cowork": "સર્વમ કોવર્ક સાથે વર્ગ ચર્ચા",
+  "Apprentice · spot the mistake": "શિષ્ય · ભૂલ શોધો",
+  "Teacher": "શિક્ષક",
+  "Only the trade, skill focus and language go to Sarvam. Your files and answers stay here.": "માત્ર વેપાર, કૌશલ્ય પર ધ્યાન અને ભાષા સરવમ પર જાય છે. તમારી ફાઇલો અને જવાબો અહીં જ રહે છે.",
+  "Preparing discussion…": "ચર્ચા તૈયાર કરી રહ્યા છીએ…",
+  "Start class discussion": "વર્ગ ચર્ચા શરૂ કરો",
+  "Discussion unavailable. Try again or use the teaching brief below.": "ચર્ચા ઉપલબ્ધ નથી. ફરી પ્રયાસ કરો અથવા નીચે આપેલી શિક્ષણ માર્ગદર્શિકાનો ઉપયોગ કરો."
 }

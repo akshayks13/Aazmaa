@@ -12,6 +12,7 @@ export function Classroom({ job }) {
   const [invalid, reject] = useState(0)
   const [busy, wait] = useState(false)
   const [error, report] = useState(false)
+  const [sample, openSample] = useState(false)
   async function download() {
     report(false)
     wait(true)
@@ -33,6 +34,7 @@ export function Classroom({ job }) {
     const files = Array.from(e.target.files)
     e.target.value = ''
     if (!files.length) return
+    openSample(false)
     wait(true)
     const seen = new Map(rows.map((row) => [row.slip.id, row]))
     let accepted = 0
@@ -72,12 +74,31 @@ export function Classroom({ job }) {
         )}
       </p>
       <div className="actions">
+        {!rows.length && (
+          <button
+            className="btn light"
+            disabled={busy}
+            aria-expanded={sample}
+            onClick={() => openSample(!sample)}
+          >
+            {ui('Try a sample lesson')}
+          </button>
+        )}
         <button className="btn gold" disabled={busy} onClick={download}>
           <Download />
           {ui('Download offline case')}
         </button>
         {error && <span role="alert">{ui('Sample unavailable. Try again.')}</span>}
       </div>
+      {sample && !rows.length && (
+        <>
+          <p>{ui('Example class only. Try the discussion without importing any results.')}</p>
+          <ClassLesson
+            job={job}
+            stats={{ focus: 'budget', matched: 0, missed: 0, capacity: 0, budget: 0 }}
+          />
+        </>
+      )}
       <label>
         {ui('Open returned decisions')}
         <input disabled={busy} type="file" multiple accept=".json" onChange={grade} />

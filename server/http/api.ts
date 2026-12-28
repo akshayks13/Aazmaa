@@ -63,7 +63,11 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse, path:
     const status = access.status(req)
     const body =
       group === 'status'
-        ? { ...status, agent: status.live && status.voice !== false ? agentSettings() : null }
+        ? {
+            ...status,
+            mentor: status.live && !!process.env.SARVAM_CLASSROOM_AGENT_ID?.trim(),
+            agent: status.live && status.voice !== false ? agentSettings() : null,
+          }
         : group === 'room'
           ? room(action, data)
           : await sarvam(action, data)
