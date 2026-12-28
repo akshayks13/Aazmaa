@@ -1006,5 +1006,17 @@
   "Enter a valid invite code for live access.": "લાઇવ એક્સેસ માટે માન્ય ઇન્વાઇટ કોડ દાખલ કરો.",
   "Live request limit reached. Continue in local practice or try again later.": "લાઇવ વિનંતી મર્યાદા પહોંચી ગઈ છે. લોકલ પ્રેક્ટિસમાં ચાલુ રાખો અથવા પછીથી ફરી પ્રયાસ કરો.",
   "Try two new orders": "બે નવા ઑર્ડર અજમાવો",
-  "Try two orders without hints. Both answers are saved together on this receipt.": "સંકેત વગર બે ઑર્ડર અજમાવો. બંને જવાબો આ રસીદ પર એકસાથે સાચવવામાં આવશે."
+  "Try two orders without hints. Both answers are saved together on this receipt.": "સંકેત વગર બે ઑર્ડર અજમાવો. બંને જવાબો આ રસીદ પર એકસાથે સાચવવામાં આવશે.",
+  "When should you ask for new terms? Compare the cheapest plan with the budget for each order.": "તમારે નવી શરતો માટે ક્યારે પૂછવું જોઈએ? દરેક ઓર્ડર માટે સૌથી સસ્તી યોજનાની બજેટ સાથે સરખામણી કરો.",
+  "Explain the decision to an apprentice. Which booking changes the answer, and why?": "એક એપ્રેન્ટિસને નિર્ણય સમજાવો. કઈ બુકિંગ જવાબ બદલે છે, અને શા માટે?",
+  "Wrong choice between booking and renegotiating": "બુકિંગ અને પુનર્વિચાર વચ્ચે ખોટી પસંદગી",
+  "Wrong number of prepaid batches": "પ્રીપેડ બેચની ખોટી સંખ્યા",
+  "Write a short classroom dialogue in this language. Ask for both decisions before explaining the answers. Keep the numbers unchanged.": "આ ભાષામાં એક ટૂંકો વર્ગખંડનો સંવાદ લખો. જવાબો સમજાવતા પહેલાં બંને નિર્ણયો પૂછો. સંખ્યાઓને બદલ્યા વિના રાખો.",
+  "Teacher answer key": "શિક્ષક ઉત્તર કુંડી",
+  "What to practise next": "આગળ શું પ્રેક્ટિસ કરવી",
+  "Mistakes across all completed pairs, counted per order": "બધા પૂર્ણ થયેલા જોડીઓમાં થયેલી ભૂલો, ક્રમ પ્રમાણે ગણાયેલી",
+  "Download teaching brief": "શિક્ષણ સંક્ષિપ્ત નોંધ ડાઉનલોડ કરો",
+  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "તેમાં ભૂલ ગણતરીઓ, એક નમૂનો અને તેની ઉત્તર કુંડી સામેલ છે. તેનો જાતે ઉપયોગ કરો અથવા ઇન્ડસ કોવર્કમાં પેસ્ટ કરો. કંઈ પણ આપમેળે મોકલવામાં આવતું નથી.",
+  "Both orders fit the budget. How does one more booking change the number of batches to prepay?": "બંને ઓર્ડર બજેટમાં છે. એક વધારાનું બુકિંગ થાય તો કેટલા બેચ માટે અગાઉથી ચૂકવણી કરવી પડશે?",
+  "Successful first attempts that missed at least one new order": "પહેલો પ્રયાસ સફળ રહ્યો પણ ઓછામાં ઓછા એક નવા ઓર્ડરમાં ભૂલ થઈ હોય તેવા પ્રયાસો"
 }

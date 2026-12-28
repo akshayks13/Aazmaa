@@ -1006,5 +1006,17 @@
   "Check both orders": "ಎರಡೂ ಆದೇಶಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
   "Check your invite code and try again.": "ನಿಮ್ಮ ಆಹ್ವಾನ ಕೋಡ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "Enter a valid invite code for live access.": "ಲೈವ್ ಪ್ರವೇಶಕ್ಕಾಗಿ ಮಾನ್ಯವಾದ ಆಹ್ವಾನ ಕೋಡ್ ಅನ್ನು ನಮೂದಿಸಿ.",
-  "Live request limit reached. Continue in local practice or try again later.": "ಲೈವ್ ವಿನಂತಿ ಮಿತಿ ತಲುಪಿದೆ. ಸ್ಥಳೀಯ ಅಭ್ಯಾಸದಲ್ಲಿ ಮುಂದುವರಿಸಿ ಅಥವಾ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  "Live request limit reached. Continue in local practice or try again later.": "ಲೈವ್ ವಿನಂತಿ ಮಿತಿ ತಲುಪಿದೆ. ಸ್ಥಳೀಯ ಅಭ್ಯಾಸದಲ್ಲಿ ಮುಂದುವರಿಸಿ ಅಥವಾ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "When should you ask for new terms? Compare the cheapest plan with the budget for each order.": "ಹೊಸ ಷರತ್ತುಗಳನ್ನು ನೀವು ಯಾವಾಗ ಕೇಳಬೇಕು? ಪ್ರತಿ ಆರ್ಡರ್‌ಗೆ ಬಜೆಟ್‌ನೊಂದಿಗೆ ಅತ್ಯಂತ ಅಗ್ಗದ ಯೋಜನೆಯನ್ನು ಹೋಲಿಸಿ.",
+  "Both orders fit the budget. How does one more booking change the number of batches to prepay?": "ಎರಡೂ ಆರ್ಡರ್‌ಗಳು ಬಜೆಟ್‌ಗೆ ಸರಿಹೊಂದುತ್ತವೆ. ಇನ್ನೊಂದು ಬುಕಿಂಗ್ ಪ್ರಿಪೇಯ್ ಮಾಡಬೇಕಾದ ಬ್ಯಾಚ್‌ಗಳ ಸಂಖ್ಯೆಯನ್ನು ಹೇಗೆ ಬದಲಾಯಿಸುತ್ತದೆ?",
+  "Explain the decision to an apprentice. Which booking changes the answer, and why?": "ಅಪ್ರೆಂಟಿಸ್‌ಗೆ ನಿರ್ಧಾರವನ್ನು ವಿವರಿಸಿ. ಯಾವ ಬುಕಿಂಗ್ ಉತ್ತರವನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ, ಮತ್ತು ಏಕೆ?",
+  "Successful first attempts that missed at least one new order": "ಕನಿಷ್ಠ ಒಂದು ಹೊಸ ಆರ್ಡರ್ ಅನ್ನು ತಪ್ಪಿಸಿಕೊಂಡ ಯಶಸ್ವಿ ಮೊದಲ ಪ್ರಯತ್ನಗಳು",
+  "Wrong choice between booking and renegotiating": "ಬುಕಿಂಗ್ ಮತ್ತು ಮರು-ಮಾತುಕತೆ ನಡುವಿನ ತಪ್ಪು ಆಯ್ಕೆ",
+  "Wrong number of prepaid batches": "ಪ್ರಿಪೇಯ್ ಮಾಡಿದ ಬ್ಯಾಚ್‌ಗಳ ತಪ್ಪು ಸಂಖ್ಯೆ",
+  "Write a short classroom dialogue in this language. Ask for both decisions before explaining the answers. Keep the numbers unchanged.": "ಈ ಭಾಷೆಯಲ್ಲಿ ಒಂದು ಸಣ್ಣ ತರಗತಿಯ ಸಂಭಾಷಣೆಯನ್ನು ಬರೆಯಿರಿ. ಉತ್ತರಗಳನ್ನು ವಿವರಿಸುವ ಮೊದಲು ಎರಡೂ ನಿರ್ಧಾರಗಳನ್ನು ಕೇಳಿ. ಸಂಖ್ಯೆಗಳನ್ನು ಬದಲಾಯಿಸಬೇಡಿ.",
+  "Teacher answer key": "ಶಿಕ್ಷಕರ ಉತ್ತರ ಕೀ",
+  "What to practise next": "ಮುಂದೆ ಏನನ್ನು ಅಭ್ಯಾಸ ಮಾಡಬೇಕು",
+  "Mistakes across all completed pairs, counted per order": "ಪೂರ್ಣಗೊಂಡ ಎಲ್ಲಾ ಜೋಡಿಗಳಲ್ಲಿನ ತಪ್ಪುಗಳು, ಕ್ರಮಾನುಸಾರ ಎಣಿಸಲಾಗಿದೆ",
+  "Download teaching brief": "ಬೋಧನಾ ಸಂಕ್ಷಿಪ್ತವನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "ತಪ್ಪುಗಳ ಎಣಿಕೆಗಳು, ಒಂದು ಮಾದರಿ ಮತ್ತು ಅದರ ಉತ್ತರ ಕೀಯನ್ನು ಒಳಗೊಂಡಿದೆ. ಇದನ್ನು ನೀವೇ ಬಳಸಿ ಅಥವಾ ಇಂಡಸ್ ಕೋವರ್ಕ್‌ಗೆ ಪೇಸ್ಟ್ ಮಾಡಿ. ಯಾವುದನ್ನೂ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ."
 }

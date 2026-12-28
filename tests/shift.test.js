@@ -12,8 +12,51 @@ import {
   trades,
 } from '../shared/shift.ts'
 import { templates } from '../src/features/shift/catalogue.js'
+import { lessonFocus, classExample } from '../src/features/shift/lesson.ts'
 import { extractShift } from '../server/services/shift.ts'
 const preset = (trade) => shiftSchema.parse({ trade, ...templates[trade] })
+test('class review separates missed decisions from missing pairs and includes valid refusals', () => {
+  const job = preset('printing')
+  const first = { partner: 1, late: 0 }
+  const slip = { job, id: crypto.randomUUID(), checked: true, first, plan: first, decline: true }
+  const plan = { partner: 2, late: 0 }
+  const { record, orders } = classExample(job, 'budget', 0)
+  const right = orders.map((row) => row.expected)
+  const missed = reviewSlip(job, { ...slip, ...record, transfer: [0, 0] })
+  const kept = reviewSlip(job, {
+    ...slip,
+    ...record,
+    first: plan,
+    plan,
+    decline: false,
+    transfer: right,
+  })
+  const failed = reviewSlip(job, { ...slip, ...record, decline: false, transfer: [-1, -1] })
+  assert.deepEqual(lessonFocus([reviewSlip(job, slip), missed, kept, failed]), {
+    matched: 2,
+    missed: 1,
+    budget: 2,
+    capacity: 1,
+    focus: 'budget',
+  })
+  assert.equal(lessonFocus([kept]).focus, 'explain')
+})
+
+test('reteaching pairs target the observed error and keep both decisions distinct', () => {
+  for (const focus of ['budget', 'capacity', 'explain']) {
+    const job = preset('delivery')
+    for (let i = 0; i < 32; i++) {
+      const { record, orders } = classExample(job, focus, i)
+      assert.ok(orders.every((row) => row.job.trade !== job.trade))
+      assert.equal(
+        orders.some((row) => row.expected === -1),
+        focus !== 'capacity',
+      )
+      assert.notEqual(orders[0].expected, orders[1].expected)
+      assert.equal(checkTransfer({ ...record, transfer: orders.map((row) => row.expected) }).score, 2)
+    }
+  }
+})
 test('every shift starts solvable, conserves whole batches and permits a legal recovery', () => {
   for (const trade of trades) {
     const job = preset(trade)

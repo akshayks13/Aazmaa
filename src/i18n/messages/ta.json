@@ -1006,5 +1006,17 @@
   "Check your invite code and try again.": "உங்கள் அழைப்புக் குறியீட்டைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
   "Enter a valid invite code for live access.": "நேரடி அணுகலுக்குச் சரியான அழைப்புக் குறியீட்டை உள்ளிடவும்.",
   "Live request limit reached. Continue in local practice or try again later.": "நேரடி கோரிக்கை வரம்பு எட்டப்பட்டது. உள்ளூர் பயிற்சியில் தொடரவும் அல்லது பின்னர் மீண்டும் முயற்சிக்கவும்.",
-  "Find the cheapest way to keep each promise after losing one slot. How many partner batches should you prepay? Rush bookings cost double. Ask for new terms only if no plan fits.": "ஒரு slot-ஐ இழந்த பிறகு ஒவ்வொரு வாக்குறுதியையும் காப்பாற்ற மலிவான வழியைக் கண்டறியவும். எத்தனை partner batches-க்கு நீங்கள் முன்கூட்டியே பணம் செலுத்த வேண்டும்? அவசர bookings-க்கு இருமடங்கு செலவாகும். எந்தத் திட்டமும் பொருந்தவில்லை என்றால் மட்டுமே புதிய விதிமுறைகளைக் கேளுங்கள்."
+  "Find the cheapest way to keep each promise after losing one slot. How many partner batches should you prepay? Rush bookings cost double. Ask for new terms only if no plan fits.": "ஒரு slot-ஐ இழந்த பிறகு ஒவ்வொரு வாக்குறுதியையும் காப்பாற்ற மலிவான வழியைக் கண்டறியவும். எத்தனை partner batches-க்கு நீங்கள் முன்கூட்டியே பணம் செலுத்த வேண்டும்? அவசர bookings-க்கு இருமடங்கு செலவாகும். எந்தத் திட்டமும் பொருந்தவில்லை என்றால் மட்டுமே புதிய விதிமுறைகளைக் கேளுங்கள்.",
+  "When should you ask for new terms? Compare the cheapest plan with the budget for each order.": "புதிய நிபந்தனைகளை எப்போது கேட்க வேண்டும்? ஒவ்வொரு ஆர்டருக்கான பட்ஜெட்டுடன் மலிவான திட்டத்தை ஒப்பிடுக.",
+  "Both orders fit the budget. How does one more booking change the number of batches to prepay?": "இரண்டு ஆர்டர்களும் பட்ஜெட்டுக்குள் அடங்கும். மேலும் ஒரு புக்கிங் செய்தால், முன்கூட்டியே செலுத்த வேண்டிய பேட்ச்களின் எண்ணிக்கை எப்படி மாறும்?",
+  "Explain the decision to an apprentice. Which booking changes the answer, and why?": "ஒரு பயிற்சியாளருக்கு இந்த முடிவை விளக்குங்கள். எந்த புக்கிங் பதிலை மாற்றுகிறது, ஏன்?",
+  "Wrong choice between booking and renegotiating": "புக்கிங் மற்றும் மறுபேச்சுவார்த்தை ஆகியவற்றுக்கு இடையே தவறான தேர்வு",
+  "Wrong number of prepaid batches": "முன்கூட்டியே செலுத்தப்பட்ட பேட்ச்களின் தவறான எண்ணிக்கை",
+  "Write a short classroom dialogue in this language. Ask for both decisions before explaining the answers. Keep the numbers unchanged.": "இந்த மொழியில் ஒரு சிறிய வகுப்பறை உரையாடலை எழுதுங்கள். பதில்களை விளக்குவதற்கு முன் இரண்டு முடிவுகளையும் கேளுங்கள். எண்களை மாற்றாமல் அப்படியே வைக்கவும்.",
+  "Teacher answer key": "ஆசிரியர் விடைக்குறிப்பு",
+  "What to practise next": "அடுத்து எதை பயிற்சி செய்வது",
+  "Mistakes across all completed pairs, counted per order": "முடிக்கப்பட்ட அனைத்து ஜோடிகளிலும் உள்ள தவறுகள், வரிசைப்படி எண்ணப்பட்டவை",
+  "Download teaching brief": "பயிற்றுவிப்பு சுருக்கத்தை பதிவிறக்கம் செய்க",
+  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "தவறுகளின் எண்ணிக்கைகள், ஒரு மாதிரி மற்றும் அதன் விடைக்குறிப்பு ஆகியவை இதில் உள்ளன. இதை நீங்களே பயன்படுத்திக் கொள்ளுங்கள் அல்லது Indus Cowork-இல் ஒட்டவும். எதுவும் தானாக அனுப்பப்படாது.",
+  "Successful first attempts that missed at least one new order": "குறைந்தபட்சம் ஒரு புதிய ஆர்டரையாவது தவறவிட்ட வெற்றிகரமான முதல் முயற்சிகள்"
 }

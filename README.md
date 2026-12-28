@@ -27,6 +27,8 @@ The receipt shows every recovery that fits. Replay with a different advance book
 
 **Make your own.** In the full app, open **Creator studio → Build a shift**. Tell a story, upload a redacted order or edit a sample. Sarvam extracts seven quantities with supporting quotes. You check the numbers before they become a playable shift. A teacher can share one offline file and [review returned decisions](docs/guide.md#classroom-review) in the browser.
 
+**Teach from the mistakes.** Classroom review shows how often a successful first attempt led to a miss in a different trade. It picks a fresh pair of orders to practise either how much to book or when to renegotiate. Teachers can download the example and answer key without sharing individual responses.
+
 [Follow the print shop walkthrough](docs/guide.md#run-a-shift) · [Review a class](docs/guide.md#classroom-review)
 
 ## What does an experienced worker notice?

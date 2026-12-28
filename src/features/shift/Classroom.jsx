@@ -3,6 +3,8 @@ import { Download, UsersRound } from 'lucide-react'
 import { useApp } from '../../app/context'
 import { reviewSlip, shiftSchema } from '../../../shared/shift'
 import { saveBlob } from './files'
+import { lessonFocus } from './lesson'
+import { ClassLesson } from './ClassLesson'
 
 export function Classroom({ job }) {
   const { ui, lang } = useApp()
@@ -118,6 +120,9 @@ export function Classroom({ job }) {
                 {ui('Only completed pairs count. A dash means the learner skipped the check.')}
               </small>
             </div>
+          )}
+          {tested.length > 0 && (
+            <ClassLesson key={tested.length} job={job} stats={lessonFocus(tested)} />
           )}
           <div className="shiftTable">
             <table>

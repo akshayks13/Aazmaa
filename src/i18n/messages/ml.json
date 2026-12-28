@@ -1006,5 +1006,17 @@
   "Check both orders": "രണ്ട് ഓർഡറുകളും പരിശോധിക്കുക",
   "Check your invite code and try again.": "നിങ്ങളുടെ ഇൻവൈറ്റ് കോഡ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
   "Enter a valid invite code for live access.": "ലൈവ് ആക്സസിനായി സാധുവായ ഒരു ഇൻവൈറ്റ് കോഡ് നൽകുക.",
-  "Live request limit reached. Continue in local practice or try again later.": "ലൈവ് റിക്വസ്റ്റ് പരിധി എത്തി. ലോക്കൽ പ്രാക്ടീസിൽ തുടരുക അല്ലെങ്കിൽ പിന്നീട് വീണ്ടും ശ്രമിക്കുക."
+  "Live request limit reached. Continue in local practice or try again later.": "ലൈവ് റിക്വസ്റ്റ് പരിധി എത്തി. ലോക്കൽ പ്രാക്ടീസിൽ തുടരുക അല്ലെങ്കിൽ പിന്നീട് വീണ്ടും ശ്രമിക്കുക.",
+  "When should you ask for new terms? Compare the cheapest plan with the budget for each order.": "പുതിയ നിബന്ധനകൾ എപ്പോൾ ചോദിക്കണം? ഓരോ ഓർഡറിനുമുള്ള ബജറ്റുമായി ഏറ്റവും വിലകുറഞ്ഞ പ്ലാൻ താരതമ്യം ചെയ്യുക.",
+  "Both orders fit the budget. How does one more booking change the number of batches to prepay?": "രണ്ട് ഓർഡറുകളും ബജറ്റിന് അനുയോജ്യമാണ്. ഒരു ബുക്കിംഗ് കൂടി വരുമ്പോൾ പ്രീപെയ്ഡ് ചെയ്യേണ്ട ബാച്ചുകളുടെ എണ്ണം എങ്ങനെ മാറും?",
+  "Explain the decision to an apprentice. Which booking changes the answer, and why?": "ഒരു അപ്രന്റീസിനോട് തീരുമാനം വിശദീകരിക്കുക. ഏത് ബുക്കിംഗാണ് ഉത്തരം മാറ്റുന്നത്, എന്തുകൊണ്ട്?",
+  "Wrong choice between booking and renegotiating": "ബുക്കിംഗും പുനർചർച്ചയും തമ്മിലുള്ള തെറ്റായ തിരഞ്ഞെടുപ്പ്",
+  "Wrong number of prepaid batches": "തെറ്റായ എണ്ണം പ്രീപെയ്ഡ് ബാച്ചുകൾ",
+  "Write a short classroom dialogue in this language. Ask for both decisions before explaining the answers. Keep the numbers unchanged.": "ഈ ഭാഷയിൽ ഒരു ചെറിയ ക്ലാസ്സ്റൂം സംഭാഷണം എഴുതുക. ഉത്തരങ്ങൾ വിശദീകരിക്കുന്നതിന് മുമ്പ് രണ്ട് തീരുമാനങ്ങളും ചോദിക്കുക. അക്കങ്ങൾ മാറ്റാതെ നിലനിർത്തുക.",
+  "Teacher answer key": "അധ്യാപകന്റെ ഉത്തരസൂചിക",
+  "What to practise next": "അടുത്തതായി എന്ത് പരിശീലിക്കണം",
+  "Mistakes across all completed pairs, counted per order": "പൂർത്തിയാക്കിയ എല്ലാ ജോഡികളിലെയും തെറ്റുകൾ, ഓരോ ക്രമത്തിലും എണ്ണിയത്",
+  "Download teaching brief": "പഠനരേഖ ഡൗൺലോഡ് ചെയ്യുക",
+  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "തെറ്റുകളുടെ എണ്ണം, ഒരു മാതൃക, അതിന്റെ ഉത്തരസൂചിക എന്നിവ ഉൾപ്പെടുന്നു. നിങ്ങൾ തന്നെ ഉപയോഗിക്കുക അല്ലെങ്കിൽ Indus Cowork-ൽ പേസ്റ്റ് ചെയ്യുക. ഒന്നും സ്വയമേവ അയക്കില്ല.",
+  "Successful first attempts that missed at least one new order": "കുറഞ്ഞത് ഒരു പുതിയ ഓർഡറെങ്കിലും നഷ്ടപ്പെട്ട വിജയകരമായ ആദ്യ ശ്രമങ്ങൾ"
 }

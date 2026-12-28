@@ -1006,5 +1006,17 @@
   "Check both orders": "రెండు ఆర్డర్‌లను చెక్ చేయండి",
   "Check your invite code and try again.": "మీ ఇన్వైట్ కోడ్‌ను చెక్ చేసి మళ్లీ ప్రయత్నించండి.",
   "Enter a valid invite code for live access.": "లైవ్ యాక్సెస్ కోసం సరైన ఇన్వైట్ కోడ్‌ను ఎంటర్ చేయండి.",
-  "Live request limit reached. Continue in local practice or try again later.": "లైవ్ రిక్వెస్ట్ లిమిట్ చేరుకుంది. లోకల్ ప్రాక్టీస్‌లో కొనసాగండి లేదా తర్వాత మళ్లీ ప్రయత్నించండి."
+  "Live request limit reached. Continue in local practice or try again later.": "లైవ్ రిక్వెస్ట్ లిమిట్ చేరుకుంది. లోకల్ ప్రాక్టీస్‌లో కొనసాగండి లేదా తర్వాత మళ్లీ ప్రయత్నించండి.",
+  "When should you ask for new terms? Compare the cheapest plan with the budget for each order.": "కొత్త నిబంధనల కోసం మీరు ఎప్పుడు అడగాలి? ప్రతి ఆర్డర్ కోసం బడ్జెట్ తో చౌకైన ప్లాన్‌ను పోల్చండి.",
+  "Both orders fit the budget. How does one more booking change the number of batches to prepay?": "రెండు ఆర్డర్లు బడ్జెట్‌కు సరిపోతాయి. మరో బుకింగ్ జోడిస్తే ముందుగా చెల్లించాల్సిన బ్యాచ్ల సంఖ్య ఎలా మారుతుంది?",
+  "Explain the decision to an apprentice. Which booking changes the answer, and why?": "అప్రెంటిస్‌కు నిర్ణయం వివరించండి. ఏ బుకింగ్ సమాధానాన్ని మారుస్తుంది, ఎందుకు?",
+  "Successful first attempts that missed at least one new order": "కనీసం ఒక కొత్త ఆర్డర్‌ను మిస్ అయినా మొదటి ప్రయత్నాల్లో విజయం",
+  "Wrong choice between booking and renegotiating": "బుకింగ్ మరియు తిరిగి చర్చల మధ్య తప్పు ఎంపిక",
+  "Wrong number of prepaid batches": "ముందుగా చెల్లించిన బ్యాచ్ల సంఖ్య తప్పు",
+  "Write a short classroom dialogue in this language. Ask for both decisions before explaining the answers. Keep the numbers unchanged.": "ఈ భాషలో ఒక చిన్న తరగతి గది సంభాషణ రాయండి. సమాధానాలు వివరించే ముందు రెండు నిర్ణయాలనూ అడగండి. సంఖ్యలను మార్చకుండా ఉంచండి.",
+  "Teacher answer key": "ఉపాధ్యాయుని జవాబుల పట్టిక",
+  "What to practise next": "తర్వాత ఏమి సాధన చేయాలి",
+  "Mistakes across all completed pairs, counted per order": "పూర్తయిన అన్ని జతల లోని తప్పులు, క్రమాన్ని బట్టి లెక్కించబడినవి",
+  "Download teaching brief": "బోధనా సంక్షిప్త పత్రాన్ని డౌన్‌లోడ్ చేయండి",
+  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "ఇందులో తప్పుల లెక్కింపు, ఒక నమూనా మరియు దాని జవాబుల పట్టిక ఉంటాయి. దీన్ని మీరే ఉపయోగించండి లేదా ఇండస్ కోవర్క్‌లో పేస్ట్ చేయండి. ఏదీ స్వయంచాలకంగా పంపబడదు."
 }

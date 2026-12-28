@@ -1006,5 +1006,17 @@
   "Order": "ਆਰਡਰ",
   "Book in advance": "ਪਹਿਲਾਂ ਤੋਂ ਬੁੱਕ ਕਰੋ",
   "Try two orders without hints. Both answers are saved together on this receipt.": "ਬਿਨਾਂ ਇਸ਼ਾਰਿਆਂ ਦੇ ਦੋ ਆਰਡਰ ਅਜ਼ਮਾਓ। ਦੋਵੇਂ ਜਵਾਬ ਇਸ ਰਸੀਦ 'ਤੇ ਇਕੱਠੇ ਬਚਾਏ ਗਏ ਹਨ।",
-  "Try two new orders": "ਦੋ ਨਵੇਂ ਆਰਡਰ ਅਜ਼ਮਾਓ"
+  "Try two new orders": "ਦੋ ਨਵੇਂ ਆਰਡਰ ਅਜ਼ਮਾਓ",
+  "Write a short classroom dialogue in this language. Ask for both decisions before explaining the answers. Keep the numbers unchanged.": "ਇਸ ਭਾਸ਼ਾ ਵਿੱਚ ਇੱਕ ਛੋਟਾ ਕਲਾਸਰੂਮ ਸੰਵਾਦ ਲਿਖੋ। ਜਵਾਬ ਸਮਝਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਦੋਵੇਂ ਫੈਸਲੇ ਪੁੱਛੋ। ਸੰਖਿਆਵਾਂ ਨੂੰ ਉਵੇਂ ਹੀ ਰੱਖੋ।",
+  "Teacher answer key": "ਅਧਿਆਪਕ ਉੱਤਰ ਕੁੰਜੀ",
+  "What to practise next": "ਅੱਗੇ ਕੀ ਅਭਿਆਸ ਕਰਨਾ ਹੈ",
+  "Mistakes across all completed pairs, counted per order": "ਸਾਰੀਆਂ ਮੁਕੰਮਲ ਕੀਤੀਆਂ ਜੋੜੀਆਂ ਦੀਆਂ ਗਲਤੀਆਂ, ਪ੍ਰਤੀ ਕ੍ਰਮ ਗਿਣੀਆਂ ਗਈਆਂ",
+  "Download teaching brief": "ਅਧਿਆਪਨ ਸੰਖੇਪ ਡਾਊਨਲੋਡ ਕਰੋ",
+  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "ਇਸ ਵਿੱਚ ਗਲਤੀ ਦੀਆਂ ਗਿਣਤੀਆਂ, ਇੱਕ ਨਮੂਨਾ ਅਤੇ ਇਸਦੀ ਉੱਤਰ ਕੁੰਜੀ ਸ਼ਾਮਲ ਹੈ। ਇਸਨੂੰ ਖੁਦ ਵਰਤੋ ਜਾਂ ਇੰਡਸ ਕੋਵਰਕ ਵਿੱਚ ਪੇਸਟ ਕਰੋ। ਕੁਝ ਵੀ ਆਪਣੇ ਆਪ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।",
+  "When should you ask for new terms? Compare the cheapest plan with the budget for each order.": "ਤੁਹਾਨੂੰ ਨਵੀਆਂ ਸ਼ਰਤਾਂ ਕਦੋਂ ਮੰਗਣੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ? ਹਰ ਆਰਡਰ ਦੇ ਬਜਟ ਨਾਲ ਸਭ ਤੋਂ ਸਸਤੇ ਪਲਾਨ ਦੀ ਤੁਲਨਾ ਕਰੋ।",
+  "Both orders fit the budget. How does one more booking change the number of batches to prepay?": "ਦੋਵੇਂ ਆਰਡਰ ਬਜਟ ਵਿੱਚ ਫਿੱਟ ਬੈਠਦੇ ਹਨ। ਇੱਕ ਹੋਰ ਬੁਕਿੰਗ ਨਾਲ ਪਹਿਲਾਂ ਤੋਂ ਭੁਗਤਾਨ ਕਰਨ ਵਾਲੇ ਬੈਚਾਂ ਦੀ ਗਿਣਤੀ ਕਿਵੇਂ ਬਦਲਦੀ ਹੈ?",
+  "Explain the decision to an apprentice. Which booking changes the answer, and why?": "ਇੱਕ ਸਿਖਾਂਦਰੂ ਨੂੰ ਫੈਸਲਾ ਸਮਝਾਓ। ਕਿਹੜੀ ਬੁਕਿੰਗ ਜਵਾਬ ਬਦਲਦੀ ਹੈ, ਅਤੇ ਕਿਉਂ?",
+  "Successful first attempts that missed at least one new order": "ਸਫਲ ਪਹਿਲੇ ਯਤਨ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਨਵਾਂ ਆਰਡਰ ਛੁੱਟ ਗਿਆ ਹੋਵੇ",
+  "Wrong choice between booking and renegotiating": "ਬੁਕਿੰਗ ਅਤੇ ਮੁੜ-ਗੱਲਬਾਤ ਕਰਨ ਵਿਚਕਾਰ ਗਲਤ ਚੋਣ",
+  "Wrong number of prepaid batches": "ਪਹਿਲਾਂ ਤੋਂ ਭੁਗਤਾਨ ਕੀਤੇ ਬੈਚਾਂ ਦੀ ਗਲਤ ਗਿਣਤੀ"
 }

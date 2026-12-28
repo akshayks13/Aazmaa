@@ -1006,5 +1006,17 @@
   "Enter a valid invite code for live access.": "लाइव एक्सेस के लिए एक सही इनवाइट कोड दर्ज करें।",
   "Live request limit reached. Continue in local practice or try again later.": "लाइव रिक्वेस्ट लिमिट पूरी हो गई है। लोकल प्रैक्टिस में जारी रखें या बाद में फिर से कोशिश करें।",
   "Try two orders without hints. Both answers are saved together on this receipt.": "बिना हिंट के दो ऑर्डर ट्राई करें। दोनों जवाब इस रसीद पर एक साथ सेव हो गए हैं।",
-  "Try two new orders": "दो नए ऑर्डर ट्राई करें"
+  "Try two new orders": "दो नए ऑर्डर ट्राई करें",
+  "When should you ask for new terms? Compare the cheapest plan with the budget for each order.": "आपको नई शर्तों के लिए कब पूछना चाहिए? हर ऑर्डर के बजट के साथ सबसे सस्ते प्लान की तुलना करें।",
+  "Both orders fit the budget. How does one more booking change the number of batches to prepay?": "दोनों ऑर्डर बजट में फिट बैठते हैं। एक और बुकिंग से प्रीपे करने वाले बैच की संख्या कैसे बदलती है?",
+  "Explain the decision to an apprentice. Which booking changes the answer, and why?": "एक अप्रेंटिस को फैसला समझाएं। किस बुकिंग से जवाब बदलता है, और क्यों?",
+  "Successful first attempts that missed at least one new order": "पहली बार सही निर्णय लेने के बाद कम से कम एक नए ऑर्डर में हुई चूक",
+  "Wrong choice between booking and renegotiating": "बुकिंग और दोबारा बातचीत करने के बीच गलत चुनाव",
+  "Wrong number of prepaid batches": "प्रीपे किए गए बैच की गलत संख्या",
+  "Write a short classroom dialogue in this language. Ask for both decisions before explaining the answers. Keep the numbers unchanged.": "इस भाषा में एक छोटा क्लासरूम संवाद लिखें। जवाब समझाने से पहले दोनों फैसले पूछें। संख्याओं को वैसा ही रखें।",
+  "Teacher answer key": "शिक्षक के लिए सही उत्तर",
+  "What to practise next": "आगे क्या अभ्यास करें",
+  "Mistakes across all completed pairs, counted per order": "पूरी हुई सभी जोड़ियों में हर ऑर्डर की गलतियाँ अलग गिनी गई हैं",
+  "Download teaching brief": "पाठ की रूपरेखा डाउनलोड करें",
+  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "इसमें गलती की गिनती, एक सैंपल और उसकी आंसर की शामिल है। इसे खुद इस्तेमाल करें या इंडस कोवर्क में पेस्ट करें। कुछ भी अपने आप नहीं भेजा जाता।"
 }

@@ -1006,5 +1006,17 @@
   "Try two new orders": "দুটি নতুন অর্ডার চেষ্টা করুন",
   "Only earlier bookings change between orders.": "অর্ডারগুলোর মধ্যে শুধু আগের বুকিংগুলোই বদলায়।",
   "Order": "অর্ডার",
-  "Book in advance": "আগে থেকে বুক করুন"
+  "Book in advance": "আগে থেকে বুক করুন",
+  "When should you ask for new terms? Compare the cheapest plan with the budget for each order.": "নতুন শর্তের জন্য কখন জিজ্ঞাসা করবেন? প্রতিটি অর্ডারের বাজেটের সাথে সবচেয়ে সস্তা প্ল্যানটি তুলনা করুন।",
+  "Both orders fit the budget. How does one more booking change the number of batches to prepay?": "উভয় অর্ডারই বাজেটের মধ্যে পড়ে। আরও একটি বুকিং কীভাবে অগ্রিম পরিশোধের ব্যাচের সংখ্যা পরিবর্তন করে?",
+  "Explain the decision to an apprentice. Which booking changes the answer, and why?": "একজন শিক্ষানবিশকে সিদ্ধান্তটি বুঝিয়ে বলুন। কোন বুকিং উত্তরটি পরিবর্তন করে, এবং কেন?",
+  "Wrong choice between booking and renegotiating": "বুকিং এবং পুনরায় আলোচনার মধ্যে ভুল পছন্দ",
+  "Wrong number of prepaid batches": "অগ্রিম পরিশোধিত ব্যাচের ভুল সংখ্যা",
+  "Write a short classroom dialogue in this language. Ask for both decisions before explaining the answers. Keep the numbers unchanged.": "এই ভাষায় একটি ছোট শ্রেণীকক্ষের সংলাপ লিখুন। উত্তর ব্যাখ্যা করার আগে উভয় সিদ্ধান্তের কথা জিজ্ঞাসা করুন। সংখ্যাগুলো অপরিবর্তিত রাখুন।",
+  "Teacher answer key": "শিক্ষকের উত্তরমালা",
+  "What to practise next": "এরপর কী অনুশীলন করবেন",
+  "Mistakes across all completed pairs, counted per order": "সম্পন্ন সমস্ত জোড়ার ভুল, ক্রমানুসারে গণনা করা হয়েছে",
+  "Download teaching brief": "শিক্ষণীয় সংক্ষিপ্ত বিবরণ ডাউনলোড করুন",
+  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "এতে ভুলের গণনা, একটি নমুনা এবং তার উত্তরমালা রয়েছে। আপনি নিজেই এটি ব্যবহার করতে পারেন বা Indus Cowork-এ পেস্ট করতে পারেন। স্বয়ংক্রিয়ভাবে কিছুই পাঠানো হয় না।",
+  "Successful first attempts that missed at least one new order": "প্রথম চেষ্টায় সফল হলেও অন্তত একটি নতুন অর্ডার মিস হয়েছে"
 }

@@ -1006,5 +1006,17 @@
   "Enter a valid invite code for live access.": "लाइव्ह ॲक्सेससाठी वैध आमंत्रण कोड टाका.",
   "Live request limit reached. Continue in local practice or try again later.": "लाइव्ह विनंती मर्यादा गाठली गेली आहे. स्थानिक सरावामध्ये पुढे चालू ठेवा किंवा नंतर पुन्हा प्रयत्न करा.",
   "Try two orders without hints. Both answers are saved together on this receipt.": "सूचनांशिवाय दोन ऑर्डर्स करून पहा. दोन्ही उत्तरे या पावतीवर एकत्र जतन केली आहेत.",
-  "Try two new orders": "दोन नवीन ऑर्डर्स करून पहा"
+  "Try two new orders": "दोन नवीन ऑर्डर्स करून पहा",
+  "Write a short classroom dialogue in this language. Ask for both decisions before explaining the answers. Keep the numbers unchanged.": "या भाषेत एक छोटा वर्गातील संवाद लिहा. उत्तरे समजावून सांगण्यापूर्वी दोन्ही निर्णयांची विचारणा करा. संख्या बदलू नका.",
+  "Teacher answer key": "शिक्षकाची उत्तर सूची",
+  "What to practise next": "पुढे कशाचा सराव करायचा",
+  "Mistakes across all completed pairs, counted per order": "सर्व पूर्ण झालेल्या जोड्यांमधील चुका, क्रमानुसार मोजलेल्या",
+  "Download teaching brief": "शिक्षण संक्षिप्त माहिती डाउनलोड करा",
+  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "यामध्ये चुकांची संख्या, एक नमुना आणि त्याची उत्तर सूची समाविष्ट आहे. स्वतः वापरा किंवा इंडस कोवर्कमध्ये पेस्ट करा. काहीही आपोआप पाठवले जात नाही.",
+  "When should you ask for new terms? Compare the cheapest plan with the budget for each order.": "नवीन अटींसाठी तुम्ही कधी विचारणा करावी? प्रत्येक ऑर्डरच्या बजेटसोबत सर्वात स्वस्त प्लॅनची तुलना करा.",
+  "Both orders fit the budget. How does one more booking change the number of batches to prepay?": "दोन्ही ऑर्डर्स बजेटमध्ये बसतात. आणखी एका बुकिंगमुळे प्रीपे करण्यासाठी बॅचेसच्या संख्येत कसा बदल होतो?",
+  "Explain the decision to an apprentice. Which booking changes the answer, and why?": "एका शिकाऊ उमेदवाराला हा निर्णय समजावून सांगा. कोणते बुकिंग उत्तर बदलते, आणि का?",
+  "Successful first attempts that missed at least one new order": "यशस्वी पहिल्या प्रयत्नांमध्ये किमान एक नवीन ऑर्डर सुटली",
+  "Wrong choice between booking and renegotiating": "बुकिंग आणि पुनर्वाटाघाटी यापैकी चुकीची निवड",
+  "Wrong number of prepaid batches": "प्रीपेड बॅचेसची चुकीची संख्या"
 }

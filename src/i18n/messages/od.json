@@ -1006,5 +1006,17 @@
   "Check both orders": "ଉଭୟ ଅର୍ଡର ଯାଞ୍ଚ କରନ୍ତୁ",
   "Check your invite code and try again.": "ଆପଣଙ୍କର ଆମନ୍ତ୍ରଣ କୋଡ୍ ଯାଞ୍ଚ କରନ୍ତୁ ଏବଂ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
   "Enter a valid invite code for live access.": "ଲାଇଭ୍ ଆକ୍ସେସ୍ ପାଇଁ ଏକ ବୈଧ ଆମନ୍ତ୍ରଣ କୋଡ୍ ପ୍ରବେଶ କରନ୍ତୁ।",
-  "Live request limit reached. Continue in local practice or try again later.": "ଲାଇଭ୍ ଅନୁରୋଧ ସୀମା ପହଞ୍ଚିଛି। ସ୍ଥାନୀୟ ଅଭ୍ୟାସରେ ଜାରି ରଖନ୍ତୁ କିମ୍ବା ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+  "Live request limit reached. Continue in local practice or try again later.": "ଲାଇଭ୍ ଅନୁରୋଧ ସୀମା ପହଞ୍ଚିଛି। ସ୍ଥାନୀୟ ଅଭ୍ୟାସରେ ଜାରି ରଖନ୍ତୁ କିମ୍ବା ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "Write a short classroom dialogue in this language. Ask for both decisions before explaining the answers. Keep the numbers unchanged.": "ଏହି ଭାଷାରେ ଏକ ଛୋଟ ଶ୍ରେଣୀଗୃହ ସଂଳାପ ଲେଖନ୍ତୁ। ଉତ୍ତର ବୁଝାଇବା ପୂର୍ବରୁ ଉଭୟ ନିଷ୍ପତ୍ତି ମାଗନ୍ତୁ। ସଂଖ୍ୟାଗୁଡ଼ିକୁ ଅପରିବର୍ତ୍ତିତ ରଖନ୍ତୁ।",
+  "Teacher answer key": "ଶିକ୍ଷକଙ୍କ ଉତ୍ତର ସୂଚୀ",
+  "What to practise next": "ଆଗକୁ କ'ଣ ଅଭ୍ୟାସ କରିବେ",
+  "Mistakes across all completed pairs, counted per order": "ସମସ୍ତ ସମ୍ପୂର୍ଣ୍ଣ ଯୋଡ଼ିର ଭୁଲ୍, କ୍ରମ ଅନୁଯାୟୀ ଗଣାଯାଇଛି",
+  "Download teaching brief": "ଶିକ୍ଷାଦାନ ସଂକ୍ଷିପ୍ତ ବିବରଣୀ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+  "Includes mistake counts, a sample and its answer key. Use it yourself or paste into Indus Cowork. Nothing is sent automatically.": "ଏଥିରେ ଭୁଲ୍ ଗଣନା, ଏକ ନମୁନା ଏବଂ ଏହାର ଉତ୍ତର ସୂଚୀ ଅନ୍ତର୍ଭୁକ୍ତ। ଏହାକୁ ନିଜେ ବ୍ୟବହାର କରନ୍ତୁ କିମ୍ବା ଇଣ୍ଡସ୍ କୋୱାର୍କରେ ପେଷ୍ଟ କରନ୍ତୁ। କିଛି ସ୍ୱୟଂଚାଳିତ ଭାବରେ ପଠାଯାଏ ନାହିଁ।",
+  "When should you ask for new terms? Compare the cheapest plan with the budget for each order.": "ନୂଆ ସର୍ତ୍ତ ପାଇଁ ଆପଣ କେବେ ପଚାରିବେ? ପ୍ରତ୍ୟେକ ଅର୍ଡର ପାଇଁ ବଜେଟ୍ ସହିତ ସବୁଠାରୁ ଶସ୍ତା ପ୍ଲାନ୍ ତୁଳନା କରନ୍ତୁ।",
+  "Both orders fit the budget. How does one more booking change the number of batches to prepay?": "ଉଭୟ ଅର୍ଡର ବଜେଟ୍ ଭିତରେ ଅଛି। ଆଉ ଗୋଟିଏ ବୁକିଂ କିପରି ପ୍ରିପେ କରିବାକୁ ଥିବା ବ୍ୟାଚ୍ ସଂଖ୍ୟାକୁ ବଦଳାଇବ?",
+  "Explain the decision to an apprentice. Which booking changes the answer, and why?": "ଜଣେ ଆପ୍ରେଣ୍ଟିସ୍‌ଙ୍କୁ ନିଷ୍ପତ୍ତି ବୁଝାନ୍ତୁ। କେଉଁ ବୁକିଂ ଉତ୍ତରକୁ ବଦଳାଏ, ଏବଂ କାହିଁକି?",
+  "Successful first attempts that missed at least one new order": "ଅତିକମରେ ଗୋଟିଏ ନୂଆ ଅର୍ଡର ମିସ୍ କରିଥିବା ସଫଳ ପ୍ରଥମ ପ୍ରୟାସ",
+  "Wrong choice between booking and renegotiating": "ବୁକିଂ ଏବଂ ପୁନଃ ବୁଝାମଣା ମଧ୍ୟରେ ଭୁଲ୍ ପସନ୍ଦ",
+  "Wrong number of prepaid batches": "ଭୁଲ୍ ସଂଖ୍ୟକ ପ୍ରିପେଡ୍ ବ୍ୟାଚ୍"
 }
