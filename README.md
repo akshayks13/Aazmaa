@@ -4,8 +4,8 @@
 <h1 align="center">Aazmaa · आज़मा</h1>
 <p align="center"><strong>Make the mistake here first.</strong></p>
 <p align="center">
-  <a href="https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Shift.html">Play the print shop offline</a> ·
-  <a href="https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa-Shift.mp4">Download the 91-second demo</a> ·
+  <a href="https://youtu.be/ZVH2C4Z4hbI">Watch the workshop demo</a> ·
+  <a href="docs/guide.md#run-a-shift">Explore the shift simulator</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="docs/guide.md">Practice guide</a>
 </p>
@@ -20,11 +20,13 @@ Aazmaa turns a practitioner’s story into a decision you can rehearse in your o
 
 A print shop owes a concert organiser **750 posters**. Each run prints 100. Nine slots remain before pickup, but two already belong to another customer. A partner charges ₹200 a run. You have ₹400. How many runs will you book?
 
-[Download the shift](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Shift.html) and open the saved HTML file. Check earlier bookings, make your promise and see what a paper jam does to it. Replay with a different booking. The receipt shows every recovery that still fits.
+Open **Run a shift → Print shop**. Check earlier bookings and make your promise. A paper jam costs one slot. A rush booking now costs twice as much. Can you keep the order within budget, or should you ask for new terms?
+
+The receipt shows every recovery that fits. Replay with a different advance booking, then choose **Try two new orders**. In a different trade, two customers have the same order but different capacity available. Decide what to prepay for each before seeing either answer. Your receipt keeps the follow-up score separate from the original result.
 
 **Make your own.** In the full app, open **Creator studio → Build a shift**. Tell a story, upload a redacted order or edit a sample. Sarvam extracts seven quantities with supporting quotes. You check the numbers before they become a playable shift. A teacher can share one offline file and [review returned decisions](docs/guide.md#classroom-review) in the browser.
 
-[Demo captions](docs/Aazmaa-Shift.srt) · [Original workshop video](https://youtu.be/ZVH2C4Z4hbI) · [Print shop walkthrough](docs/guide.md#run-a-shift)
+[Follow the print shop walkthrough](docs/guide.md#run-a-shift) · [Review a class](docs/guide.md#classroom-review)
 
 ## What does an experienced worker notice?
 
@@ -41,11 +43,11 @@ Guessing the right vehicle without checking capacity earns **Right choice, unver
 
 ## Try the other exercises
 
-1. **Make the call.** Download the [offline pack](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html) and open the saved file in a browser. In **The last van**, choose **Ask the key question**, decide, then **Change one fact**. Switch languages mid-exercise without losing your place.
+1. **Make the call.** In **The last van**, choose **Ask the key question**, decide, then **Change one fact**. Switch languages mid-exercise without losing your place.
 2. **Try another job.** In the [local app](#run-locally), open **Skill paths** and choose **The last van** under **Check capacity**. Solve it and follow the link to community radio. Can three announcements fit a one-minute break? Ask about their running time, explain your choice and mark your confidence.
 3. **Teach the rule.** Open **Rule lab → Try a flawed rule → Reveal four orders**. Decide which orders fit in a van, a radio break, a bakery and a print shop. With Sarvam enabled, compare your decisions with how an apprentice applies your instruction.
 
-The practice pack contains the 11 starting cases. The full app adds field tests, workshops, teaching, shared rooms and case creation. All three steps work without a key. Live comparison, coaching and customer calls use Sarvam.
+The [offline practice pack](docs/guide.md) contains the 11 starting cases. The full app adds field tests, workshops, teaching, shared rooms and case creation. All three steps work without a key. Live comparison, coaching and customer calls use Sarvam.
 
 ## Can you teach what you know?
 
@@ -131,7 +133,7 @@ npm ci
 npm run dev
 ```
 
-Open [Aazmaa on port 5173](http://127.0.0.1:5173). For live features, copy [.env.example](.env.example) to `.env`, set `SARVAM_API_KEY` on the server and restart. Use localhost or HTTPS for microphone access. Live requests can consume API credits.
+Open [Aazmaa on port 5173](http://127.0.0.1:5173). For live features, copy [.env.example](.env.example) to `.env`, set `SARVAM_API_KEY` on the server and restart. Use localhost or HTTPS for microphone access. Live requests can consume API credits. For a shared server, see [private live access](docs/development.md#hosting-considerations).
 
 <details>
 <summary>Run the automated checks</summary>

@@ -60,7 +60,7 @@ export function Help() {
 export function Home() {
   const ui = useUI()
 
-  const { dialog, live } = useApp()
+  const { dialog, live, invited } = useApp()
   return (
     <>
       <section className="welcome">
@@ -91,6 +91,12 @@ export function Home() {
           <Route />
           {ui('Skill paths')}
         </a>
+        {invited && !live && (
+          <button className="btn light" onClick={() => dialog('access')}>
+            <Headphones />
+            {ui('Unlock live features')}
+          </button>
+        )}
         {live && (
           <a href="#practice/delivery" className="talkLink">
             <Headphones />

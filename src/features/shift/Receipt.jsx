@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { ArrowRight, RotateCcw, Printer, Check, CalendarClock } from 'lucide-react'
 import { useApp } from '../../app/context'
-import { alternatives, outcome, feasible, batches } from '../../../shared/shift'
+import { alternatives, outcome, feasible, batches, checkTransfer } from '../../../shared/shift'
 import { Record, Speak, Translated } from '../../components/Speech'
 import { api } from '../../lib/api'
 
+import { Transfer } from './Transfer'
 import { saveBlob } from './files'
 export function ShiftHistory({ runs }) {
   const { ui } = useApp()
@@ -21,6 +22,12 @@ export function ShiftHistory({ runs }) {
           </span>
           <small>
             {ui(outcome(r).kept ? 'Promise kept' : r.decline ? 'Request new terms' : 'Review needed')}
+            {r.transfer && (
+              <>
+                {' '}
+                · {ui('Without hints')} {checkTransfer(r).score}/2
+              </>
+            )}
           </small>
           <ArrowRight />
         </a>
@@ -29,7 +36,7 @@ export function ShiftHistory({ runs }) {
   )
 }
 
-export function Receipt({ record, retry, revisit, previous }) {
+export function Receipt({ record, retry, revisit, previous, submit }) {
   const { ui, live, offline } = useApp()
   const { job, first, decline, checked } = record
   const { opening, recovery, kept, correctRefusal, options, cost } = outcome(record)
@@ -45,9 +52,9 @@ export function Receipt({ record, retry, revisit, previous }) {
     (p) => p.prepaid !== first.partner && (!best || p.cost < best.cost || (!fastest && !p.late)),
   )
   function returnSlip() {
-    const { id, job, first, plan, checked, decline } = record
+    const { id, job, first, plan, checked, decline, transfer } = record
     saveBlob(
-      JSON.stringify({ id, job, first, plan, checked, decline }),
+      JSON.stringify({ id, job, first, plan, checked, decline, transfer }),
       'application/json',
       'shift-' + id.slice(0, 8) + '.json',
     )
@@ -276,6 +283,14 @@ export function Receipt({ record, retry, revisit, previous }) {
           )}
         </section>
       </div>
+      <Transfer record={record} submit={submit} />
+      {record.transfer && (
+        <div className="actions">
+          <button className="btn primary" onClick={returnSlip}>
+            {ui('Save both results')}
+          </button>
+        </div>
+      )}
       {live && (
         <section className="panel shiftCoach">
           <h3>{ui('Challenge my reasoning')}</h3>

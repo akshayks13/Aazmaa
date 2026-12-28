@@ -100,6 +100,26 @@ test('a custom shift runs without network, changes language and returns reviewab
   await (await result).saveAs(path)
   const data = JSON.parse(readFileSync(path))
   expect(Object.keys(data).sort()).toEqual(['checked', 'decline', 'first', 'id', 'job', 'plan'])
+  await click(offline, 'Try two new orders')
+  const cards = offline.locator('.transferCard')
+  for (const i of [0, 1]) {
+    const values = await cards.nth(i).locator('dd').allTextContents()
+    const [quantity, size, slots, booked, later, fee, budget] = values.map(Number)
+    const need = Math.ceil(quantity / size) - (slots - booked - 1) - later
+    await cards
+      .nth(i)
+      .locator('select')
+      .selectOption(String(need * fee > budget ? -1 : need))
+  }
+  await offline.locator('.shiftNav select').selectOption('hi')
+  expect(await offline.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  await offline.locator('.shiftNav select').selectOption('en')
+  await click(offline, 'Check both orders')
+  await expect(offline.locator('.shiftTransfer [role=status]')).toContainText('2 / 2')
+  const paired = offline.waitForEvent('download')
+  await click(offline, 'Save both results')
+  const pairedPath = info.outputPath('both.json')
+  await (await paired).saveAs(pairedPath)
   await offline.close()
   expect(errors).toEqual([])
   const files = [data, data, { ...data, grade: 1 }].map((x, i) => ({
@@ -111,6 +131,10 @@ test('a custom shift runs without network, changes language and returns reviewab
   await expect(page.locator('.shiftClass tbody tr')).toHaveCount(1)
   await expect(page.locator('.shiftClass tbody')).toContainText('Promise kept')
   await expect(page.locator('.shiftClass [role=status]')).toContainText('· 2')
+  await page.getByLabel('Open returned decisions').setInputFiles(pairedPath)
+  await expect(page.locator('.shiftClass tbody')).toContainText('2/2')
+  await expect(page.locator('.shiftClass tbody tr')).toHaveCount(1)
+  await expect(page.locator('.shiftClass')).toContainText('Both orders correct without hints · 1 / 1')
 })
 
 test('the README exercise opens in all eleven languages and preserves the first promise offline', async ({
@@ -136,4 +160,35 @@ test('the README exercise opens in all eleven languages and preserves the first 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toEqual(360)
   }
   expect(errors).toEqual([])
+})
+
+test('a fresh trade keeps both answers hidden until submitted and persists a separate result', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 760 })
+  await page.goto('/#shift/printing')
+  await click(page, 'Check earlier bookings')
+  await slide(page, 'Partner batches')
+  await slide(page, 'Partner batches')
+  await click(page, 'Commit plan')
+  await click(page, 'Submit recovery')
+  await click(page, 'Try two new orders')
+  const transfer = page.locator('.shiftTransfer')
+  const answers = transfer.locator('select')
+  await answers.nth(0).selectOption('0')
+  await expect(transfer.getByText('Review needed')).toHaveCount(0)
+  await expect(transfer.getByRole('button', { name: 'Check both orders' })).toBeDisabled()
+  await answers.nth(1).selectOption('0')
+  await click(page, 'Check both orders')
+  await expect(transfer.getByRole('status')).toContainText('0 / 2')
+  await expect(transfer.locator('select')).toHaveCount(0)
+  await expect(page.getByText('Promise kept', { exact: true })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  await page.goto('/#progress')
+  await page.reload()
+  await page.getByText(/Shift receipts/).click()
+  const receipt = page.locator('a[href^="#shift/report/"]').first()
+  await expect(receipt).toContainText('0/2')
+  await receipt.click()
+  await expect(transfer.getByRole('status')).toContainText('0 / 2')
 })

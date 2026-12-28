@@ -40,7 +40,9 @@ const source = (
     [
       entry,
       'src/components/Speech.jsx',
-      ...['Shift.jsx', 'Receipt.jsx', 'catalogue.js'].map((f) => 'src/features/shift/' + f),
+      ...['Shift.jsx', 'Receipt.jsx', 'Transfer.jsx', 'catalogue.js'].map(
+        (f) => 'src/features/shift/' + f,
+      ),
     ].map((f) => readFile(f, 'utf8')),
   )
 ).join('\n')

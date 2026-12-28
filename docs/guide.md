@@ -16,6 +16,14 @@ Open **Run a shift → Print shop**, or download the [standalone exercise](https
 
 Move **Slots lost** to explore different disruptions without altering your saved result. Try **Delivery van** to compare several valid recovery plans. The full app saves a work in progress per shift and keeps the last 30 receipts under **My journey** in this browser.
 
+### Try the skill in a different trade
+
+On any shift receipt, choose **Try two new orders**. Each order loses one slot. Everything except the number of earlier bookings stays the same. Choose the lowest-cost advance booking for each, or request new terms if no plan fits. Commit both answers together. The worked solutions show the in-house, later and partner batches and the lowest possible cost, even for an order that is over budget.
+
+The full app keeps this two-question score with the receipt in **My journey**. A replay creates a new receipt and can generate a different pair. For an offline class, choose **Save both results** after the check. The teacher sees how many completed both orders correctly. Skipped checks are excluded. This exercise describes performance on these two questions. It cannot establish long-term retention on its own.
+
+[Shift walkthrough video in the repository](Aazmaa-Shift.mp4) · [English captions](Aazmaa-Shift.srt)
+
 ## Build a shift
 
 In **Creator studio → Build a shift**, select a sample or choose **Any experience** in the workshop menu. This simulator models jobs that can be divided into batches or trips with one deadline and a limited later pickup. It supports up to 24 batches. A disruption always costs one slot, and extra partner bookings cost double. It cannot model arbitrary physical processes.
@@ -27,8 +35,8 @@ Approve the order and choose **Save and play**. Only the title, workshop type an
 ## Classroom review
 
 1. Open **Classroom review** below a shift. Choose **Download offline case**. Share the HTML file with learners. It includes the exercise, rules, artwork and 11 interface languages.
-2. Each learner opens the saved file in a browser, finishes a shift and chooses **Download decisions** on the receipt. Save this file before closing the page. A learner can return it through a channel agreed with the instructor.
-3. On the same order in the full app, open **Classroom review → Open returned decisions**. Select up to 100 JSON files per import. Aazmaa recomputes outcomes from the plans, filters duplicate attempt IDs and skips unrelated or invalid files.
+2. Each learner opens the saved file in a browser, finishes a shift and chooses **Download decisions** on the receipt or **Save both results** after the new orders. Save this file before closing the page. A learner can return it through a channel agreed with the instructor.
+3. On the same order in the full app, open **Classroom review → Open returned decisions**. Select up to 100 JSON files per import. Aazmaa recomputes outcomes from the plans, filters duplicate attempt IDs and skips unrelated or invalid files. A matching follow-up can fill a missing pair once without counting another attempt.
 
 ![Two attempts at the same print order, one renegotiated and one delivered within budget](classroom.jpg)
 

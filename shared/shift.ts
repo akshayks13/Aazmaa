@@ -77,6 +77,7 @@ export function alternatives(j: Job, loss = 1) {
 const proposal = z
   .object({ partner: z.number().int().nonnegative(), late: z.number().int().nonnegative() })
   .strict()
+const answer = z.number().int().min(-1).max(24)
 const returned = z
   .object({
     id: z.string().uuid(),
@@ -85,6 +86,7 @@ const returned = z
     plan: proposal,
     checked: z.boolean(),
     decline: z.boolean(),
+    transfer: z.tuple([answer, answer]).optional(),
   })
   .strict()
 export type ReturnSlip = z.infer<typeof returned>
@@ -104,5 +106,45 @@ export function reviewSlip(job: Job, input: unknown) {
   const { opening } = result
   if (opening.excess || opening.delay || opening.own > job.slots || (slip.checked && opening.missing))
     throw new RangeError()
-  return { slip, ...result }
+  return { slip, ...result, assessment: checkTransfer(slip) }
+}
+
+// A pair shares every fact except prior bookings. Reproduce the same problems
+// from the receipt ID on the learner's device and in the teacher's browser.
+export function transferPair({ job, id }: Pick<ReturnSlip, 'job' | 'id'>) {
+  const seed = Number.parseInt(id.slice(0, 8), 16)
+  const other = trades.filter((t) => t !== job.trade)
+  const trade = other[seed % other.length]
+  const size = { printing: 100, bakery: 30, delivery: 8, tailoring: 10 }[trade]
+  const total = 5 + ((seed >>> 4) % 5)
+  const later = (seed >>> 8) % 2
+  const partner = 1 + ((seed >>> 9) % 2)
+  const fee = 100 + 50 * ((seed >>> 10) % 6)
+  const reserved = 1 + ((seed >>> 14) % 3)
+  const common = {
+    trade,
+    title: trade,
+    size,
+    quantity: total * size - ((seed >>> 16) % size),
+    slots: total - later - partner + 1 + reserved,
+    later,
+    fee,
+    budget: (partner + ((seed >>> 24) % 2)) * fee,
+  }
+  const pair = [reserved, reserved + 1].map((n) => ({ ...common, reserved: n }))
+  return seed >>> 31 ? pair.reverse() : pair
+}
+
+export function checkTransfer(record: Pick<ReturnSlip, 'job' | 'id' | 'transfer'>) {
+  const answers = record.transfer
+  if (!answers) return null
+  const rows = transferPair(record).map((job, index) => {
+    const choice = answers[index]
+    if (choice > batches(job)) throw new RangeError()
+    // Allow unlimited spend to show exactly how far a refused order was over budget.
+    const cheapest = alternatives({ ...job, budget: ranges.budget[1] })[0]
+    const expected = cheapest.cost > job.budget ? -1 : cheapest.prepaid
+    return { job, choice, expected, cheapest, correct: choice === expected }
+  })
+  return { rows, score: rows.filter((r) => r.correct).length }
 }

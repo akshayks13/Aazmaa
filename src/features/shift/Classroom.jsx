@@ -32,23 +32,33 @@ export function Classroom({ job }) {
     e.target.value = ''
     if (!files.length) return
     wait(true)
-    const seen = new Set(rows.map((row) => row.slip.id))
-    const append = []
+    const seen = new Map(rows.map((row) => [row.slip.id, row]))
+    let accepted = 0
     for (const file of files.slice(0, 100)) {
       try {
         if (file.size > 4096) continue
         const row = reviewSlip(job, JSON.parse(await file.text()))
-        if (seen.has(row.slip.id)) continue
-        seen.add(row.slip.id)
-        append.push(row)
+        const prior = seen.get(row.slip.id)
+        if (prior) {
+          // Accept a follow-up for the original actions once. Never overwrite a score.
+          if (
+            prior.assessment ||
+            !row.assessment ||
+            JSON.stringify(prior.slip) !== JSON.stringify({ ...row.slip, transfer: undefined })
+          )
+            continue
+        }
+        seen.set(row.slip.id, row)
+        accepted++
       } catch {
         /* Invalid and mismatched files count as skipped. */
       }
     }
-    reject(files.length - append.length)
-    show([...rows, ...append])
+    reject(files.length - accepted)
+    show([...seen.values()])
     wait(false)
   }
+  const tested = rows.filter((r) => r.assessment)
   return (
     <details className="panel shiftClass">
       <summary>
@@ -95,6 +105,20 @@ export function Classroom({ job }) {
               ))}
             </div>
           </div>
+          {tested.length > 0 && (
+            <div className="shiftCallout">
+              <strong>
+                {ui('New trade, same skill')} · {tested.length} / {rows.length}
+              </strong>
+              <p>
+                {ui('Both orders correct without hints')} ·{' '}
+                {tested.filter((r) => r.assessment.score === 2).length} / {tested.length}
+              </p>
+              <small>
+                {ui('Only completed pairs count. A dash means the learner skipped the check.')}
+              </small>
+            </div>
+          )}
           <div className="shiftTable">
             <table>
               <thead>
@@ -107,13 +131,14 @@ export function Classroom({ job }) {
                     'Later batches',
                     'Partner cost',
                     'Shift receipt',
+                    'Without hints',
                   ].map((x) => (
                     <th key={x}>{ui(x)}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {rows.map(({ slip, opening, kept, correctRefusal, cost }, i) => (
+                {rows.map(({ slip, opening, kept, correctRefusal, cost, assessment }, i) => (
                   <tr key={slip.id}>
                     <td>{i + 1}</td>
                     <td>{ui(slip.checked ? 'Yes' : 'No')}</td>
@@ -134,6 +159,7 @@ export function Classroom({ job }) {
                             : 'Review needed',
                       )}
                     </td>
+                    <td>{assessment ? assessment.score + '/2' : '—'}</td>
                   </tr>
                 ))}
               </tbody>

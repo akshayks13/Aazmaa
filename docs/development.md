@@ -17,7 +17,7 @@ The app starts in local practice mode without credentials. To enable Sarvam feat
 
 ## Tests
 
-Run the standard checks from the project root. The browser suite can start the development server automatically. Use a clean local port for these tests.
+Run the standard checks from the project root. The browser suite starts its own keyless server on port 5218. Run the build first for the production access test. Set TEST_URL only to target a separate running server.
 
 ```sh
 npm run check
@@ -94,4 +94,12 @@ The workshop catalogue uses one WebP per illustration in [public/art](../public/
 
 ## Hosting considerations
 
-**Optional Render setup.** [render.yaml](../render.yaml) describes one Node web service with [WebSocket support](https://render.com/docs/websocket). It starts in keyless practice mode. Protect paid endpoints with authentication and per-user quotas before enabling live keys on a public host. [Free services](https://render.com/docs/free) can sleep and lose in-memory rooms. This configuration does not create a deployment.
+[render.yaml](../render.yaml) runs the React build, Node API and [WebSockets](https://render.com/docs/websocket) on one service. Keep a single instance while rooms, invite sessions and quotas use memory. Free instances can sleep. A restart clears rooms, sessions and quotas. Browser progress stays on that device and origin.
+
+**Public practice** works without credentials. On Render or when listening on a non-loopback host, live calls are disabled unless both the server key and valid invites are configured. Use the production build and HTTPS. Never expose a local development server through a public tunnel.
+
+**Private live access** lets reviewers try the paid features. Set `SARVAM_API_KEY` and `AAZMAA_INVITES` in the server environment. Generate a unique random code per reviewer, for example with `openssl rand -hex 24`. Separate codes with commas. Each accepts 20–128 letters, digits, underscores or hyphens. Never reuse an API key as an invite. The optional managed voice agent requires its own settings above.
+
+Choose **Unlock live features** on the home screen. The browser receives a one-hour HTTP-only session. Choose **End live access** in the footer on a shared device. A code has a shared allowance of 120 requests per hour across sign-ins and a burst limit of 60 per minute. AI requests, voice connections and managed call signing use that allowance. An invite can be reused until removed from configuration. Rotate codes after review.
+
+The allowance measures app requests, not money or audio minutes. A single request may involve multiple provider calls. Use a separate demo key with provider limits and monitor consumption. For a larger deployment, move session, room and quota state into shared persistent storage.

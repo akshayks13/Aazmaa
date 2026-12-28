@@ -2,6 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   shiftSchema,
+  checkTransfer,
+  transferPair,
   reviewSlip,
   batches,
   feasible,
@@ -85,4 +87,41 @@ test('teacher checks the original numbers and choices, never a claimed score', (
     { id: 'bad' },
   ])
     assert.throws(() => reviewSlip(job, { ...slip, ...changed }))
+})
+
+test('unseen pairs change trades, vary one fact and always require different decisions', () => {
+  for (let i = 0; i < 160; i++) {
+    const id = ((i * 2654435761) >>> 0).toString(16).padStart(8, '0') + '-1111-4111-8111-111111111111'
+    const job = preset(trades[i % 4])
+    const slip = { id, job, transfer: [0, 0] }
+    const [a, b] = transferPair(slip)
+    assert.notEqual(job.trade, a.trade)
+    assert.equal(Math.abs(a.reserved - b.reserved), 1)
+    assert.deepEqual({ ...a, reserved: b.reserved }, b)
+    const answers = [a, b].map((j) => {
+      shiftSchema.parse(j)
+      const need = batches(j) - (j.slots - j.reserved - 1) - j.later
+      return need * j.fee > j.budget ? -1 : need
+    })
+    assert.notEqual(answers[0], answers[1])
+    assert.equal(checkTransfer(slip).score, 0)
+    assert.equal(checkTransfer({ ...slip, transfer: answers }).score, 2)
+  }
+})
+test('classroom recomputes both answers and rejects invalid or invented results', () => {
+  const job = preset('printing'),
+    first = { partner: 2, late: 0 }
+  const slip = {
+    id: '00000000-1111-4111-8111-111111111111',
+    job,
+    checked: true,
+    first,
+    plan: first,
+    decline: false,
+  }
+  assert.equal(reviewSlip(job, slip).assessment, null)
+  assert.equal(reviewSlip(job, { ...slip, transfer: [1, -1] }).assessment.score, 2)
+  assert.equal(reviewSlip(job, { ...slip, transfer: [1, 2] }).assessment.score, 1)
+  for (const transfer of [[1], [-2, 0], [0, 10], ['1', 0], { score: 2 }])
+    assert.throws(() => reviewSlip(job, { ...slip, transfer }))
 })

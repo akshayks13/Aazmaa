@@ -1,10 +1,11 @@
+import { access } from './access.ts'
 import { agentSettings, signAgent } from '../services/samvaad.ts'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { synthesize } from '../services/voice.ts'
 import { room } from '../rooms.js'
 import { sarvam } from '../services/sarvam.js'
 
-// Bound accidental usage from repeated clicks during a demo. Public deployments still need accounts and quotas.
+// Burst limit in addition to hosted invite quotas.
 const windows = new Map<string, { until: number; count: number }>()
 export function limitCalls(address: string) {
   const now = Date.now()
@@ -24,7 +25,7 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse, path:
         (req.headers.origin && new URL(req.headers.origin).host !== req.headers.host)
       )
         throw Error('Invalid request')
-      limitCalls(req.socket.remoteAddress ?? 'local')
+      limitCalls(access.authorize(req))
       return res.end(JSON.stringify(await signAgent(path)))
     }
     if (
@@ -42,8 +43,13 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse, path:
     const data = JSON.parse(raw)
     const [, , group, action] = path.split('/')
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw Error('Invalid request')
+    if (path === '/api/visit') {
+      limitCalls('visit-' + (req.socket.remoteAddress ?? 'local'))
+      access.visit(req, res, data.code, data.logout === true)
+      return res.end('{}')
+    }
     if (!['room', 'ai', 'status'].includes(group)) throw Error('Unknown endpoint')
-    if (group === 'ai') limitCalls(req.socket.remoteAddress ?? 'local')
+    if (group === 'ai') limitCalls(access.authorize(req))
     if (group === 'ai' && action === 'stream') {
       const controller = new AbortController()
       res.once('close', () => controller.abort())
@@ -52,9 +58,10 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse, path:
       for await (const chunk of stream) res.write(chunk)
       return res.end()
     }
+    const status = access.status(req)
     const body =
       group === 'status'
-        ? { live: !!process.env.SARVAM_API_KEY, agent: agentSettings() }
+        ? { ...status, agent: status.live ? agentSettings() : null }
         : group === 'room'
           ? room(action, data)
           : await sarvam(action, data)

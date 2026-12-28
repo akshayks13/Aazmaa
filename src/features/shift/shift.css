@@ -394,3 +394,35 @@
     display: none;
   }
 }
+.shiftTransfer {
+  margin-bottom: 20px;
+}
+.shiftTransfer h3 {
+  margin: 8px 0;
+}
+.transferCard {
+  padding: 16px;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+}
+.transferCard .changedFact {
+  color: #166050;
+  background: #e5f2e9;
+  padding: 8px;
+}
+.transferCard select {
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.shiftTransfer .line {
+  flex-wrap: wrap;
+}
+@media print {
+  .shiftTransfer:has(button.btn) {
+    display: none;
+  }
+  .transferCard {
+    break-inside: avoid;
+  }
+}

@@ -2,7 +2,7 @@ import { useMessages } from '../i18n/locale'
 import { StudyPlan } from '../features/journey/StudyPlan'
 import { lazy, Suspense, useState, useEffect, useRef, useCallback } from 'react'
 import { Compass, BookOpen, Layers, Globe2, ChevronDown, Check, CircleHelp } from 'lucide-react'
-import { AppCtx, langNames } from './context'
+import { AppCtx, langNames, useApp } from './context'
 import { api } from '../lib/api'
 import { useLocal } from '../hooks/useLocal'
 import { Modal } from '../components/Modal'
@@ -25,6 +25,7 @@ export function App() {
     [practices, savePractices] = useLocal('practices', []),
     [cases, saveCases] = useLocal('cases', []),
     [name, setName] = useLocal('name', 'Apprentice')
+  const [invited, setInvited] = useState(false)
   const [agent, setAgent] = useState(null)
   const [calling, setCalling] = useState(false)
   const [live, setLive] = useState(false),
@@ -45,6 +46,7 @@ export function App() {
   useEffect(() => {
     api('status')
       .then((v) => {
+        setInvited(v.invited)
         setLive(v.live)
         setAgent(v.agent)
       })
@@ -61,6 +63,7 @@ export function App() {
   const state = {
     ui,
     agent,
+    invited,
     calling,
     setCalling,
     lessons,
@@ -147,6 +150,11 @@ export function App() {
       </main>
       <footer className="wrap line between">
         <span>{ui('Built with Sarvam AI')}</span>
+        {invited && (
+          <button disabled={calling} onClick={() => dialog('access')}>
+            {ui(live ? 'End live access' : 'Unlock live features')}
+          </button>
+        )}
         <button onClick={() => dialog('lang')}>
           <i className={live ? 'status live' : 'status'} />
           {ui(live ? 'Sarvam configured' : 'Local practice')} <CircleHelp size={14} />
@@ -184,6 +192,15 @@ export function App() {
                 )}
               </p>
             </>
+          ) : modal === 'access' ? (
+            <Visit
+              live={live}
+              onChange={(v) => {
+                setAgent(v.agent)
+                setLive(v.live)
+                dialog(null)
+              }}
+            />
           ) : modal === 'profile' ? (
             <form
               onSubmit={(e) => {
@@ -213,5 +230,49 @@ export function App() {
         </div>
       )}
     </AppCtx.Provider>
+  )
+}
+
+function Visit({ live, onChange }) {
+  const { ui } = useApp()
+  const [error, report] = useState('')
+  const [busy, wait] = useState(false)
+  const action = live ? 'End live access' : 'Unlock live features'
+  async function change(e) {
+    e.preventDefault()
+    wait(true)
+    report('')
+    try {
+      await api('visit', live ? { logout: true } : { code: e.currentTarget.elements.invite.value })
+      const next = await api('status')
+      if (next.live === live) throw Error('Live access unavailable.')
+      onChange(next)
+    } catch (e) {
+      report(e.message)
+    } finally {
+      wait(false)
+    }
+  }
+  return (
+    <form onSubmit={change}>
+      <h2>{ui(action)}</h2>
+      <p>
+        {ui(
+          live
+            ? 'You can keep practising with your saved work on this device.'
+            : 'Use a private invite for one hour of live voice and coaching. Practice is open to everyone.',
+        )}
+      </p>
+      {!live && (
+        <label>
+          {ui('Invite code')}
+          <input autoComplete="off" name="invite" type="password" required maxLength={128} />
+        </label>
+      )}
+      {error && <p role="alert">{ui(error)}</p>}
+      <button className="btn primary" disabled={busy}>
+        {ui(busy ? 'Thinking…' : action)}
+      </button>
+    </form>
   )
 }

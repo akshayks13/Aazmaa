@@ -1,3 +1,4 @@
+import { access } from '../http/access.ts'
 import { WebSocket, WebSocketServer } from 'ws'
 import type { Server } from 'node:http'
 import { languageCode } from '../../shared/languages.ts'
@@ -70,7 +71,7 @@ export function attachVoice(server: Server, limit: (address: string) => void) {
         wss.clients.size >= 4
       )
         throw Error()
-      limit(req.socket.remoteAddress || 'local')
+      limit(access.authorize(req))
       wss.handleUpgrade(req, socket, head, (client) => {
         const upstream = recognition(lang)
         const end = () => {

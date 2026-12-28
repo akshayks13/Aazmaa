@@ -57,6 +57,9 @@ export default function Shift({ id, variant }) {
         {record ? (
           <Receipt
             record={record}
+            submit={(answers) =>
+              remember(runs.map((r) => (r.id === record.id ? { ...r, transfer: answers } : r)))
+            }
             revisit={trades.includes(record.key) || library.some((c) => c.id === record.key)}
           />
         ) : (
@@ -163,6 +166,11 @@ export function Play({ job, jobKey, runs, remember, artwork }) {
     return (
       <Receipt
         record={result}
+        submit={(answers) => {
+          const next = { ...result, transfer: answers }
+          finish(next)
+          remember(runs.map((r) => (r.id === result.id ? next : r)))
+        }}
         previous={runs.find((r) => r.key === jobKey && r.id !== result.id)}
         retry={() => {
           finish(null)
