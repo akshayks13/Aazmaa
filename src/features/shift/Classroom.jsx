@@ -63,6 +63,31 @@ export function Classroom({ job }) {
     wait(false)
   }
   const tested = rows.filter((r) => r.assessment)
+  const stats = lessonFocus(tested)
+  const counts = [
+    [rows.length, 'Attempts'],
+    [rows.filter((r) => r.slip.checked).length, 'Checked bookings'],
+    [rows.filter((r) => r.kept).length, 'Promise kept'],
+    [rows.filter((r) => r.correctRefusal).length, 'Right to renegotiate'],
+  ]
+  function downloadReport() {
+    // Only aggregate counts and authored labels. No case titles, IDs, answers or text.
+    const metrics = [
+      ...counts,
+      [tested.length, 'New trade, same skill'],
+      [tested.filter((r) => r.assessment.score === 2).length, 'Both orders correct without hints'],
+      [stats.matched, 'Successful first attempts'],
+      [stats.missed, 'Successful first attempts that missed at least one new order'],
+      [stats.budget, 'Wrong choice between booking and renegotiating'],
+      [stats.capacity, 'Wrong number of prepaid batches'],
+    ]
+    const lines = metrics.map(([count, label]) => `"${ui(label).replaceAll('"', '""')}",${count}`)
+    saveBlob(
+      '\uFEFF' + lines.join('\r\n') + '\r\n',
+      'text/csv;charset=utf-8',
+      'aazmaa-classroom-report.csv',
+    )
+  }
   return (
     <details className="panel shiftClass">
       <summary>
@@ -113,14 +138,12 @@ export function Classroom({ job }) {
       )}
       {rows.length > 0 && (
         <>
+          <button className="btn light" onClick={downloadReport}>
+            <Download /> {ui('Download classroom report')}
+          </button>
           <div className="shiftCallout">
             <div className="shiftNumbers">
-              {[
-                [rows.length, 'Attempts'],
-                [rows.filter((r) => r.slip.checked).length, 'Checked bookings'],
-                [rows.filter((r) => r.kept).length, 'Promise kept'],
-                [rows.filter((r) => r.correctRefusal).length, 'Right to renegotiate'],
-              ].map(([n, label]) => (
+              {counts.map(([n, label]) => (
                 <div key={label}>
                   <b>{n}</b>
                   <small>{ui(label)}</small>
@@ -142,9 +165,7 @@ export function Classroom({ job }) {
               </small>
             </div>
           )}
-          {tested.length > 0 && (
-            <ClassLesson key={tested.length} job={job} stats={lessonFocus(tested)} />
-          )}
+          {tested.length > 0 && <ClassLesson key={tested.length} job={job} stats={stats} />}
           <div className="shiftTable">
             <table>
               <thead>

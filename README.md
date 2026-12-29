@@ -27,7 +27,7 @@ The receipt shows every recovery that fits. Replay with a different advance book
 
 **Make your own.** In the full app, open **Creator studio → Build a shift**. Tell a story, upload a redacted order or edit a sample. Sarvam extracts seven quantities with supporting quotes. You check the numbers before they become a playable shift. A teacher can share one offline file and [review returned decisions](docs/guide.md#classroom-review) in the browser.
 
-**Teach from the mistakes.** Classroom review shows how often a successful first attempt led to a miss in a different trade. It picks a fresh pair of orders to practise either how much to book or when to renegotiate. Teachers can download the example and answer key without sharing individual responses.
+**Teach from the mistakes.** Classroom review shows how often a successful first attempt led to a miss in a different trade. It picks a fresh pair of orders to practise either how much to book or when to renegotiate. Teachers can download the example, answer key and an anonymous CSV report of the class results without sharing individual responses.
 
 **Try a live class discussion.** Open [Print shop](https://aazmaa.vercel.app/#shift/printing) → **Classroom review** → **Try a sample lesson** → **Start class discussion**. Listen to a customer, spot the apprentice’s mistake and use the teacher’s question to test your reasoning. No class files needed.
 
@@ -100,7 +100,7 @@ In **The silent teammate**, a colleague was interrupted twice. They might want f
 | Sauda · Pricing | Choose who supplies the envelopes and quote a price that covers costs. |
 | Do Taraf · Scheduling | Fit 120 cupcakes into one oven schedule and negotiate pickup times. |
 
-[Play solo or with up to three friends](docs/guide.md#the-wedding-rush). Rewind a solo choice, or have the organiser reopen a shared order and approve revised terms.
+[Play solo or with up to three friends](docs/guide.md#the-wedding-rush). Rewind a solo choice, or have the organiser reopen a shared order and approve revised terms. Each completed shared round retains its original receipt in **My journey**, even after the room expires.
 
 ## How Aazmaa uses Sarvam
 

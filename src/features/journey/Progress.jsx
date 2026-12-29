@@ -4,7 +4,7 @@ import { useUI } from '../../i18n/locale'
 import { fieldCases } from '../practice/fieldCases'
 import { useState } from 'react'
 import { History, BookOpen, ArrowRight, ChevronRight } from 'lucide-react'
-import { money, longest, jobs, clock } from '../../../shared/rules'
+import { money, longest, jobs, clock, blank } from '../../../shared/rules'
 import { useApp } from '../../app/context'
 import { Bill, Checkpoint } from '../../components/Replay'
 import { catalogue } from '../practice/catalogue'
@@ -23,6 +23,7 @@ export function Progress() {
 
   const { history, go, lessons, practices } = useApp()
   const [runs] = useState(() => get('shiftRuns', []))
+  const [roomRuns] = useState(() => get('roomRuns', []))
   const [detail, show] = useState()
   return (
     <section className="narrow">
@@ -38,6 +39,23 @@ export function Progress() {
         {ui('Rule lab')} · {ui('Practice history')} <ArrowRight />
       </a>
       <ShiftHistory runs={runs} />
+      {roomRuns.length > 0 && (
+        <div className="panel teachingLog">
+          <h3>{ui('Shared wedding receipts')}</h3>
+          <p>
+            {roomRuns.length} {ui('attempts · Saved on this device')}
+          </p>
+          {roomRuns.map((record) => (
+            <details key={record.id}>
+              <summary>
+                {new Date(record.at).toLocaleString()} · {money(record.result.total)} ·{' '}
+                {ui(record.result.ok ? 'Wedding ready!' : 'Revise the plan')}
+              </summary>
+              <Bill v={Object.assign(blank(), ...record.offers)} />
+            </details>
+          ))}
+        </div>
+      )}
       {lessons.length > 0 && (
         <div className="panel teachingLog">
           <h3>{ui('Rules you taught')}</h3>
@@ -61,7 +79,7 @@ export function Progress() {
         </div>
       )}
       {!history.length ? (
-        lessons.length || runs.length ? null : (
+        lessons.length || runs.length || roomRuns.length ? null : (
           <div className="panel empty">
             <BookOpen />
             <h3>{ui('Your first decision awaits')}</h3>

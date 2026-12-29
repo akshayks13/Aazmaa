@@ -63,10 +63,24 @@ test('four roles, approvals, stale changes, reopening, immutable receipts', () =
     as(a, 'approve', { trade: side.me })
   }
   assert.throws(() => room('return', { ...a, trade: 0 }))
-  assert.equal(as(a, 'state').result.total, 3900)
+  const original = as(a, 'state').completion
+  assert.equal(original.result.total, 3900)
+  assert.throws(() => as(a, 'approve', { trade: 1 }))
   as(a, 'return', { trade: 1 })
   as(p, 'offer', { value: { ...v, own: true, quote: 3000 } })
   const final = as(a, 'approve', { trade: 1 })
   assert.equal(final.result.total, 3500)
   assert.equal(final.history[0].result.total, 3900)
+  assert.equal(final.history[0].id, original.id)
+  assert.notEqual(final.completion.id, original.id)
+  assert.equal(receipt(Object.assign(blank(), ...final.history[0].offers)).total, 3900)
+  assert.equal(final.history[0].offers[1].quote, 3400)
+  as(a, 'reset')
+  const reset = as(a, 'state')
+  assert.equal(reset.completion, null)
+  assert.equal(reset.history.length, 2)
+  assert.deepEqual(
+    reset.history.map((h) => h.result.total),
+    [3500, 3900],
+  )
 })

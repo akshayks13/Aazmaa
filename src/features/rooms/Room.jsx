@@ -4,7 +4,7 @@ import QRCode from 'qrcode'
 import { UsersRound, Send, Copy, RotateCcw, MessageCircle } from 'lucide-react'
 import { api } from '../../lib/api'
 import { useApp } from '../../app/context'
-import { get } from '../../hooks/useLocal'
+import { get, useLocal } from '../../hooks/useLocal'
 import { Record, Translated } from '../../components/Speech'
 import { jobs, roles, blank, pickTrade, longest, money, clock, judge } from '../../../shared/rules'
 import { Desk } from '../workshops/Desk'
@@ -33,14 +33,23 @@ export default function Room({ code }) {
     [error, err] = useState(''),
     [qr, img] = useState(''),
     [cover, choose] = useState(null)
+  const [, saveReceipts] = useLocal('roomRuns', [])
   const bot = useRef(),
     end = useRef(),
-    seq = useRef(0)
+    seq = useRef(0),
+    polling = useRef(false),
+    mutating = useRef(false)
   const key = get('seat' + code, null)
   async function send(action, data = {}) {
+    if (mutating.current) return false
+    mutating.current = true
     const n = ++seq.current
     try {
-      const r = await api('room/' + action, { code, key, revision: state?.revision, ...data })
+      const r = await api(
+        'room/' + action,
+        { code, key, revision: state?.revision, ...data },
+        AbortSignal.timeout(15000),
+      )
       if (n === seq.current) {
         update(r)
         err('')
@@ -50,6 +59,8 @@ export default function Room({ code }) {
       if (action === 'state') err(e.message)
       else notify(e.message)
       return false
+    } finally {
+      mutating.current = false
     }
   }
   const url = location.origin + '/#join/' + code
@@ -59,15 +70,19 @@ export default function Room({ code }) {
       return
     }
     async function refresh() {
+      if (polling.current || mutating.current) return
+      polling.current = true
       const n = ++seq.current
       try {
-        const next = await api('room/state', { code, key })
+        const next = await api('room/state', { code, key }, AbortSignal.timeout(12000))
         if (n === seq.current) {
           update(next)
           err('')
         }
       } catch (e) {
         if (n === seq.current) err(e.message)
+      } finally {
+        polling.current = false
       }
     }
     refresh()
@@ -80,7 +95,17 @@ export default function Room({ code }) {
   useEffect(() => {
     if (end.current) end.current.scrollTop = end.current.scrollHeight
   }, [state?.chat.length])
-  if (!state || error)
+  useEffect(() => {
+    if (!state) return
+    const completed = [state.completion, ...state.history].filter((record) => record?.id)
+    if (!completed.length) return
+    saveReceipts((old) => {
+      const known = new Set(old.map((record) => record.id))
+      const entries = completed.filter((record) => !known.has(record.id))
+      return entries.length ? [...entries, ...old].sort((a, b) => b.at - a.at).slice(0, 30) : old
+    })
+  }, [state, saveReceipts])
+  if (!state)
     return (
       <>
         <Back />
@@ -101,6 +126,11 @@ export default function Room({ code }) {
   return (
     <>
       <Back />
+      {error && (
+        <p role="status" className="note">
+          {ui(error)} · {ui('Connecting…')}
+        </p>
+      )}
       <div className="pageHeading">
         <div>
           <div className="eyebrow">
@@ -210,6 +240,9 @@ export default function Room({ code }) {
                   state.history.length ? Object.assign(blank(), ...state.history[0].offers) : undefined
                 }
               />
+              <a className="btn light" href="#progress">
+                {ui('My journey')}
+              </a>
               {me === 3 && (
                 <button className="btn light" onClick={() => send('reset')}>
                   <RotateCcw />

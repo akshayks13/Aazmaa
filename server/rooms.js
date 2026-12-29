@@ -9,6 +9,7 @@ setInterval(() => {
 export function room(action, { code, key, role, revision, trade, value, message }) {
   let r = rooms.get(code)
   if (action === 'create') {
+    if (![0, 1, 2, 3].includes(role)) throw Error('Choose a valid role.')
     if (rooms.size >= 400) throw Error('Live access unavailable.')
     do {
       code = randomBytes(3).toString('hex').toUpperCase()
@@ -22,6 +23,7 @@ export function room(action, { code, key, role, revision, trade, value, message 
       approved: [false, false, false],
       revision: 0,
       history: [],
+      completion: null,
     }
     rooms.set(code, r)
   }
@@ -36,6 +38,11 @@ export function room(action, { code, key, role, revision, trade, value, message 
   if (me < 0 && action !== 'preview') throw Error('Rejoin this room.')
   if (action === 'preview') return { seats: r.keys.map(Boolean) }
   const result = () => (r.approved.every(Boolean) ? receipt(Object.assign(blank(), ...r.offers)) : null)
+  function archive() {
+    if (!r.completion) return
+    r.history = [r.completion, ...r.history].slice(0, 10)
+    r.completion = null
+  }
   if (action === 'chat' && typeof message === 'string' && message.trim()) {
     r.chat = [...r.chat.slice(-49), { role: me, text: message.trim().slice(0, 480) }]
   }
@@ -49,19 +56,31 @@ export function room(action, { code, key, role, revision, trade, value, message 
     } else {
       if (me !== 3) throw Error('Only the organiser can confirm the order.')
       if (action === 'reset') {
-        if (result()) r.history = [{ offers: r.offers, result: result() }, ...r.history].slice(0, 10)
+        archive()
         r.approved = [false, false, false]
         r.offers = [null, null, null]
       } else {
         if (!r.offers[trade] || ![0, 1, 2].includes(trade)) throw Error('No offer yet.')
         if (action === 'return') {
-          if (result()) r.history = [{ offers: r.offers, result: result() }, ...r.history].slice(0, 10)
+          archive()
           r.approved[trade] = false
           r.offers[trade] = null
-        } else r.approved[trade] = true
+        } else {
+          if (r.approved[trade]) throw Error('Invalid offer or already approved.')
+          r.approved[trade] = true
+        }
       }
     }
     r.revision++
+    const completed = result()
+    if (completed && !r.completion) {
+      r.completion = {
+        id: `${code}:${r.revision}`,
+        at: Date.now(),
+        offers: structuredClone(r.offers),
+        result: completed,
+      }
+    }
   }
   r.time = Date.now()
   return {
@@ -74,6 +93,7 @@ export function room(action, { code, key, role, revision, trade, value, message 
     offers: r.offers,
     approved: r.approved,
     result: result(),
+    completion: r.completion,
     history: r.history,
   }
 }

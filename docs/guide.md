@@ -8,7 +8,7 @@
 
 ## Run a shift
 
-Open **Run a shift → Print shop**, or download the [standalone exercise](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Shift.html) and open the saved file. No account or key is needed. One batch or trip uses one slot, including a partial batch.
+Open [Run a shift → Print shop](https://aazmaa.vercel.app/#shift/printing), or download the [standalone exercise](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Shift.html) and open the saved file. No account or key is needed. One batch or trip uses one slot, including a partial batch.
 
 1. Check earlier bookings. The 750 posters need eight runs. Only seven of the nine slots are free.
 2. Book one partner batch. The quote is ₹200. Commit the plan.
@@ -56,6 +56,8 @@ Choose **Coach me on this decision** when live services are available. Aazmaa ch
 
 **Download teaching brief** saves a text file in the selected language with the two mistake counts, the generated exercise and its answer key. It works independently of the live discussion. The file excludes the original case, attempt IDs and individual responses.
 
+**Download classroom report** saves aggregate counts in a spreadsheet-compatible CSV, including first promises, completed follow-up pairs and the two kinds of mistakes. Keep it to compare class sessions without storing individual decisions or learner identifiers.
+
 ![Two attempts at the same print order, one renegotiated and one delivered within budget](classroom.jpg)
 
 The example shows two attempts in a scripted walkthrough. Counts represent attempts, not distinct people. The files contain the approved order, a random attempt ID and decisions. They omit learner names, recordings, written explanations and scores. Files can be edited, so use them for discussion. Imported results disappear when you leave the shift.
@@ -78,7 +80,7 @@ Open **Live customer practice** with a configured server. Choose Simran or Shubh
 
 ![A live call using synthetic microphone input. Four wrapped cases fit, and the learner checks a proposal to book a larger truck.](talk-live.png)
 
-[See the Hindi interface on a phone](hindi-mobile.png) · [Open the delivery exercise on a local server](http://127.0.0.1:5173/#practice/delivery)
+[See the Hindi interface on a phone](hindi-mobile.png) · [Open the delivery exercise](https://aazmaa.vercel.app/#practice/delivery)
 
 The built-in customer works across the 15 decision cases, reviewed studio cases and three workshops. The case author controls the available facts. The workshops answer questions about orders and use their own interactive tools for committing a quote, a schedule or a cut. After a confident field-test miss, Skill paths offers another setting to practise the same skill before retrying.
 
@@ -143,9 +145,9 @@ An unaided solve schedules a review in the app after 24 hours. Returning to a fi
 
 **Play the wedding.** Select **Enter the wedding → Play solo**. Try the default cuts, accept substitute trim, send the ₹3,400 quote and promise the proposed pickups. The bill reaches ₹3,900. Adjust the quote, ask about envelopes, select the family as supplier and quote ₹3,000. The new bill shows the ₹400 saving and the printer’s changed margin. Alternatively, revisit the cut and start at 0 and 40 cm to keep the original trim.
 
-**Test the learning claim.** Play [Do Taraf](http://127.0.0.1:5173/#work/2) and then choose **Try a new order**. The new customer may need everyone served at once. Ask without hints. Check **My journey** for the question and outcome. The suggested questions and rule-based matching make this a useful pilot, with no claim of measured learning gains.
+**Test the learning claim.** Play [Do Taraf](https://aazmaa.vercel.app/#work/2) and then choose **Try a new order**. The new customer may need everyone served at once. Ask without hints. Check **My journey** for the question and outcome. The suggested questions and rule-based matching make this a useful pilot, with no claim of measured learning gains.
 
-**Play together.** Host a room as the organiser and open the join link in a different browser profile on the same computer. Players exchange messages, submit offers, approve terms and reopen orders. The organiser can cover empty seats. Rooms live in server memory and expire after eight idle hours or a restart. Phones need a reachable server address. Microphone use requires HTTPS or localhost. The local server limits AI requests per address. It has no production accounts or per-user credit quotas. Keep it on a trusted development setup.
+**Play together.** Host a room as the organiser and open the join link on another device or browser profile. Players exchange messages, submit offers, approve terms and reopen orders. The organiser can cover empty seats. Completed rounds keep their original terms and receipts, and appear in **My journey** on each participating device that receives them. Rooms live in server memory and expire after eight idle hours or a restart. Receipts already saved in the browser remain available. The public demo uses shared live AI request limits. Microphone use requires HTTPS or localhost.
 
 ## Turn an order or a voice note into a case
 

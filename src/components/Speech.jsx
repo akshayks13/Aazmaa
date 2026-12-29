@@ -12,9 +12,11 @@ export function Record({ onText, disabled = false }) {
   const [busy, set] = useState(false),
     [listening, listen] = useState(false)
   const recorder = useRef(),
-    timeout = useRef()
+    timeout = useRef(),
+    attempt = useRef(0)
   useEffect(
     () => () => {
+      attempt.current++
       clearTimeout(timeout.current)
       if (recorder.current) {
         recorder.current.onstop = null
@@ -31,16 +33,29 @@ export function Record({ onText, disabled = false }) {
     }
   }, [])
   useEffect(() => {
-    if (calling && recorder.current?.state === 'recording') {
-      recorder.current.onstop = null
+    if (calling) {
+      attempt.current++
       clearTimeout(timeout.current)
-      recorder.current.stream.getTracks().forEach((t) => t.stop())
+      if (recorder.current) {
+        recorder.current.onstop = null
+        recorder.current.stream.getTracks().forEach((t) => t.stop())
+      }
       listen(false)
+      set(false)
     }
   }, [calling])
   const inCall = useRef(calling)
   inCall.current = calling
   async function start() {
+    if (listening) {
+      recorder.current?.stop()
+      return
+    }
+    const id = ++attempt.current
+    const valid = () => mounted.current && !inCall.current && id === attempt.current
+    let stream,
+      permissionTimer,
+      expired = false
     try {
       if (!live) {
         notify(
@@ -48,41 +63,65 @@ export function Record({ onText, disabled = false }) {
         )
         return
       }
-      if (listening) {
-        recorder.current.stop()
-        return
-      }
       if (!navigator.mediaDevices) throw Error('Recording needs HTTPS or localhost.')
       set(true)
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      if (!mounted.current || inCall.current) {
-        stream.getTracks().forEach((t) => t.stop())
-        return
-      }
+      const permission = navigator.mediaDevices.getUserMedia({ audio: true }).then((granted) => {
+        if (expired || !valid()) {
+          granted.getTracks().forEach((t) => t.stop())
+          throw Error('Voice connection timed out.')
+        }
+        return granted
+      })
+      const deadline = new Promise((_, reject) => {
+        permissionTimer = setTimeout(() => {
+          expired = true
+          reject(Error('Voice connection timed out.'))
+        }, 20000)
+      })
+      stream = await Promise.race([permission, deadline])
       const rec = (recorder.current = new MediaRecorder(stream)),
         chunks = []
       rec.ondataavailable = (e) => chunks.push(e.data)
       rec.onstop = () => {
         clearTimeout(timeout.current)
         stream.getTracks().forEach((t) => t.stop())
+        if (!valid()) return
         listen(false)
         set(true)
         const reader = new FileReader()
+        reader.onerror = () => {
+          if (!valid()) return
+          notify('File could not be opened.')
+          set(false)
+        }
         reader.onload = async () => {
           try {
-            const out = await api('ai/listen', {
-              audio: reader.result.split(',')[1],
-              type: rec.mimeType.split(';')[0],
-            })
+            if (!valid()) return
+            const out = await api(
+              'ai/listen',
+              { audio: reader.result.split(',')[1], type: rec.mimeType.split(';')[0] },
+              AbortSignal.timeout(25000),
+            )
+            if (!valid()) return
             if (out.text) onText(out.text)
             else notify('No speech detected. Please retry.')
           } catch (e) {
-            notify(e.message)
+            if (valid()) notify(e.message)
           } finally {
-            set(false)
+            if (valid()) set(false)
           }
         }
         reader.readAsDataURL(new Blob(chunks, { type: rec.mimeType }))
+      }
+      rec.onerror = () => {
+        rec.onstop = null
+        clearTimeout(timeout.current)
+        stream.getTracks().forEach((t) => t.stop())
+        if (valid()) {
+          listen(false)
+          set(false)
+          notify('Microphone disconnected.')
+        }
       }
       rec.start()
       listen(true)
@@ -90,9 +129,11 @@ export function Record({ onText, disabled = false }) {
         if (rec.state === 'recording') rec.stop()
       }, 25000)
     } catch (e) {
-      notify(e.message)
+      stream?.getTracks().forEach((t) => t.stop())
+      if (valid()) notify(e.message)
     } finally {
-      set(false)
+      clearTimeout(permissionTimer)
+      if (valid()) set(false)
     }
   }
   return (

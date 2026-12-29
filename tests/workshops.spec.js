@@ -69,7 +69,11 @@ test('create a case, switch language, discover an impossible job', async ({ page
   await page.getByText(labels('hi')['Decline order']).click()
   await expect(page.getByText(labels('hi')['Good catch before cutting'])).toBeVisible()
 })
-test('room host and another player exchange a cut and approve it', async ({ browser, page }) => {
+test('room players complete and revise a wedding without changing saved receipts', async ({
+  browser,
+  page,
+}) => {
+  test.setTimeout(45000)
   await page.goto('/')
   await page.getByText('Enter the wedding').click()
   await page.getByText('Host a room').click()
@@ -84,6 +88,39 @@ test('room host and another player exchange a cut and approve it', async ({ brow
   await other.getByText('Propose').click()
   await page.getByText('Accept substitute').click()
   await expect(other.getByText('Approved')).toBeVisible()
+  const printer = page.locator('.offer').nth(1)
+  const bakery = page.locator('.offer').nth(2)
+  await printer.getByText('Cover this job').click()
+  await page.getByRole('button', { name: 'Propose' }).click()
+  await printer.getByRole('button', { name: 'Approve', exact: true }).click()
+  await bakery.getByText('Cover this job').click()
+  await page.getByRole('button', { name: 'Propose' }).click()
+  await bakery.getByRole('button', { name: 'Approve', exact: true }).click()
+  await expect(page.getByText('Revise the plan', { exact: true })).toBeVisible()
+  await expect
+    .poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('az:roomRuns')).length))
+    .toBe(1)
+  await expect(other.getByText('Revise the plan', { exact: true })).toBeVisible()
+  await printer.getByRole('button', { name: 'Reopen' }).click()
+  await printer.getByText('Cover this job').click()
+  await page.locator('.desk select').selectOption('true')
+  await page.getByLabel('Your quote').fill('3000')
+  await page.getByRole('button', { name: 'Propose' }).click()
+  await printer.getByRole('button', { name: 'Approve', exact: true }).click()
+  await expect(page.getByText('Wedding ready!', { exact: true })).toBeVisible()
+  const earlier = page.locator('details').filter({ hasText: 'Earlier round' })
+  await earlier.locator('summary').click()
+  await expect(earlier.locator('.receipt')).toContainText('₹3,900')
+  await expect
+    .poll(() => other.evaluate(() => JSON.parse(localStorage.getItem('az:roomRuns')).length))
+    .toBe(2)
+  await page.getByRole('link', { name: 'My journey', exact: true }).first().click()
+  const saved = page.locator('.teachingLog').filter({ hasText: 'Shared wedding receipts' })
+  await expect(saved.locator('summary')).toHaveCount(2)
+  await saved.locator('summary').last().click()
+  await expect(saved.locator('details').last().locator('.receipt')).toContainText('₹3,900')
+  await page.reload()
+  await expect(saved.locator('summary')).toHaveCount(2)
   await other.close()
 })
 
@@ -710,6 +747,49 @@ test('a stalled microphone prompt times out and releases a late permission grant
   await expect
     .poll(() => page.evaluate(() => window.demoStream.getTracks()[0].readyState))
     .toBe('ended')
+})
+
+test('a stalled voice-note permission releases late audio and lets the learner retry', async ({
+  page,
+}) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  await page.clock.install()
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+      value: () =>
+        new Promise((resolve) => {
+          const stream = new AudioContext().createMediaStreamDestination().stream
+          window.demoStream = stream
+          window.grantMic = () => resolve(stream)
+        }),
+    })
+  })
+  await page.goto('/#practice/delivery')
+  const record = page.getByRole('button', { name: 'Speak', exact: true }).first()
+  await record.click()
+  await expect.poll(() => page.evaluate(() => !!window.grantMic)).toBe(true)
+  await expect(record).toBeDisabled()
+  await page.clock.fastForward(21000)
+  await expect(page.locator('.toast')).toContainText('Voice connection timed out.')
+  await expect(record).toBeEnabled()
+  await page.evaluate(() => window.grantMic())
+  await expect
+    .poll(() => page.evaluate(() => window.demoStream.getTracks()[0].readyState))
+    .toBe('ended')
+})
+
+test('a failed route download leaves a recovery link and keeps navigation usable', async ({ page }) => {
+  await page.route(
+    /\/(?:src\/features\/studio\/Studio\.jsx|assets\/Studio-[^/]+\.js)(?:\?.*)?$/,
+    (route) => route.abort(),
+  )
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Creator studio' }).click()
+  const error = page.getByRole('alert').filter({ hasText: 'This page could not load' })
+  await expect(error).toBeVisible()
+  await expect(error.getByRole('button', { name: 'Try again' })).toBeVisible()
+  await error.getByRole('link', { name: 'All workshops' }).click()
+  await expect(page.getByText('Choose a workshop')).toBeVisible()
 })
 
 for (const voice of ['simran', 'samvaad']) {

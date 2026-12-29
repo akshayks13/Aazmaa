@@ -1,6 +1,6 @@
 import { useMessages } from '../i18n/locale'
 import { StudyPlan } from '../features/journey/StudyPlan'
-import { lazy, Suspense, useState, useEffect, useRef, useCallback } from 'react'
+import { Component, lazy, Suspense, useState, useEffect, useRef, useCallback } from 'react'
 import { Compass, BookOpen, Layers, Globe2, ChevronDown, Check, CircleHelp } from 'lucide-react'
 import { AppCtx, langNames, useApp } from './context'
 import { api, apiOrigin } from '../lib/api'
@@ -18,6 +18,29 @@ const Shift = lazy(() => import('../features/shift/Shift'))
 const Studio = lazy(() => import('../features/studio/Studio'))
 const Room = lazy(() => import('../features/rooms/Room'))
 const Pressure = lazy(() => import('../features/teach/Pressure'))
+class RouteBoundary extends Component {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    const { ui, children } = this.props
+    if (!this.state.failed) return children
+    return (
+      <div className="panel" role="alert">
+        <p>{ui('This page could not load. Try again or return to workshops.')}</p>
+        <div className="actions">
+          <button className="btn primary" onClick={() => location.reload()}>
+            {ui('Try again')}
+          </button>
+          <a className="btn light" href="#home">
+            {ui('All workshops')}
+          </a>
+        </div>
+      </div>
+    )
+  }
+}
 export function App() {
   const [lang, setLang] = useLocal('lang', 'en'),
     [lessons, saveLessons] = useLocal('lessons', []),
@@ -101,7 +124,7 @@ export function App() {
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])
-  const ui = useMessages(lang)
+  const { ui, languageUnavailable } = useMessages(lang)
   const state = {
     ui,
     agent,
@@ -166,6 +189,14 @@ export function App() {
         </div>
       </header>
       <main className="wrap" key={page}>
+        {languageUnavailable && (
+          <div className="line between connectionNote" role="status">
+            <span>{ui('Translation unavailable.')}</span>
+            <button className="btn light" onClick={() => location.reload()}>
+              {ui('Try again')}
+            </button>
+          </div>
+        )}
         {connection && (
           <div role="status" className="line between connectionNote">
             <span>
@@ -190,31 +221,33 @@ export function App() {
             )}
           </div>
         )}
-        <Suspense fallback={<p role="status">{ui('Thinking…')}</p>}>
-          {route === 'work' && jobs[id] ? (
-            <Workshop job={Number(id)} variant={variant} />
-          ) : route === 'paths' ? (
-            <StudyPlan />
-          ) : route === 'progress' ? (
-            <Progress />
-          ) : route === 'studio' ? (
-            <Studio tailoring={id === 'tailoring'} />
-          ) : route === 'shift' ? (
-            <Shift id={id} variant={variant} />
-          ) : route === 'lab' ? (
-            <Pressure />
-          ) : route === 'teach' ? (
-            <Teach id={id} attemptId={variant} />
-          ) : route === 'practice' ? (
-            <Practice id={id} />
-          ) : route === 'room' ? (
-            <Room code={id} />
-          ) : route === 'join' ? (
-            <Lobby initial={id} />
-          ) : (
-            <Home />
-          )}
-        </Suspense>
+        <RouteBoundary key={page} ui={ui}>
+          <Suspense fallback={<p role="status">{ui('Thinking…')}</p>}>
+            {route === 'work' && jobs[id] ? (
+              <Workshop job={Number(id)} variant={variant} />
+            ) : route === 'paths' ? (
+              <StudyPlan />
+            ) : route === 'progress' ? (
+              <Progress />
+            ) : route === 'studio' ? (
+              <Studio tailoring={id === 'tailoring'} />
+            ) : route === 'shift' ? (
+              <Shift id={id} variant={variant} />
+            ) : route === 'lab' ? (
+              <Pressure />
+            ) : route === 'teach' ? (
+              <Teach id={id} attemptId={variant} />
+            ) : route === 'practice' ? (
+              <Practice id={id} />
+            ) : route === 'room' ? (
+              <Room code={id} />
+            ) : route === 'join' ? (
+              <Lobby initial={id} />
+            ) : (
+              <Home />
+            )}
+          </Suspense>
+        </RouteBoundary>
       </main>
       <footer className="wrap line between">
         <span>{ui('Built with Sarvam AI')}</span>

@@ -12,14 +12,22 @@ export function useMessages(lang) {
     let active = true
     document.documentElement.lang = lang === 'od' ? 'or' : lang
     if (lang !== 'en')
-      load['./messages/' + lang + '.json']?.().then((dict) => {
-        if (active) set({ lang, dict })
-      })
+      load['./messages/' + lang + '.json']?.()
+        .then((dict) => {
+          if (active) set({ lang, dict })
+        })
+        .catch(() => {
+          if (active) {
+            document.documentElement.lang = 'en'
+            set({ lang, dict: none, failed: true })
+          }
+        })
     return () => {
       active = false
     }
   }, [lang])
-  return useMemo(() => translator(current.lang === lang ? current.dict : none), [lang, current])
+  const ui = useMemo(() => translator(current.lang === lang ? current.dict : none), [lang, current])
+  return { ui, languageUnavailable: current.lang === lang && current.failed }
 }
 
 // Translate authored UI strings only. Never send the rendered page, user
