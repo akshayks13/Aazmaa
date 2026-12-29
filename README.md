@@ -15,7 +15,7 @@
   <a href="https://youtu.be/mKQEg47sOFo"><img src="docs/final-demo.jpg" width="780" alt="Aazmaa full product walkthrough, five minutes and sixteen seconds"></a>
 </p>
 
-**11 languages · 15 decision cases · 3 interactive workshops · Custom shifts · 11 Sarvam integrations**
+**11 languages + code-mixed input · 15 decision cases · 3 interactive workshops · Custom shifts · 11 Sarvam integrations**
 
 Built for the Sarvam Year-End Hackathon 2026, Track 04 (Learn a New Skill).
 
@@ -106,6 +106,8 @@ This is an example of behaviour inside the simulator, with no claim of measured 
 | **Content Studio** | Hindi and Kannada dubbing of a fictional teammate's audio lesson, bundled with the offline exercise. |
 
 The interface supports English, Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia. Learners can switch languages during an exercise without losing their decisions.
+
+**Code-mixed practice.** Learners can speak or type naturally in combinations such as Manglish (Malayalam + English), Tanglish (Tamil + English), Hinglish and Kannada–English. Saaras supports code-mixed transcription, and the AI interprets the intended question. Live checks matched both `protective wrapping kazhinju vanil ethra cases fit aavum?` and `protective wrapping pannina apram van-la ethana cases fit aagum?` to the same delivery question.
 
 ## Architecture
 
