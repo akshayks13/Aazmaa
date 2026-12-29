@@ -63,7 +63,7 @@ The home page introduces Aazmaa with animated workplace storytelling and an inte
 | Area | What you can do |
 | --- | --- |
 | **Shift simulator** | Run batch-based jobs in printing, baking, delivery or tailoring. Plan capacity, handle disruptions, see spending against the budget, compare replay outcomes and renegotiate impossible promises. |
-| **Customer practice** | Speak with a simulated customer through direct Saaras and Bulbul streaming or managed Samvaad calls. Review the interpreted action before committing. |
+| **Customer practice** | Speak with a simulated customer through streaming speech-to-text (STT) and text-to-speech (TTS), or managed Samvaad calls. Review the interpreted action before committing. |
 | **Rule Lab** | Teach a rule, answer four orders independently and see how Prism applies the instruction. Revise the rule on the same orders or test a fresh set. |
 | **Skill paths** | Practise across logistics, retail, leadership, teaching and other settings. Four field tests distinguish guided answers, independent solves and unaided recall after 24 hours. |
 | **Creator Studio** | Turn an interview, story, redacted PDF or voice note into a reviewed decision case or shift. Inspect extracted facts, edit alternatives and export the approved exercise. |
@@ -95,8 +95,8 @@ This is an example of behaviour inside the simulator, with no claim of measured 
 
 | Product | Role in Aazmaa |
 | --- | --- |
-| **Saaras v4** | Streaming speech recognition, interruption detection and short voice inputs. |
-| **Bulbul v4 Flash** | Spoken customer responses, multilingual read-aloud, feedback and demo narration. |
+| **Sarvam Speech-to-Text (STT) · Saaras v4** | Streaming speech recognition, interruption detection and short voice inputs. |
+| **Sarvam Text-to-Speech (TTS)** | Spoken customer responses, multilingual read-aloud, feedback and demo narration using `bulbul:v4-flash` through the REST and streaming speech APIs. |
 | **Voice Agents · Samvaad** | Managed web calls with the approved scenario brief. |
 | **Sarvam 105B Conversations** | Interprets questions, drafts cases and extracts order quantities with supporting quotes. |
 | **Mayura / Sarvam Translate** | Localises new dialogue and checks that numeric values survive translation. |
@@ -155,7 +155,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The automated checks cover linting, TypeScript, regional-language coverage, offline packs, scoring, production builds and browser flows. The submitted release passed **53 unit tests and 53 browser tests**. Live service tests are available separately and consume Sarvam credits.
+The automated checks cover linting, TypeScript, regional-language coverage, offline packs, scoring, production builds and browser flows. The latest release passed **53 unit tests and 55 browser tests**. Live service tests are available separately and consume Sarvam credits.
 
 ## Documentation and demos
 
