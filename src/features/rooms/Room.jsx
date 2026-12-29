@@ -32,7 +32,8 @@ export default function Room({ code }) {
     [v, set] = useState(blank),
     [error, err] = useState(''),
     [qr, img] = useState(''),
-    [cover, choose] = useState(null)
+    [cover, choose] = useState(null),
+    [saving, setSaving] = useState(false)
   const [, saveReceipts] = useLocal('roomRuns', [])
   const bot = useRef(),
     end = useRef(),
@@ -43,6 +44,7 @@ export default function Room({ code }) {
   async function send(action, data = {}) {
     if (mutating.current) return false
     mutating.current = true
+    setSaving(true)
     const n = ++seq.current
     try {
       const r = await api(
@@ -61,6 +63,7 @@ export default function Room({ code }) {
       return false
     } finally {
       mutating.current = false
+      setSaving(false)
     }
   }
   const url = location.origin + '/#join/' + code
@@ -213,7 +216,9 @@ export default function Room({ code }) {
               className="inputBar"
               onSubmit={async (e) => {
                 e.preventDefault()
-                if (await send('chat', { message: text })) type('')
+                const submitted = text
+                if (await send('chat', { message: submitted }))
+                  type((current) => (current === submitted ? '' : current))
               }}
             >
               <Record onText={type} />
@@ -224,7 +229,11 @@ export default function Room({ code }) {
                 maxLength={480}
                 onChange={(e) => type(e.target.value)}
               />
-              <button className="icon" aria-label={ui('Send message')} disabled={!text.trim()}>
+              <button
+                className="icon"
+                aria-label={ui('Send message')}
+                disabled={!text.trim() || saving}
+              >
                 <Send />
               </button>
             </form>
@@ -244,7 +253,7 @@ export default function Room({ code }) {
                 {ui('My journey')}
               </a>
               {me === 3 && (
-                <button className="btn light" onClick={() => send('reset')}>
+                <button className="btn light" disabled={saving} onClick={() => send('reset')}>
                   <RotateCcw />
                   {ui('Start a new round')}
                 </button>
@@ -254,11 +263,14 @@ export default function Room({ code }) {
           {vendor != null && !approved[vendor] && (
             <>
               <div className="note">{ui(briefs[vendor])}</div>
-              <Desk key={vendor} job={vendor} set={set} value={v} label="Propose" submit={offer} />
+              <fieldset className="roomDesk" disabled={saving}>
+                <Desk key={vendor} job={vendor} set={set} value={v} label="Propose" submit={offer} />
+              </fieldset>
             </>
           )}
           <div className="panel">
             <h3>{ui('Shared promises')}</h3>
+            {saving && <p role="status">{ui('Thinking…')}</p>}
             {jobs.map((k, i) => (
               <div key={k} className="offer">
                 <div className="line between">
@@ -282,6 +294,7 @@ export default function Room({ code }) {
                     {!state.seats[i] && !approved[i] && (
                       <button
                         className="btn light"
+                        disabled={saving}
                         onClick={() => {
                           choose(cover === i ? null : i)
                           set(blank())
@@ -291,12 +304,20 @@ export default function Room({ code }) {
                       </button>
                     )}
                     {offers[i] && !approved[i] && (
-                      <button className="btn primary" onClick={() => send('approve', { trade: i })}>
+                      <button
+                        className="btn primary"
+                        disabled={saving}
+                        onClick={() => send('approve', { trade: i })}
+                      >
                         {ui(i === 0 && substitute ? 'Accept substitute' : 'Approve')}
                       </button>
                     )}
                     {offers[i] && (
-                      <button className="btn light" onClick={() => send('return', { trade: i })}>
+                      <button
+                        className="btn light"
+                        disabled={saving}
+                        onClick={() => send('return', { trade: i })}
+                      >
                         {ui('Reopen')}
                       </button>
                     )}

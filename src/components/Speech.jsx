@@ -48,7 +48,7 @@ export function Record({ onText, disabled = false }) {
   inCall.current = calling
   async function start() {
     if (listening) {
-      recorder.current?.stop()
+      if (recorder.current?.state === 'recording') recorder.current.stop()
       return
     }
     const id = ++attempt.current

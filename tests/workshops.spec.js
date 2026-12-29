@@ -92,7 +92,17 @@ test('room players complete and revise a wedding without changing saved receipts
   const bakery = page.locator('.offer').nth(2)
   await printer.getByText('Cover this job').click()
   await page.getByRole('button', { name: 'Propose' }).click()
+  // Deliberately slow the approval to exercise the production race.
+  await page.route(
+    '**/api/room/approve',
+    async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 700))
+      await route.continue()
+    },
+    { times: 1 },
+  )
   await printer.getByRole('button', { name: 'Approve', exact: true }).click()
+  await expect(bakery.getByText('Cover this job')).toBeDisabled()
   await bakery.getByText('Cover this job').click()
   await page.getByRole('button', { name: 'Propose' }).click()
   await bakery.getByRole('button', { name: 'Approve', exact: true }).click()
