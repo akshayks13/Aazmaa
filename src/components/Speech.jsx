@@ -149,72 +149,95 @@ export function Record({ onText, disabled = false }) {
     </button>
   )
 }
-let activeAudio
-let requestId = 0
+let activeSpeech
 export function Speak({ text, translated = false }) {
   const ui = useUI()
 
   const { live, lang, notify, calling } = useApp()
-  const [busy, set] = useState(false)
-  const player = useRef(null)
-  const token = useRef(null)
-  useEffect(
-    () => () => {
-      token.current = null
-      player.current?.pause()
-      window.speechSynthesis?.cancel()
-    },
-    [text, lang, calling],
-  )
+  const [phase, setPhase] = useState('idle')
+  const playback = useRef(null)
+  useEffect(() => () => playback.current?.stop(), [text, lang, calling, live])
   async function speak() {
-    if (busy) return
+    if (playback.current) {
+      playback.current.stop()
+      return
+    }
+    activeSpeech?.stop()
+    const controller = new AbortController()
+    let player, utterance
+    const request = {
+      stop() {
+        if (playback.current !== request) return
+        playback.current = null
+        if (activeSpeech === request) activeSpeech = null
+        controller.abort()
+        if (player) {
+          player.onended = null
+          player.onerror = null
+          player.pause()
+        }
+        if (utterance) {
+          utterance.onend = null
+          utterance.onerror = null
+          window.speechSynthesis.cancel()
+        }
+        setPhase('idle')
+      },
+    }
+    playback.current = activeSpeech = request
+    setPhase('loading')
     try {
-      set(true)
       if (live) {
-        const request = ++requestId
-        token.current = request
-        activeAudio?.pause()
         const spoken = translated
           ? text
           : ui(text) !== text
             ? ui(text)
             : await translatedLine(text, lang)
-        if (token.current !== request || request !== requestId) return
-        const { audio } = await api('ai/speech', { text: spoken, lang })
-        if (token.current !== request || request !== requestId) return
-        player.current?.pause()
-        const p = (player.current = new Audio('data:audio/wav;base64,' + audio))
-        activeAudio = p
-        await p.play()
+        if (controller.signal.aborted) return
+        const { audio } = await api('ai/speech', { text: spoken, lang }, controller.signal)
+        if (controller.signal.aborted) return
+        player = new Audio('data:audio/wav;base64,' + audio)
+        player.onended = request.stop
+        player.onerror = () => {
+          notify(player.error?.message || ui('Voice unavailable.'))
+          request.stop()
+        }
+        await player.play()
+        if (!controller.signal.aborted) setPhase('playing')
       } else {
         if (!window.speechSynthesis) throw Error('No local voice available. Use the transcript.')
-        const u = new SpeechSynthesisUtterance(ui(text))
+        utterance = new SpeechSynthesisUtterance(ui(text))
         const source = sourceLanguage(ui(text), lang)
-        u.lang = (source === 'od' ? 'or' : source) + '-IN'
-        u.rate = 0.92
-        u.onerror = (e) => {
+        utterance.lang = (source === 'od' ? 'or' : source) + '-IN'
+        utterance.rate = 0.92
+        utterance.onend = request.stop
+        utterance.onerror = (e) => {
           if (!['interrupted', 'canceled'].includes(e.error))
             notify('No voice available for this language. Use the transcript.')
+          request.stop()
         }
         window.speechSynthesis.cancel()
-        window.speechSynthesis.speak(u)
+        setPhase('playing')
+        window.speechSynthesis.speak(utterance)
       }
     } catch (e) {
-      notify(e.message)
-    } finally {
-      set(false)
+      if (!controller.signal.aborted) {
+        notify(e.message)
+        request.stop()
+      }
     }
   }
+  const active = phase !== 'idle'
   return (
     <button
       type="button"
       className="icon"
-      title={ui(live ? 'Listen with Bulbul' : 'Listen with device voice')}
-      aria-label={ui('Read aloud')}
-      disabled={calling || busy}
+      title={ui(active ? 'Stop playback' : live ? 'Listen with Bulbul' : 'Listen with device voice')}
+      aria-label={ui(active ? 'Stop playback' : 'Read aloud')}
+      disabled={calling}
       onClick={speak}
     >
-      {busy ? <LoaderCircle className="spin" /> : <Volume2 />}
+      {phase === 'loading' ? <LoaderCircle className="spin" /> : active ? <Square /> : <Volume2 />}
     </button>
   )
 }

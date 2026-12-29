@@ -18,6 +18,7 @@ import { trades, inspect, batches, shiftSchema } from '../../../shared/shift'
 import { names, units, templates, lost, labels } from './catalogue'
 import { Builder } from './Builder'
 import { Receipt } from './Receipt'
+import { BudgetMeter } from './BudgetMeter'
 import './shift.css'
 
 import { Classroom } from './Classroom'
@@ -319,6 +320,7 @@ export function Play({ job, jobKey, runs, remember, artwork }) {
               ₹{current.cost} / ₹{job.budget}
             </b>
           </div>
+          <BudgetMeter cost={current.cost} budget={job.budget} />
           <div className="shiftChecks" aria-live="polite">
             {!known && <span>{ui('Earlier bookings are unverified.')}</span>}
             {current.own > own && (

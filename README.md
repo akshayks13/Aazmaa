@@ -60,7 +60,7 @@ Aazmaa follows a repeatable learning loop across workplace settings.
 
 | Area | What you can do |
 | --- | --- |
-| **Shift simulator** | Run batch-based jobs in printing, baking, delivery or tailoring. Plan capacity, handle disruptions, compare costs and renegotiate impossible promises. |
+| **Shift simulator** | Run batch-based jobs in printing, baking, delivery or tailoring. Plan capacity, handle disruptions, see spending against the budget, compare replay outcomes and renegotiate impossible promises. |
 | **Customer practice** | Speak with a simulated customer through direct Saaras and Bulbul streaming or managed Samvaad calls. Review the interpreted action before committing. |
 | **Rule Lab** | Teach a rule, answer four orders independently and see how Prism applies the instruction. Revise the rule on the same orders or test a fresh set. |
 | **Skill paths** | Practise across logistics, retail, leadership, teaching and other settings. Four field tests distinguish guided answers, independent solves and unaided recall after 24 hours. |

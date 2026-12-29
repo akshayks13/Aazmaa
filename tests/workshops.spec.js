@@ -543,6 +543,37 @@ test('a second numeric mismatch blocks speech instead of playing a changed amoun
   expect(speech).toBe(0)
 })
 
+test('read aloud can be stopped and switching lines ends the previous playback', async ({ page }) => {
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true } }))
+  await page.route('**/api/ai/speech', (r) => r.fulfill({ json: { audio: 'AA==' } }))
+  await page.addInitScript(() => {
+    window.played = 0
+    window.paused = 0
+    window.Audio = class {
+      play() {
+        window.played++
+        return Promise.resolve()
+      }
+      pause() {
+        window.paused++
+      }
+    }
+  })
+  await page.goto('/#practice/delivery')
+  await page.getByRole('button', { name: 'Reveal a hint' }).click()
+  const start = page.getByRole('button', { name: 'Read aloud', exact: true })
+  const stop = page.getByRole('button', { name: 'Stop playback', exact: true })
+  await start.first().click()
+  await expect.poll(() => page.evaluate(() => window.played)).toBe(1)
+  await start.first().click()
+  await expect.poll(() => page.evaluate(() => window.played)).toBe(2)
+  await expect.poll(() => page.evaluate(() => window.paused)).toBe(1)
+  await expect(stop).toHaveCount(1)
+  await stop.click()
+  await expect(stop).toHaveCount(0)
+  await expect.poll(() => page.evaluate(() => window.paused)).toBe(2)
+})
+
 test('compare choices without changing the fact, score or saved attempts', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/#practice/delivery')

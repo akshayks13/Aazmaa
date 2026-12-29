@@ -271,6 +271,34 @@
 .shiftCost b {
   font-variant-numeric: tabular-nums;
 }
+.shiftBudgetTrack {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: #e5dcd2;
+  margin: 4px 0 14px;
+}
+.shiftBudgetTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #197569;
+}
+.shiftBudgetTrack .overBudget {
+  background: repeating-linear-gradient(120deg, #ae3034, #ae3034 6px, #922127 6px, #922127 12px);
+}
+.shiftBudgetTrack i {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+.shiftBudgetComparison small {
+  display: block;
+  font-weight: 600;
+}
 .shiftChecks {
   color: #9b3220;
   font-size: 14px;

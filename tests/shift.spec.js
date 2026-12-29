@@ -53,6 +53,7 @@ test('a print shop survives a reload and can replay an impossible rush order', a
   await expect(page.getByText('Save the order')).toBeVisible()
   await slide(page, 'Partner batches')
   await expect(page.locator('.shiftChecks')).toContainText('₹200')
+  await expect(page.locator('.shiftDesk .shiftBudgetTrack .overBudget')).toBeVisible()
   await click(page, 'Request new terms')
   await expect(page.getByText('Right to renegotiate')).toBeVisible()
   await expect(page.locator('.shiftWarning')).toContainText('advance · 2')
@@ -66,6 +67,15 @@ test('a print shop survives a reload and can replay an impossible rush order', a
   await click(page, 'Submit recovery')
   await expect(page.getByText('Promise kept', { exact: true })).toBeVisible()
   await expect(page.getByText('Previous attempt', { exact: false })).toBeVisible()
+  await expect(page.locator('.shiftBudgetComparison .shiftBudgetTrack span').first()).toHaveCSS(
+    'width',
+    /px$/,
+  )
+  expect(
+    await page
+      .locator('.shiftBudgetComparison .shiftBudgetTrack span')
+      .evaluateAll((bars) => bars.map((bar) => bar.style.width)),
+  ).toEqual(['50%', '100%'])
   await page.goto('/#progress')
   await page.getByText(/Shift receipts/).click()
   await expect(page.locator('a[href^="#shift/report/"]')).toHaveCount(2)

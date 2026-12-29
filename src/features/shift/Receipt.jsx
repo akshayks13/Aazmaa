@@ -9,6 +9,7 @@ import { Transfer } from './Transfer'
 import { Mentor } from './Mentor'
 import { lessonFocus } from './lesson'
 import { saveBlob } from './files'
+import { BudgetMeter } from './BudgetMeter'
 export function ShiftHistory({ runs }) {
   const { ui } = useApp()
   if (!runs.length) return null
@@ -77,6 +78,7 @@ export function Receipt({ record, retry, revisit, previous, submit }) {
         ? 'An available plan could still meet the original terms.'
         : 'Check each shortfall before you promise another pickup.'
   const old = previous && outcome(previous)
+  const comparisonScale = Math.max(old?.cost || 0, cost, job.budget, 1)
   function breakdown(p) {
     return (
       <div className="shiftNumbers">
@@ -143,6 +145,13 @@ export function Receipt({ record, retry, revisit, previous, submit }) {
           ) : (
             breakdown(recovery)
           )}
+          <div className="shiftCost">
+            <strong>{ui('Partner cost')}</strong>
+            <b>
+              ₹{cost} / ₹{job.budget}
+            </b>
+          </div>
+          <BudgetMeter cost={cost} budget={job.budget} />
           <p>
             {ui('Batches needed')} · {batches(job)} · {ui('Available before pickup')} ·{' '}
             {recovery.available}
@@ -177,6 +186,16 @@ export function Receipt({ record, retry, revisit, previous, submit }) {
               <p>
                 {ui('Partner cost')} ₹{old.cost} → ₹{cost}
               </p>
+              <div className="shiftBudgetComparison">
+                <small>₹{old.cost}</small>
+                <BudgetMeter cost={old.cost} budget={job.budget} scale={comparisonScale} />
+              </div>
+              <div className="shiftBudgetComparison">
+                <small>
+                  ₹{cost} · {ui(verdict)}
+                </small>
+                <BudgetMeter cost={cost} budget={job.budget} scale={comparisonScale} />
+              </div>
             </div>
           )}
           <div className="actions">
