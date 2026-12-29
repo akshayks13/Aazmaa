@@ -92,7 +92,7 @@ React 19 and Vite serve the browser app. The Node.js server hosts the API and Vi
 
 | Location | Responsibility |
 | --- | --- |
-| `src/app` | Application state, navigation and workshop catalogue |
+| `src/app` | Application state, navigation, storytelling homepage and separate workshop catalogue |
 | `src/features` | Authoring, practice, workshops, multiplayer rooms and journey |
 | `src/i18n`, `src/features/voice` | Regional language packs, customer calls and transcript controls |
 | `src/components` | Shared controls, speech, translation and replay |

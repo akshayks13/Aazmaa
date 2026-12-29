@@ -1,12 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
-  AudioLines,
   BookOpen,
   Check,
   CircleAlert,
-  GitFork,
-  Globe2,
   MessageCircle,
   Pause,
   Play,
@@ -119,15 +116,29 @@ function Preview() {
   const ui = useUI()
   const [step, select] = useState(0)
   const [playing, play] = useState(() => !window.matchMedia(reducedMotion).matches)
+  const [visible, setVisible] = useState(false)
+  const previewRef = useRef(null)
   const stage = stages[step]
+  const running = playing && visible
   useEffect(() => {
-    if (!playing) return
+    if (!running) return
     const timer = window.setTimeout(() => {
       if (step === stages.length - 1) play(false)
       else select(step + 1)
     }, duration)
     return () => window.clearTimeout(timer)
-  }, [playing, step])
+  }, [running, step])
+  useEffect(() => {
+    if (!window.IntersectionObserver) {
+      setVisible(true)
+      return
+    }
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
+      threshold: 0.25,
+    })
+    observer.observe(previewRef.current)
+    return () => observer.disconnect()
+  }, [])
   useEffect(() => {
     const motion = window.matchMedia(reducedMotion)
     const reduce = (event) => {
@@ -137,11 +148,11 @@ function Preview() {
     return () => motion.removeEventListener('change', reduce)
   }, [])
   return (
-    <div className="introPreview" style={{ '--preview-duration': duration + 'ms' }}>
+    <div ref={previewRef} className="introPreview" style={{ '--preview-duration': duration + 'ms' }}>
       <div className="introPicture">
         <img src={shiftArt(job.trade)} alt="" />
         <div>
-          <span className="eyebrow">{ui('How Aazmaa works')}</span>
+          <span className="eyebrow">{ui('Print shop')}</span>
           <h2>{ui('The concert posters')}</h2>
         </div>
         <button
@@ -164,7 +175,7 @@ function Preview() {
             key={label}
             aria-pressed={index === step}
             data-complete={index < step || undefined}
-            className={index === step && playing ? 'progressing' : ''}
+            className={index === step && running ? 'progressing' : ''}
             onClick={() => {
               select(index)
               play(false)
@@ -209,38 +220,25 @@ function Preview() {
   )
 }
 
-export function Intro() {
+export function Intro({ sectionRef }) {
   const ui = useUI()
   return (
-    <section className="intro" aria-labelledby="intro-title">
+    <section ref={sectionRef} className="intro storySection" aria-labelledby="intro-title" data-reveal>
       <div className="introCopy">
         <div className="eyebrow introCategory">
           <span />
-          {ui('Voice-first apprenticeship')}
+          {ui('How Aazmaa works')}
         </div>
-        <h1 id="intro-title">{ui('Make the mistake here first.')}</h1>
+        <h2 id="intro-title">{ui('One decision changes everything.')}</h2>
         <p className="introDescription">
           {ui(
-            'Practise real workplace decisions with AI customers. See the consequences, replay your choices and build skills you can use in other professions.',
+            'A promise can seem simple until something changes. Ask the right question, commit to a plan, face a disruption and replay the same situation with a better decision.',
           )}
         </p>
         <div className="actions introActions">
-          <a className="btn primary" href="#shift/printing">
-            {ui('Start practising')} <ArrowRight />
+          <a className="btn light" href="#shift/printing">
+            {ui('Try this shift')} <ArrowRight />
           </a>
-          <a className="btn light" href="#studio">
-            {ui('Teach from experience')} <GitFork />
-          </a>
-        </div>
-        <div className="introFeatures">
-          <span>
-            <Globe2 />
-            {ui('11 languages')}
-          </span>
-          <span>
-            <AudioLines />
-            {ui('Voice and mixed-language input')}
-          </span>
         </div>
       </div>
       <Preview />

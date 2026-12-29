@@ -25,7 +25,7 @@ test('public practice is open, private tools need an invite and sign-out revokes
   const url = 'http://127.0.0.1:' + port
   try {
     await once(server.stdout, 'data')
-    await page.goto(url)
+    await page.goto(url + '/#workshops')
     const unlock = page.locator('main').getByRole('button', { name: 'Unlock live features' })
     await expect(unlock).toBeVisible()
     const ai = () => page.request.post(url + '/api/ai/shift', { data: {} })

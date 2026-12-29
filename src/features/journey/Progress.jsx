@@ -86,7 +86,7 @@ export function Progress() {
             <p>
               {ui('After each job, come back to review your choices and try a different approach.')}
             </p>
-            <a className="btn primary" href="#home">
+            <a className="btn primary" href="#workshops">
               {ui('Explore workshops')} <ArrowRight />
             </a>
           </div>

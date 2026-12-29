@@ -46,7 +46,7 @@ The simulator checks every permitted allocation and keeps the original receipt, 
 
 Aazmaa follows a repeatable learning loop across workplace settings.
 
-The home page animates this loop using the concert poster shift. Choose any of the five steps, pause the preview or open the full exercise to make your own decisions.
+The home page introduces Aazmaa with animated workplace storytelling and an interactive preview of the concert poster shift. Open [Workshops](https://aazmaa.vercel.app/#workshops) to access the exercise catalogue, skill paths, shift simulator and Rule Lab.
 
 | Step | What happens |
 | --- | --- |

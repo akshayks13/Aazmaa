@@ -1,7 +1,7 @@
 import { useMessages } from '../i18n/locale'
 import { StudyPlan } from '../features/journey/StudyPlan'
 import { Component, lazy, Suspense, useState, useEffect, useRef, useCallback } from 'react'
-import { Compass, BookOpen, Layers, Globe2, ChevronDown, Check, CircleHelp } from 'lucide-react'
+import { House, Compass, BookOpen, Layers, Globe2, ChevronDown, Check, CircleHelp } from 'lucide-react'
 import { AppCtx, langNames, useApp } from './context'
 import { api, apiOrigin } from '../lib/api'
 import { useLocal } from '../hooks/useLocal'
@@ -12,7 +12,7 @@ import { Progress } from '../features/journey/Progress'
 import { Practice } from '../features/practice/Practice'
 import { Lobby } from '../features/rooms/Lobby'
 import { Teach } from '../features/teach/Teach'
-import { Home, Help } from './Home'
+import { Home, Help, WorkshopCatalogue } from './Home'
 
 const Shift = lazy(() => import('../features/shift/Shift'))
 const Studio = lazy(() => import('../features/studio/Studio'))
@@ -33,7 +33,7 @@ class RouteBoundary extends Component {
           <button className="btn primary" onClick={() => location.reload()}>
             {ui('Try again')}
           </button>
-          <a className="btn light" href="#home">
+          <a className="btn light" href="#workshops">
             {ui('All workshops')}
           </a>
         </div>
@@ -149,10 +149,16 @@ export function App() {
     go,
   }
   const tabs = [
-    ['home', 'Workshops', Compass],
+    ['home', 'Home', House],
+    ['workshops', 'Workshops', Compass],
     ['progress', 'My journey', BookOpen],
     ['studio', 'Creator studio', Layers],
   ]
+  const currentTab = tabs.some(([key]) => key === route)
+    ? route
+    : ['work', 'paths', 'shift', 'lab', 'teach', 'practice', 'room', 'join'].includes(route)
+      ? 'workshops'
+      : 'home'
   return (
     <AppCtx.Provider value={state}>
       <header className="bar">
@@ -163,13 +169,7 @@ export function App() {
           </a>
           <nav>
             {tabs.map(([k, l, I]) => (
-              <a
-                aria-current={
-                  (tabs.some((t) => t[0] === route) ? route : 'home') === k ? 'page' : undefined
-                }
-                href={'#' + k}
-                key={k}
-              >
+              <a aria-current={currentTab === k ? 'page' : undefined} href={'#' + k} key={k}>
                 <I />
                 {ui(l)}
               </a>
@@ -225,6 +225,8 @@ export function App() {
           <Suspense fallback={<p role="status">{ui('Thinking…')}</p>}>
             {route === 'work' && jobs[id] ? (
               <Workshop job={Number(id)} variant={variant} />
+            ) : route === 'workshops' ? (
+              <WorkshopCatalogue />
             ) : route === 'paths' ? (
               <StudyPlan />
             ) : route === 'progress' ? (

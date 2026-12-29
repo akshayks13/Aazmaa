@@ -983,6 +983,16 @@ label.consent {
   nav a {
     font-size: 14px;
   }
+  .bar nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .bar nav a {
+    min-width: 0;
+    justify-content: center;
+    text-align: center;
+  }
   .wrap {
     width: 93%;
   }
@@ -1393,7 +1403,10 @@ html:not(:lang(en)) .pageHeading {
   }
   html:not(:lang(en)) .bar nav a {
     font-size: 12px;
-    max-width: 32%;
+    max-width: 100%;
+    gap: 4px;
+  }
+  html:not(:lang(en)) .bar nav {
     gap: 4px;
   }
   html:not(:lang(en)) .bar nav svg {

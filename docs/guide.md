@@ -4,6 +4,8 @@
 
 **Watch a walkthrough** — [Full product demo (5:16)](https://youtu.be/mKQEg47sOFo) · [Rule Lab](https://youtube.com/shorts/eMK4uyfJtCQ) · [Offline classroom](https://youtu.be/1BxrLm1scTY) · [From PDF to practice case](https://youtube.com/shorts/TSZp4qQr4SA) · [Talk live](https://youtube.com/shorts/BErLeIAxjwk) · [Katra](https://youtube.com/shorts/RFRpr5b87PU)
 
+Open [Home](https://aazmaa.vercel.app/) for the animated introduction, then choose **Start practising** or [Workshops](https://aazmaa.vercel.app/#workshops) to begin a lesson. The preview on Home demonstrates the learning loop without creating a saved attempt.
+
 **Try it without setup.** Download [Aazmaa.html](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html) and open the saved file in a browser. Choose **Ask the key question**, decide, then **Change one fact**. The pack contains 11 text cases in 11 languages. Change languages at any point, even after revealing a fact or making a choice. The same facts, choices and scores stay in place. Everything runs in one file without a network connection or API credits. The complete app adds speech, teaching, case creation and shared workshops.
 
 ## Run a shift
@@ -143,7 +145,7 @@ An unaided solve schedules a review in the app after 24 hours. Returning to a fi
 
 ## The Wedding Rush
 
-**Play the wedding.** Select **Enter the wedding → Play solo**. Try the default cuts, accept substitute trim, send the ₹3,400 quote and promise the proposed pickups. The bill reaches ₹3,900. Adjust the quote, ask about envelopes, select the family as supplier and quote ₹3,000. The new bill shows the ₹400 saving and the printer’s changed margin. Alternatively, revisit the cut and start at 0 and 40 cm to keep the original trim.
+**Play the wedding.** Open **Workshops → Enter the wedding → Play solo**. Try the default cuts, accept substitute trim, send the ₹3,400 quote and promise the proposed pickups. The bill reaches ₹3,900. Adjust the quote, ask about envelopes, select the family as supplier and quote ₹3,000. The new bill shows the ₹400 saving and the printer’s changed margin. Alternatively, revisit the cut and start at 0 and 40 cm to keep the original trim.
 
 **Test the learning claim.** Play [Do Taraf](https://aazmaa.vercel.app/#work/2) and then choose **Try a new order**. The new customer may need everyone served at once. Ask without hints. Check **My journey** for the question and outcome. The suggested questions and rule-based matching make this a useful pilot, with no claim of measured learning gains.
 

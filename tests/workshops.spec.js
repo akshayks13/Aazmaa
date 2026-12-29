@@ -14,10 +14,13 @@ test('home and tailoring render at both sizes', async ({ page }) => {
   ]) {
     await page.setViewportSize({ width, height })
     await page.goto('/')
-    await expect(page.getByText('Choose a workshop')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Make the mistake here first.' })).toBeVisible()
+    await expect(page.locator('.grid .card')).toHaveCount(0)
     await page.evaluate(() => document.fonts.ready)
     if (process.env.SNAP)
       await page.screenshot({ path: '/private/tmp/azhome' + width + '.png', fullPage: true })
+    await page.getByRole('link', { name: 'Start practising', exact: true }).click()
+    await expect(page.getByText('Choose a workshop')).toBeVisible()
     await page.locator('.card').first().click()
     await expect(page.getByText('Place two bag panels')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
@@ -34,7 +37,14 @@ test('the homepage explains the learning loop with pausable, accurate previews',
   const stage = preview.locator('.introStage')
   const select = (name) => preview.getByRole('button', { name, exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Make the mistake here first.' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  await page.getByRole('button', { name: 'See how it works' }).click()
+  await preview.scrollIntoViewIfNeeded()
   await expect(stage).toContainText('Already booked 2')
+  await expect(preview.locator('.progressing')).toHaveCount(1)
   await page.clock.fastForward(5300)
   await expect(stage).toContainText('₹200 / ₹400')
   await select('Pause preview')
@@ -52,14 +62,21 @@ test('the homepage explains the learning loop with pausable, accurate previews',
   await expect(preview.getByRole('button', { name: 'Play preview' })).toBeVisible()
   await page.clock.fastForward(6000)
   await expect(stage).toContainText('Already booked 2')
-  await page.getByRole('link', { name: 'Start practising', exact: true }).click()
+  await page.getByRole('link', { name: 'Try this shift', exact: true }).click()
   await expect(page).toHaveURL(/#shift\/printing$/)
   await expect(page.getByRole('heading', { name: 'The concert posters' })).toBeVisible()
+  await page.getByRole('link', { name: 'All workshops', exact: true }).click()
+  await expect(page).toHaveURL(/#workshops$/)
+  await expect(page.locator('.grid .card')).toHaveCount(14)
+  await expect(page.getByRole('link', { name: 'Workshops', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
 })
 
 test('solo wedding overspend and repair', async ({ page }) => {
   const click = (name) => page.getByRole('button', { name, exact: true }).click()
-  await page.goto('/')
+  await page.goto('/#workshops')
   await click('Enter the wedding')
   await click('Play solo')
   await click('Anything else to save?')
@@ -104,7 +121,7 @@ test('room players complete and revise a wedding without changing saved receipts
   page,
 }) => {
   test.setTimeout(45000)
-  await page.goto('/')
+  await page.goto('/#workshops')
   await page.getByText('Enter the wedding').click()
   await page.getByText('Host a room').click()
   await page.getByRole('button', { name: 'Organiser' }).click()
@@ -203,7 +220,7 @@ test('discover a logistics constraint, replay with a different fact, inspect his
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/')
+  await page.goto('/#workshops')
   await page.getByLabel('Filter workshops').selectOption('Logistics')
   await page.getByText('The last van').click()
   for (let round = 0; round < 2; round++) {
@@ -340,7 +357,7 @@ test('rule testing separates a shortcut from a conditional instruction and keeps
       json: { choice: input.actions.indexOf(truck ? 'Book the larger truck' : 'Send the van') },
     })
   })
-  await page.goto('/')
+  await page.goto('/#workshops')
   await page.getByText('Teach an apprentice', { exact: true }).click()
   await page.getByText('Try a flawed rule').click()
   await page.getByRole('button', { name: 'Test my rule' }).click()
@@ -462,7 +479,7 @@ test('a field test hides options, saves the learner explanation and challenges i
     }),
   )
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/')
+  await page.goto('/#workshops')
   await page.getByRole('link', { name: 'Skill paths' }).click()
   await expect(page.locator('.pathGrid article')).toHaveCount(4)
   await page.getByText('Try field test').first().click()
@@ -705,7 +722,11 @@ for (const code of ['hi', 'kn', 'ta', 'ml', 'mr', 'te', 'pa', 'od', 'gu', 'bn'])
     await page.setViewportSize({ width: 390, height: 844 })
     await page.addInitScript((l) => localStorage.setItem('az:lang', JSON.stringify(l)), code)
     await page.goto('/')
-    await expect(page.getByText(d['Workshops'], { exact: true })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { name: d['Make the mistake here first.'], exact: true }),
+    ).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+    await page.getByRole('link', { name: d['Workshops'], exact: true }).click()
     await expect(page.locator('.grid .card')).toHaveCount(14)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
     const arrowsAligned = await page
@@ -1112,7 +1133,7 @@ test('lab can finish locally when Prism is unavailable, without scoring an appre
 })
 
 test('every built-in workshop keeps its own illustration after filtering', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#workshops')
   const images = page.locator('.grid .cover img')
   await expect(images).toHaveCount(14)
   const artwork = await images.evaluateAll(async (imgs) =>
@@ -1160,7 +1181,7 @@ test('review filter reflects the last solo result and keeps studio work separate
       JSON.stringify([{ id: '123', title: 'Practice cut', opening: 'Save the trim.' }]),
     )
   })
-  await page.goto('/')
+  await page.goto('/#workshops')
   await expect(page.locator('.card[href="#work/0"]')).toContainText('Completed')
   await expect(page.locator('.card[href="#practice/family"]')).toContainText('Solved with guidance')
   await expect(page.locator('.card[href="#practice/stage"]')).toContainText('Solved unaided')

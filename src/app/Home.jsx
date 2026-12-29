@@ -1,6 +1,6 @@
 import { useUI } from '../i18n/locale'
 import { WorkshopGrid } from './WorkshopGrid'
-import { Intro } from './Intro'
+import { Landing } from './Landing'
 import {
   CalendarClock,
   Headphones,
@@ -59,12 +59,19 @@ export function Help() {
   )
 }
 export function Home() {
+  return <Landing />
+}
+
+export function WorkshopCatalogue() {
   const ui = useUI()
 
   const { dialog, live, invited } = useApp()
   return (
     <>
-      <Intro />
+      <section className="catalogueHeading">
+        <h1>{ui('Workshops')}</h1>
+        <p>{ui('Choose a shift, a skill path or a workshop.')}</p>
+      </section>
       <nav className="paths" aria-label={ui('Start practising')}>
         <a href="#shift" className="teachLink">
           <CalendarClock />

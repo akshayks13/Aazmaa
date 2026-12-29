@@ -1,7 +1,7 @@
 import { useUI } from '../i18n/locale'
 import { ArrowLeft } from 'lucide-react'
 import { receipt, money } from '../../shared/rules'
-export function Back({ to = 'home', label = 'All workshops' }) {
+export function Back({ to = 'workshops', label = 'All workshops' }) {
   const ui = useUI()
 
   return (
