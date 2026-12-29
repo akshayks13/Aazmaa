@@ -2,7 +2,7 @@
 
 [Aazmaa](../README.md) · [Illustrated teaching guide (Word)](Aazmaa-Guide.docx) · [Local setup](development.md) · [Voice setup](development.md#voice-setup-and-verification)
 
-**Watch a walkthrough** — [Rule Lab](https://youtube.com/shorts/eMK4uyfJtCQ) · [Offline classroom](https://youtu.be/1BxrLm1scTY) · [From PDF to practice case](https://youtube.com/shorts/TSZp4qQr4SA) · [Talk live](https://youtube.com/shorts/BErLeIAxjwk) · [Katra](https://youtube.com/shorts/RFRpr5b87PU)
+**Watch a walkthrough** — [Full product demo (5:16)](https://youtu.be/mKQEg47sOFo) · [Rule Lab](https://youtube.com/shorts/eMK4uyfJtCQ) · [Offline classroom](https://youtu.be/1BxrLm1scTY) · [From PDF to practice case](https://youtube.com/shorts/TSZp4qQr4SA) · [Talk live](https://youtube.com/shorts/BErLeIAxjwk) · [Katra](https://youtube.com/shorts/RFRpr5b87PU)
 
 **Try it without setup.** Download [Aazmaa.html](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html) and open the saved file in a browser. Choose **Ask the key question**, decide, then **Change one fact**. The pack contains 11 text cases in 11 languages. Change languages at any point, even after revealing a fact or making a choice. The same facts, choices and scores stay in place. Everything runs in one file without a network connection or API credits. The complete app adds speech, teaching, case creation and shared workshops.
 

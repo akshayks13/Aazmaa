@@ -5,7 +5,7 @@
 <p align="center"><strong>Make the mistake here first.</strong></p>
 <p align="center">
   <a href="https://aazmaa.vercel.app">Open Aazmaa</a> ·
-  <a href="https://youtu.be/AmdFEg4CVzg">Watch the 91-second demo</a> ·
+  <a href="https://youtu.be/mKQEg47sOFo">Watch the full demo (5:16)</a> ·
   <a href="docs/guide.md#run-a-shift">Explore the shift simulator</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="docs/guide.md">Practice guide</a>
@@ -15,7 +15,11 @@ Aazmaa turns a practitioner’s story into a decision you can rehearse in your o
 
 **11 languages · 11 starting cases · 4 field tests · 3 linked workshops · Custom shift simulator**
 
-![Workshops for interviewing a source, negotiating a start date and planning a museum delivery](docs/workshops.jpg)
+<p align="center">
+  <a href="https://youtu.be/mKQEg47sOFo"><img src="docs/final-demo.jpg" width="780" alt="Watch the complete Aazmaa hackathon demo"></a>
+</p>
+
+[Full product walkthrough (5:16)](https://youtu.be/mKQEg47sOFo) · [Quick print-shop demo (1:31)](https://youtu.be/AmdFEg4CVzg) · [Browse the workshops](docs/workshops.jpg)
 
 ## Can one booking save the whole order?
 
