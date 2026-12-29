@@ -15,7 +15,7 @@ import { Back } from '../../components/Replay'
 import { Speak } from '../../components/Speech'
 import { useLocal } from '../../hooks/useLocal'
 import { trades, inspect, batches, shiftSchema } from '../../../shared/shift'
-import { names, units, templates, lost, labels } from './catalogue'
+import { names, units, templates, lost, labels, shiftArt } from './catalogue'
 import { Builder } from './Builder'
 import { Receipt } from './Receipt'
 import { BudgetMeter } from './BudgetMeter'
@@ -207,7 +207,7 @@ export function Play({ job, jobKey, runs, remember, artwork }) {
       <div className="shiftColumns">
         <div>
           <div className="shiftArt">
-            <img src={artwork || '/art/' + job.trade + '.webp'} alt="" />
+            <img src={artwork || shiftArt(job.trade)} alt="" />
             <div>
               <span className="eyebrow">
                 {ui('Run a shift')} · {first ? '02' : '01'} / 02

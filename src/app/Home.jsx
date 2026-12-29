@@ -1,5 +1,6 @@
 import { useUI } from '../i18n/locale'
 import { WorkshopGrid } from './WorkshopGrid'
+import { Intro } from './Intro'
 import {
   CalendarClock,
   Headphones,
@@ -63,17 +64,7 @@ export function Home() {
   const { dialog, live, invited } = useApp()
   return (
     <>
-      <section className="welcome">
-        <div>
-          <h1>{ui('Practise real decisions.')}</h1>
-          <p>
-            {ui('Ask the missing question. Make a decision. Teach someone when to do the opposite.')}
-          </p>
-        </div>
-        <a className="btn light" href="#studio">
-          {ui('Teach from experience')} <ArrowRight />
-        </a>
-      </section>
+      <Intro />
       <nav className="paths" aria-label={ui('Start practising')}>
         <a href="#shift" className="teachLink">
           <CalendarClock />
@@ -111,9 +102,9 @@ export function Home() {
             {ui('Featured simulation')}
             <span className="hair" />
           </div>
-          <h1>
+          <h2>
             {ui('The Wedding')} <em>{ui('Rush')}</em>
-          </h1>
+          </h2>
           <p>
             {ui(
               'One wedding, three businesses. Can you keep every promise without breaking the budget?',

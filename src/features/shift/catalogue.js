@@ -47,6 +47,7 @@ export const names = {
   delivery: 'Delivery van',
   tailoring: 'Tailoring',
 }
+export const shiftArt = (trade) => '/art/' + (trade === 'printing' ? 'print-shop' : trade) + '.webp'
 export const units = {
   design: 'Order quantity',
   bakery: 'Buns',

@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { build } from 'vite'
 import { trades } from '../shared/shift.ts'
 import { langNames } from '../shared/languages.ts'
+import { shiftArt } from '../src/features/shift/catalogue.js'
 
 const entry = 'scripts/shift-entry.jsx'
 const bundle = await build({
@@ -33,7 +34,7 @@ const images = {
 }
 for (const name of [...trades, 'design'])
   images[name] =
-    'data:image/webp;base64,' + (await readFile('public/art/' + name + '.webp')).toString('base64')
+    'data:image/webp;base64,' + (await readFile('public' + shiftArt(name))).toString('base64')
 const languages = {}
 const recordings = {}
 for (const lang of ['en', 'hi', 'kn']) {

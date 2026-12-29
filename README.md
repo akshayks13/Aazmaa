@@ -46,6 +46,8 @@ The simulator checks every permitted allocation and keeps the original receipt, 
 
 Aazmaa follows a repeatable learning loop across workplace settings.
 
+The home page animates this loop using the concert poster shift. Choose any of the five steps, pause the preview or open the full exercise to make your own decisions.
+
 | Step | What happens |
 | --- | --- |
 | Ask | Interview a simulated customer by voice or text to find missing constraints. |

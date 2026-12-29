@@ -45,7 +45,7 @@
   background: #ffcb7aa1;
   margin-left: 4px;
 }
-.hero h1 {
+.hero h2 {
   font-size: clamp(48px, 4.55vw, 67px);
   letter-spacing: -0.055em;
   margin: 17px 0 12px;
