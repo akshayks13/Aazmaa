@@ -1027,5 +1027,19 @@
   "Only the trade, skill focus and language go to Sarvam. Your files and answers stay here.": "ਸਿਰਫ਼ ਵਪਾਰ, ਹੁਨਰ ਦਾ ਕੇਂਦਰ ਅਤੇ ਭਾਸ਼ਾ ਸਰਵਮ ਕੋਲ ਜਾਂਦੀ ਹੈ। ਤੁਹਾਡੀਆਂ ਫਾਈਲਾਂ ਅਤੇ ਜਵਾਬ ਇੱਥੇ ਹੀ ਰਹਿਣਗੇ।",
   "Preparing discussion…": "ਚਰਚਾ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ…",
   "Start class discussion": "ਕਲਾਸ ਚਰਚਾ ਸ਼ੁਰੂ ਕਰੋ",
-  "Discussion unavailable. Try again or use the teaching brief below.": "ਚਰਚਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜਾਂ ਹੇਠਾਂ ਦਿੱਤੀ ਟੀਚਿੰਗ ਬ੍ਰੀਫ ਦੀ ਵਰਤੋਂ ਕਰੋ।"
+  "Discussion unavailable. Try again or use the teaching brief below.": "ਚਰਚਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜਾਂ ਹੇਠਾਂ ਦਿੱਤੀ ਟੀਚਿੰਗ ਬ੍ਰੀਫ ਦੀ ਵਰਤੋਂ ਕਰੋ।",
+  "Review with Sarvam Cowork": "ਸਰਵਮ ਕੋਵਰਕਰ ਨਾਲ ਸਮੀਖਿਆ",
+  "Coach me on this decision": "ਇਸ ਫੈਸਲੇ 'ਤੇ ਮੇਰੀ ਅਗਵਾਈ ਕਰੋ",
+  "Discussion unavailable. Your results are still here.": "ਚਰਚਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਤੁਹਾਡੇ ਨਤੀਜੇ ਅਜੇ ਵੀ ਇੱਥੇ ਹਨ।",
+  "Practise together. This round does not change the class results.": "ਇਕੱਠੇ ਅਭਿਆਸ ਕਰੋ। ਇਹ ਦੌਰ ਕਲਾਸ ਦੇ ਨਤੀਜਿਆਂ ਨੂੰ ਨਹੀਂ ਬਦਲਦਾ।",
+  "Guided practice": "ਮਾਰਗਦਰਸ਼ਿਤ ਅਭਿਆਸ",
+  "Spot the mistake · Voice note": "ਗਲਤੀ ਲੱਭੋ · ਵੌਇਸ ਨੋਟ",
+  "Message from a teammate": "ਸਹਿਕਰਮੀ ਦਾ ਸੁਨੇਹਾ",
+  "I promised the customer we'd finish on time. Why pay another shop now? We can always book them later for the same price.": "ਮੈਂ ਗਾਹਕ ਨਾਲ ਵਾਅਦਾ ਕੀਤਾ ਸੀ ਕਿ ਅਸੀਂ ਸਮੇਂ ਸਿਰ ਕੰਮ ਪੂਰਾ ਕਰਾਂਗੇ। ਹੁਣ ਕਿਸੇ ਹੋਰ ਦੁਕਾਨ ਨੂੰ ਪੈਸੇ ਕਿਉਂ ਦੇਣੇ? ਅਸੀਂ ਉਨ੍ਹਾਂ ਨੂੰ ਬਾਅਦ ਵਿੱਚ ਉਸੇ ਕੀਮਤ 'ਤੇ ਬੁੱਕ ਕਰ ਸਕਦੇ ਹਾਂ।",
+  "What is your teammate assuming?": "ਤੁਹਾਡਾ ਸਹਿਕਰਮੀ ਕੀ ਮੰਨ ਕੇ ਚੱਲ ਰਿਹਾ ਹੈ?",
+  "The customer will wait": "ਗਾਹਕ ਇੰਤਜ਼ਾਰ ਕਰੇਗਾ",
+  "The rush price stays the same": "ਜਲਦਬਾਜ਼ੀ ਵਾਲੀ ਕੀਮਤ ਉਹੀ ਰਹੇਗੀ",
+  "Listen again. The promise was to finish on time.": "ਦੁਬਾਰਾ ਸੁਣੋ। ਵਾਅਦਾ ਸਮੇਂ ਸਿਰ ਕੰਮ ਪੂਰਾ ਕਰਨ ਦਾ ਸੀ।",
+  "Waiting doubles the price of each extra partner batch.": "ਉਡੀਕ ਕਰਨ ਨਾਲ ਹਰ ਵਾਧੂ ਪਾਰਟਨਰ ਬੈਚ ਦੀ ਕੀਮਤ ਦੁੱਗਣੀ ਹੋ ਜਾਂਦੀ ਹੈ।",
+  "Rush booking": "ਜਲਦੀ ਬੁਕਿੰਗ"
 }

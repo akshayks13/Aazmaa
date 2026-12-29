@@ -140,11 +140,29 @@ export function checkTransfer(record: Pick<ReturnSlip, 'job' | 'id' | 'transfer'
   if (!answers) return null
   const rows = transferPair(record).map((job, index) => {
     const choice = answers[index]
-    if (choice > batches(job)) throw new RangeError()
+    if (!Number.isInteger(choice) || choice < -1 || choice > batches(job)) throw new RangeError()
     // Allow unlimited spend to show exactly how far a refused order was over budget.
     const cheapest = alternatives({ ...job, budget: ranges.budget[1] })[0]
     const expected = cheapest.cost > job.budget ? -1 : cheapest.prepaid
-    return { job, choice, expected, cheapest, correct: choice === expected }
+    // A refused order has no purchase. For an attempted reservation, keep
+    // earlier bookings locked and price the cheapest possible recovery,
+    // even if the original budget would rule it out.
+    let comparison = null
+    if (choice !== -1 && choice !== expected) {
+      const locked = feasible({ ...job, budget: ranges.budget[1] }, choice)[0]
+      const initial = inspect(job, {
+        partner: choice,
+        late: Math.min(job.later, batches(job) - choice),
+      })
+      comparison = {
+        openingShort: initial.missing,
+        advance: initial.cost,
+        rush: locked.cost - initial.cost,
+        cost: locked.cost,
+        excess: Math.max(0, locked.cost - job.budget),
+      }
+    }
+    return { job, choice, expected, cheapest, correct: choice === expected, comparison }
   })
   return { rows, score: rows.filter((r) => r.correct).length }
 }

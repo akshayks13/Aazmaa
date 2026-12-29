@@ -6,6 +6,8 @@ import { Record, Speak, Translated } from '../../components/Speech'
 import { api } from '../../lib/api'
 
 import { Transfer } from './Transfer'
+import { Mentor } from './Mentor'
+import { lessonFocus } from './lesson'
 import { saveBlob } from './files'
 export function ShiftHistory({ runs }) {
   const { ui } = useApp()
@@ -37,9 +39,10 @@ export function ShiftHistory({ runs }) {
 }
 
 export function Receipt({ record, retry, revisit, previous, submit }) {
-  const { ui, live, offline } = useApp()
+  const { ui, live, offline, mentor, lang } = useApp()
   const { job, first, decline, checked } = record
   const { opening, recovery, kept, correctRefusal, options, cost } = outcome(record)
+  const assessment = mentor && record.transfer ? checkTransfer(record) : null
   const [loss, change] = useState(1)
   const [reason, explain] = useState('')
   const [feedback, show] = useState(null)
@@ -284,6 +287,14 @@ export function Receipt({ record, retry, revisit, previous, submit }) {
         </section>
       </div>
       <Transfer record={record} submit={submit} />
+      {assessment && (
+        <Mentor
+          solo
+          key={record.id + lang}
+          trade={assessment.rows[0].job.trade}
+          focus={lessonFocus([{ assessment, kept, correctRefusal }]).focus}
+        />
+      )}
       {record.transfer && (
         <div className="actions">
           <button className="btn primary" onClick={returnSlip}>

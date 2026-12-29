@@ -186,13 +186,47 @@ test('a custom shift runs without network, changes language and returns reviewab
   await choices.nth(0).selectOption('0')
   await choices.nth(1).selectOption('0')
   await review.getByRole('button', { name: 'Check both orders' }).click()
-  await expect(review).toContainText('Without hints · 0 / 2')
+  await expect(review).toContainText('Guided practice · 0 / 2')
   await expect(review.locator('tbody tr')).toHaveCount(1)
   await expect(review).toContainText('Both orders correct without hints · 1 / 1')
   await review.getByRole('button', { name: 'New orders', exact: true }).click()
   await expect(review.locator('.transferCard')).toHaveCount(0)
   await click(page, 'Clear review')
   await expect(review).not.toContainText('What to practise next')
+})
+
+test('offline voice notes play in three languages and use the simulator fee without changing the plan', async ({
+  page,
+}) => {
+  const errors = []
+  page.on('request', (r) => {
+    if (/^https?:/.test(r.url())) errors.push(r.url())
+  })
+  await page.context().setOffline(true)
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto(pathToFileURL('docs/Shift.html').href)
+  const note = page.locator('.rushNote')
+  await note.locator('summary').click()
+  const tracks = new Set()
+  for (const lang of ['hi', 'kn', 'ta', 'en']) {
+    await page.locator('select').selectOption(lang)
+    const id = await note.locator('audio').evaluate(async (player) => {
+      await player.play()
+      player.pause()
+      const data = Uint8Array.from(atob(player.src.split(',')[1]), (c) => c.charCodeAt(0))
+      return { duration: player.duration, data: Array.from(data.slice(15000, 15032)) }
+    })
+    expect(id.duration).toBeGreaterThan(7)
+    tracks.add(id.data.join())
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  }
+  expect(tracks.size).toBe(3)
+  await click(page, 'The customer will wait')
+  await expect(note.getByRole('status')).toContainText('Listen again')
+  await click(page, 'The rush price stays the same')
+  await expect(note.getByRole('status')).toContainText('₹200 → Rush booking · ₹400')
+  await expect(page.getByRole('slider').first()).toHaveValue('0')
+  expect(errors).toEqual([])
 })
 
 test('the README exercise opens in all eleven languages and preserves the first promise offline', async ({
@@ -223,6 +257,18 @@ test('the README exercise opens in all eleven languages and preserves the first 
 test('a fresh trade keeps both answers hidden until submitted and persists a separate result', async ({
   page,
 }) => {
+  const topics = []
+  await page.route('**/api/status', (r) => r.fulfill({ json: { live: true, mentor: true } }))
+  await page.route('**/api/ai/mentor', (r) => {
+    topics.push(r.request().postDataJSON())
+    return r.fulfill({
+      json: {
+        ask: 'When can I collect it?',
+        mistake: 'All slots are free.',
+        probe: 'What did you already promise?',
+      },
+    })
+  })
   await page.setViewportSize({ width: 360, height: 760 })
   await page.goto('/#shift/printing')
   await click(page, 'Check earlier bookings')
@@ -234,11 +280,22 @@ test('a fresh trade keeps both answers hidden until submitted and persists a sep
   const transfer = page.locator('.shiftTransfer')
   const answers = transfer.locator('select')
   await answers.nth(0).selectOption('0')
+  await expect(page.getByText('Review with Sarvam Cowork')).toHaveCount(0)
   await expect(transfer.getByText('Review needed')).toHaveCount(0)
   await expect(transfer.getByRole('button', { name: 'Check both orders' })).toBeDisabled()
   await answers.nth(1).selectOption('0')
   await click(page, 'Check both orders')
   await expect(transfer.getByRole('status')).toContainText('0 / 2')
+  expect(topics).toHaveLength(0)
+  await click(page, 'Coach me on this decision')
+  await expect(page.locator('.shiftMentor')).toContainText('What did you already promise?')
+  expect(topics).toEqual([
+    {
+      lang: 'en',
+      trade: expect.stringMatching(/^(bakery|delivery|tailoring)$/),
+      focus: expect.stringMatching(/^(capacity|budget)$/),
+    },
+  ])
   await expect(transfer.locator('select')).toHaveCount(0)
   await expect(page.getByText('Promise kept', { exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)

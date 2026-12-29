@@ -5,7 +5,7 @@ import { useApp } from '../../app/context'
 import { labels, names, units, lost } from './catalogue'
 import { Speak } from '../../components/Speech'
 
-export function Transfer({ record, submit }) {
+export function Transfer({ record, submit, guided = false }) {
   const { ui } = useApp()
   const [answers, choose] = useState(['', ''])
   const [open, expand] = useState(false)
@@ -27,7 +27,13 @@ export function Transfer({ record, submit }) {
       <h3>{ui('Can you spot when the answer changes?')}</h3>
       {!open && !result ? (
         <>
-          <p>{ui('Try two orders without hints. Both answers are saved together on this receipt.')}</p>
+          <p>
+            {ui(
+              guided
+                ? 'Practise together. This round does not change the class results.'
+                : 'Try two orders without hints. Both answers are saved together on this receipt.',
+            )}
+          </p>
           <button className="btn primary" onClick={() => expand(true)}>
             {ui('Try two new orders')} <ArrowRight />
           </button>
@@ -81,6 +87,30 @@ export function Transfer({ record, submit }) {
                       <p>
                         {ui('Your decision')} · {label(row.choice)}
                       </p>
+                      {row.comparison && (
+                        <div className="transferCosts">
+                          {row.comparison.openingShort > 0 && (
+                            <span>
+                              {ui('First promise')} · {ui('Slots short')} ·{' '}
+                              {row.comparison.openingShort}
+                            </span>
+                          )}
+                          <span>
+                            {ui('Book in advance')} · ₹{row.comparison.advance}
+                          </span>
+                          <span>
+                            {ui('Rush booking')} · ₹{row.comparison.rush}
+                          </span>
+                          <strong>
+                            {ui('After losing one slot')} · ₹{row.comparison.cost}
+                          </strong>
+                          {row.comparison.excess > 0 && (
+                            <span>
+                              {ui('Over budget')} · ₹{row.comparison.excess}
+                            </span>
+                          )}
+                        </div>
+                      )}
                       <div
                         className={
                           row.correct ? 'shiftCallout' : ['shiftCallout', 'shiftWarning'].join(' ')
@@ -115,7 +145,7 @@ export function Transfer({ record, submit }) {
             <div role="status" className="line">
               <CheckCircle2 />{' '}
               <strong>
-                {ui('Without hints')} · {result.score} / 2
+                {ui(guided ? 'Guided practice' : 'Without hints')} · {result.score} / 2
               </strong>
             </div>
           ) : (

@@ -1,6 +1,8 @@
 # Practice guide
 
-[Aazmaa](../README.md) · [Local setup](development.md) · [Voice setup](development.md#voice-setup-and-verification)
+[Aazmaa](../README.md) · [Illustrated teaching guide (Word)](Aazmaa-Guide.docx) · [Local setup](development.md) · [Voice setup](development.md#voice-setup-and-verification)
+
+**Watch a walkthrough** — [Rule Lab](https://youtube.com/shorts/eMK4uyfJtCQ) · [Offline classroom](https://youtu.be/1BxrLm1scTY) · [From PDF to practice case](https://youtube.com/shorts/TSZp4qQr4SA) · [Talk live](https://youtube.com/shorts/BErLeIAxjwk) · [Katra](https://youtube.com/shorts/RFRpr5b87PU)
 
 **Try it without setup.** Download [Aazmaa.html](https://github.com/akshayks13/Aazmaa/raw/refs/heads/main/docs/Aazmaa.html) and open the saved file in a browser. Choose **Ask the key question**, decide, then **Change one fact**. The pack contains 11 text cases in 11 languages. Change languages at any point, even after revealing a fact or making a choice. The same facts, choices and scores stay in place. Everything runs in one file without a network connection or API credits. The complete app adds speech, teaching, case creation and shared workshops.
 
@@ -31,6 +33,16 @@ In **Creator studio → Build a shift**, select a sample or choose **Any experie
 With a server key, type a story, record a reply or start from a redacted document. Try **Use sample story → Extract with Sarvam**. The seven fields describe quantity, batch size, total slots, existing bookings, permitted later batches, partner fee and budget. Use digits. If a value is missing, listen to the next question, append an answer and extract again. Check the source excerpts and correct the fields. You can also enter everything manually.
 
 Approve the order and choose **Save and play**. Only the title, workshop type and approved quantities go into the exercise. Keep names and confidential material out of those fields. **Export shift** creates an editable JSON order for another creator to import and review.
+
+## Listen before promising
+
+Before committing a shift, open **Spot the mistake · Voice note**. Play the message or read the transcript. Decide what the teammate assumes about the price. The feedback compares an advance booking with the rush price for the current job. This warm-up leaves the plan untouched.
+
+Hindi and Kannada use dubbed recordings with matching transcripts. Other interface languages use the English audio with translated text. The offline shift file contains all three tracks.
+
+After **Check both orders**, a missed booking shows what you would pay in advance and what extra work would cost at the rush rate. Check the total against the cheapest plan. A refusal incurs no simulated booking charge.
+
+Choose **Coach me on this decision** when live services are available. Aazmaa chooses a topic from your answers on this device. Cowork receives a fictional situation based on the trade and learning goal, without the receipt. Compare the apprentice’s suggestion with the worked answers. Your original score stays unchanged.
 
 ## Classroom review
 

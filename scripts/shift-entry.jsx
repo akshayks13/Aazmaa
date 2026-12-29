@@ -11,14 +11,14 @@ const input = packed.startsWith('%')
   ? JSON.parse(decodeURIComponent(packed))
   : { job: { ...templates.printing, trade: 'printing' }, lang: 'en' }
 const job = shiftSchema.parse(input.job)
-const { languages, images } = JSON.parse(document.getElementById('resources').textContent)
+const { languages, images, recordings } = JSON.parse(document.getElementById('resources').textContent)
 function Exercise() {
   const [lang, select] = useState(Object.hasOwn(langNames, input.lang) ? input.lang : 'en')
   const [runs, remember] = useState([])
   const [message, notify] = useState('')
   const ui = translator(languages[lang] || {})
   return (
-    <AppCtx.Provider value={{ lang, ui, live: false, offline: true, notify }}>
+    <AppCtx.Provider value={{ lang, ui, live: false, offline: true, notify, recordings }}>
       <div className="wrap shift" lang={lang === 'od' ? 'or' : lang}>
         <div className="shiftNav">
           <strong className="brand">

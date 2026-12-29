@@ -2,7 +2,7 @@ import { checkTransfer, type Job, type reviewSlip } from '../../../shared/shift.
 
 type Review = ReturnType<typeof reviewSlip>
 
-export function lessonFocus(rows: Review[]) {
+export function lessonFocus(rows: Pick<Review, 'assessment' | 'kept' | 'correctRefusal'>[]) {
   let matched = 0
   let missed = 0
   let budget = 0

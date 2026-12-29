@@ -151,6 +151,25 @@ test('unseen pairs change trades, vary one fact and always require different dec
     assert.equal(checkTransfer({ ...slip, transfer: answers }).score, 2)
   }
 })
+test('a transfer miss prices the actual reservation, including rush fees, short openings and refusals', () => {
+  const job = preset('printing')
+  const pair = { job, id: '00000000-1111-4111-8111-111111111111' }
+  const [a, b] = checkTransfer({ ...pair, transfer: [0, 0] }).rows
+  assert.deepEqual(a.comparison, { openingShort: 0, advance: 0, rush: 200, cost: 200, excess: 100 })
+  assert.deepEqual(b.comparison, { openingShort: 1, advance: 0, rush: 400, cost: 400, excess: 300 })
+  const [refused, prepaid] = checkTransfer({ ...pair, transfer: [-1, 2] }).rows
+  assert.equal(refused.comparison, null)
+  assert.deepEqual(prepaid.comparison, {
+    openingShort: 0,
+    advance: 200,
+    rush: 0,
+    cost: 200,
+    excess: 100,
+  })
+  assert.ok(checkTransfer({ ...pair, transfer: [1, -1] }).rows.every((r) => r.comparison === null))
+  for (const invalid of [undefined, 0.5, -2, NaN])
+    assert.throws(() => checkTransfer({ ...pair, transfer: [invalid, 0] }))
+})
 test('classroom recomputes both answers and rejects invalid or invented results', () => {
   const job = preset('printing'),
     first = { partner: 2, late: 0 }

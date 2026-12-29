@@ -53,6 +53,7 @@ async function handler(req: http.IncomingMessage, res: http.ServerResponse) {
           '.png': 'image/png',
           '.ico': 'image/x-icon',
           '.pdf': 'application/pdf',
+          '.wav': 'audio/wav',
         }[extname(file)] || 'application/octet-stream',
       )
       return res.end(buf)

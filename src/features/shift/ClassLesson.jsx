@@ -80,7 +80,7 @@ export function ClassLesson({ job, stats }) {
       {mentor && (
         <Mentor key={lang + orders[0].job.trade + focus} trade={orders[0].job.trade} focus={focus} />
       )}
-      <Transfer key={round} record={{ ...record, transfer }} submit={submit} />
+      <Transfer guided key={round} record={{ ...record, transfer }} submit={submit} />
       <div className="actions">
         {transfer && (
           <button

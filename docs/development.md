@@ -34,7 +34,7 @@ Run `npm run build:sampler` after changing the offline template, bundled transla
 - Run `npm run build:shift` after changes to the shift UI, rules, translations or artwork. Commit the generated [standalone page](Shift.html) with the source. The server reads that file for classroom downloads. Keep `docs/Shift.html` in the application directory when packaging. The file uses the same React exercise and scorer, with embedded assets and a policy blocking network connections.
 - Run `npm run check:shift` to send fictional English and Hindi stories and one reasoning prompt to Sarvam. It consumes credits. The browser tests cover the exported exercise without a network, language changes, anonymous returns and duplicate handling.
 
-## Ten Sarvam integrations
+## Eleven Sarvam integrations
 
 | Service | Working feature | Verification command |
 | --- | --- | --- |
@@ -48,8 +48,15 @@ Run `npm run build:sampler` after changing the offline template, bundled transla
 | [Dictate](https://docs.sarvam.ai/api/api-guides-tutorials/dictate/overview) | Review the cleaned wording beside the raw voice-note transcript | `npm run check:studio` |
 | [Token Factory](https://docs.sarvam.ai/api/token-factory) · Gemma 4 | Critique a learner’s reasoning and pose a follow-up after the decision | `npm run check:studio` |
 | Cowork via [Managed Agents](https://docs.sarvam.ai/managed-agents/quickstart) | Generate a three-role classroom discussion from a verified topic | `npm run check:mentor` |
+| [Content Studio](https://docs.sarvam.ai/creative/api/dubbing/overview) | Dub the shift voice note once for Hindi and Kannada | `node --import tsx --test tests/lesson.test.js` checks the offline recordings and UI |
 
 The optional `npm run check:decisions` runs 12 live checks for paraphrased actions and abstentions plus four checks of a timing rule with both action orders.
+
+### Voice note production
+
+The English message uses Bulbul v4 Flash with the Aditi preset. The [authoring script](../scripts/dub-lesson.mjs) sends only that fictional recording to Content Studio. It requests Ishita in Hindi and Kannada with cloning disabled, then downloads the audio and subtitles into a temporary review directory. Playback, builds and tests use the checked-in assets without spending credits.
+
+To regenerate intentionally, run `node --env-file=.env scripts/dub-lesson.mjs --create` once. This uses dubbing credits. Use `--resume JOB_ID` instead to fetch an existing job. Review the exported subtitles against the spoken claim, update the Hindi and Kannada transcripts and convert approved tracks to mono 16 kHz PCM WAV in `public/lessons/rush`. Run `npm run build:shift` before testing.
 
 ### Classroom Mentor
 

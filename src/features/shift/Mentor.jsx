@@ -4,7 +4,7 @@ import { useApp } from '../../app/context'
 import { api } from '../../lib/api'
 import { Speak } from '../../components/Speech'
 
-export function Mentor({ trade, focus }) {
+export function Mentor({ trade, focus, solo = false }) {
   const { lang, ui } = useApp()
   const [discussion, show] = useState(null)
   const [status, setStatus] = useState('')
@@ -32,8 +32,8 @@ export function Mentor({ trade, focus }) {
     }
   }
   return (
-    <section className="panel shiftTransfer">
-      <strong>{ui('Class discussion with Sarvam Cowork')}</strong>
+    <section className="panel shiftMentor">
+      <strong>{ui(solo ? 'Review with Sarvam Cowork' : 'Class discussion with Sarvam Cowork')}</strong>
       {discussion ? (
         <div role="status">
           {[
@@ -57,11 +57,21 @@ export function Mentor({ trade, focus }) {
           </p>
           <button className="btn primary" onClick={prepare} disabled={status === 'loading'}>
             <MessagesSquare />
-            {ui(status === 'loading' ? 'Preparing discussion…' : 'Start class discussion')}
+            {ui(
+              status === 'loading'
+                ? 'Preparing discussion…'
+                : solo
+                  ? 'Coach me on this decision'
+                  : 'Start class discussion',
+            )}
           </button>
           {status === 'error' && (
             <p role="alert">
-              {ui('Discussion unavailable. Try again or use the teaching brief below.')}
+              {ui(
+                solo
+                  ? 'Discussion unavailable. Your results are still here.'
+                  : 'Discussion unavailable. Try again or use the teaching brief below.',
+              )}
             </p>
           )}
         </>

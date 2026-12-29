@@ -21,6 +21,7 @@ import { Receipt } from './Receipt'
 import './shift.css'
 
 import { Classroom } from './Classroom'
+import { VoiceNote } from './VoiceNote'
 import { saveBlob } from './files'
 
 export default function Shift({ id, variant }) {
@@ -253,6 +254,7 @@ export function Play({ job, jobKey, runs, remember, artwork }) {
                 <Speak text={ui('Available before pickup') + ' ' + current.available} translated />
               </div>
             )}
+            {!first && <VoiceNote job={job} />}
           </div>
         </div>
         <div className="panel shiftDesk">

@@ -1027,5 +1027,19 @@
   "Only the trade, skill focus and language go to Sarvam. Your files and answers stay here.": "ട്രേഡ്, സ്കിൽ ഫോക്കസ്, ഭാഷ എന്നിവ മാത്രമേ സർവ്വത്തിലേക്ക് പോകൂ. നിങ്ങളുടെ ഫയലുകളും ഉത്തരങ്ങളും ഇവിടെത്തന്നെ തുടരും.",
   "Preparing discussion…": "ചർച്ച തയ്യാറാക്കുന്നു…",
   "Start class discussion": "ക്ലാസ് ചർച്ച ആരംഭിക്കുക",
-  "Discussion unavailable. Try again or use the teaching brief below.": "ചർച്ച ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ താഴെയുള്ള ടീച്ചിംഗ് ബ്രീഫ് ഉപയോഗിക്കുക."
+  "Discussion unavailable. Try again or use the teaching brief below.": "ചർച്ച ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കുക അല്ലെങ്കിൽ താഴെയുള്ള ടീച്ചിംഗ് ബ്രീഫ് ഉപയോഗിക്കുക.",
+  "Review with Sarvam Cowork": "സർവം കോവർക്കുമായി അവലോകനം ചെയ്യുക",
+  "Coach me on this decision": "ഈ തീരുമാനത്തിൽ എന്നെ പരിശീലിപ്പിക്കുക",
+  "Discussion unavailable. Your results are still here.": "ചർച്ച ലഭ്യമല്ല. നിങ്ങളുടെ ഫലങ്ങൾ ഇപ്പോഴും ഇവിടെയുണ്ട്.",
+  "Practise together. This round does not change the class results.": "ഒരുമിച്ച് പരിശീലിക്കാം. ഈ റൗണ്ട് ക്ലാസ് ഫലങ്ങളെ മാറ്റുന്നില്ല.",
+  "Guided practice": "മാർഗ്ഗനിർദ്ദേശത്തോടെയുള്ള പരിശീലനം",
+  "Spot the mistake · Voice note": "തെറ്റ് കണ്ടെത്തുക · വോയ്‌സ് നോട്ട്",
+  "Message from a teammate": "ഒരു സഹപ്രവർത്തകന്റെ സന്ദേശം",
+  "I promised the customer we'd finish on time. Why pay another shop now? We can always book them later for the same price.": "സമയത്ത് തീർക്കുമെന്ന് ഞാൻ ഉപഭോക്താവിന് ഉറപ്പ് നൽകി. ഇപ്പോൾ മറ്റൊരു കടയിൽ എന്തിന് പണം നൽകണം? അതേ വിലയ്ക്ക് പിന്നീട് അവരെ ബുക്ക് ചെയ്യാം.",
+  "What is your teammate assuming?": "നിങ്ങളുടെ സഹപ്രവർത്തകൻ എന്താണ് അനുമാനിക്കുന്നത്?",
+  "The customer will wait": "ഉപഭോക്താവ് കാത്തിരിക്കും",
+  "The rush price stays the same": "തിരക്കുള്ള സമയത്തെ വില അതേപടി തുടരും",
+  "Listen again. The promise was to finish on time.": "വീണ്ടും കേൾക്കൂ. സമയത്തിന് തീർക്കുമെന്നായിരുന്നു വാഗ്ദാനം.",
+  "Waiting doubles the price of each extra partner batch.": "കാത്തിരിക്കുന്നത് ഓരോ അധിക പങ്കാളി ബാച്ചിന്റെയും വില ഇരട്ടിയാക്കുന്നു.",
+  "Rush booking": "പെട്ടെന്നുള്ള ബുക്കിംഗ്"
 }

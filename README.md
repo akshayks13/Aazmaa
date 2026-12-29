@@ -31,7 +31,9 @@ The receipt shows every recovery that fits. Replay with a different advance book
 
 **Try a live class discussion.** Open [Print shop](https://aazmaa.vercel.app/#shift/printing) → **Classroom review** → **Try a sample lesson** → **Start class discussion**. Listen to a customer, spot the apprentice’s mistake and use the teacher’s question to test your reasoning. No class files needed.
 
-[Follow the print shop walkthrough](docs/guide.md#run-a-shift) · [Review a class](docs/guide.md#classroom-review)
+**Learn on your own.** Before committing, open **Spot the mistake · Voice note**. A teammate has already promised delivery. Can you hear the assumption that could double the price of outside help? Try the English original or the Hindi and Kannada dubs, even in the offline exercise. After you answer both new orders, **Coach me on this decision** opens a Cowork discussion about the skill you just tested.
+
+[Follow the print shop walkthrough](docs/guide.md#run-a-shift) · [Watch the offline classroom demo](https://youtu.be/1BxrLm1scTY) · [Review a class](docs/guide.md#classroom-review)
 
 ## What does an experienced worker notice?
 
@@ -62,7 +64,7 @@ After a decision, open **Teach an apprentice**. Tell the apprentice what to do i
 
 **Revise my rule** keeps the same four orders so you can isolate what the new wording changed. **New orders** tests the rule against fresh quantities. Each order is checked separately. The apprentice sees your instruction and the order details. Your choices and the answer key stay in the browser.
 
-| Talk live | Rule lab |
+| [Watch Talk live](https://youtube.com/shorts/BErLeIAxjwk) | [Watch Rule lab](https://youtube.com/shorts/eMK4uyfJtCQ) |
 | --- | --- |
 | [![Customer transcript and proposed action for the museum delivery](docs/talk-live.png)](docs/talk-live.png) | [![Four orders checked again after revising a rule](docs/rule-lab.jpg)](docs/rule-lab.jpg) |
 | Interrupt, ask a follow-up and confirm what the customer heard. | Compare your decisions with the apprentice’s after a revision. |
@@ -113,9 +115,10 @@ In **The silent teammate**, a colleague was interrupted twice. They might want f
 | Dictate | Shows cleaned voice-note text beside the raw transcript for correction. |
 | Prism | Matches a reply to a supported action and applies a learner’s rule to each situation. |
 | Token Factory · Gemma 4 | Challenges the learner’s explanation with a follow-up question after the decision. |
-| Cowork · Classroom Mentor | A deployed Sarvam agent drafts a discussion for the selected trade and learning goal. The simulator keeps control of scoring. |
+| Cowork · Classroom Mentor | A deployed agent drafts a discussion for a class or an individual after a transfer test. The simulator controls scoring. |
+| Content Studio · Dubbing | Produces the Hindi and Kannada versions of a fictional teammate’s message. Bundled recordings work offline. |
 
-The built-in customer uses **Simran** or **Shubh**. Samvaad is an optional third choice. See [voice setup](docs/development.md#voice-setup-and-verification) and [verification commands for all ten integrations](docs/development.md#ten-sarvam-integrations).
+Choose **Simran** or **Shubh** for Aazmaa’s built-in customer, or **Samvaad** for a managed web call. The recorded shift lesson uses **Aditi** in English and **Ishita** for the Hindi and Kannada dubs. See [voice setup](docs/development.md#voice-setup-and-verification) and [how to verify all eleven integrations](docs/development.md#eleven-sarvam-integrations).
 
 ## How it works
 

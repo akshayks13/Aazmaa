@@ -134,6 +134,47 @@
 .shiftFacts b {
   font-size: 26px;
 }
+.rushNote {
+  border-top: 1px solid var(--edge);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+.rushNote summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #145648;
+  cursor: pointer;
+}
+.rushNote summary::after {
+  content: '+';
+  margin-left: auto;
+}
+.rushNote[open] summary::after {
+  content: '−';
+}
+.rushNote small,
+.rushNote audio {
+  display: block;
+  margin-top: 12px;
+  width: 100%;
+}
+.rushNote audio {
+  height: 44px;
+}
+.rushNote .actions {
+  margin-top: 10px;
+}
+.rushNote .btn {
+  text-align: left;
+}
+.rushNote .btn[aria-pressed='true'] {
+  background: #145648;
+  color: white;
+}
+.shiftMentor {
+  margin-bottom: 20px;
+}
 .shiftNumbers small {
   margin-top: 3px;
   font-size: 13px;
@@ -409,6 +450,14 @@
   color: #166050;
   background: #e5f2e9;
   padding: 8px;
+}
+.transferCosts {
+  display: grid;
+  gap: 4px;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid #b3762f;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
 .transferCard select {
   width: 100%;
